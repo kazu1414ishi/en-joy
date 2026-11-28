@@ -1,17 +1,15 @@
 /* =========================================================
    EN•joy マスコット「エンちゃん」アプリ統合パッチ
-   （patch_enchan.js v1）
-   1) 初回3コマ案内ガイド（スワイプ＆ドット対応・スキップ可・いつでも再表示）
-   2) ヘッダーのエンちゃん案内ボタン ＆ ホーム「マイ・エンちゃん」枠
-   3) 全タブの空状態（.en-area-empty）へエンちゃんひとこと自動フォロー
-   ・画像ファイル：./enchan_guide.png（未配置時は軽量SVGエンちゃんへ自動退避）
+   （patch_enchan.js v2：ホーム縦幅＋0px・名刺の角ちょこん仕様）
+   1) ホーム独立カードを廃止し、名刺カードの右上角へちょこんと配置（縦幅＋0px）
+   2) エンちゃんをタップした時だけ、その場に吹き出し（今日のヒント・3コマ案内）を展開
+   3) 初回3コマ案内ガイド / ヘッダー案内ボタン / 空状態フォロー
    ========================================================= */
 
 (function () {
   const GUIDE_SEEN_KEY = 'en_joy_enchan_guide_seen_v1';
   const ENCHAN_IMG_SRC = './enchan_guide.png';
 
-  // 画像未配置でも壊れないよう、純白おもち・小文字n・黒くちばしの軽量SVGフォールバック
   const FALLBACK_ENCHAN_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
       <rect width="120" height="120" rx="60" fill="#ffffff"/>
@@ -35,7 +33,8 @@
     sparkle: `<path d="M12 3l1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8L5.5 9.5l4.7-1.7L12 3z"/>`,
     chevL:   `<path d="m15 18-6-6 6-6"/>`,
     chevR:   `<path d="m9 18 6-6-6-6"/>`,
-    refresh: `<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5"/>`
+    refresh: `<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5"/>`,
+    x:       `<path d="M18 6 6 18M6 6l12 12"/>`
   };
 
   function ecSvg(name, cls = '') {
@@ -49,7 +48,7 @@
   }
 
   // =========================================================
-  // 📖 1. エンちゃんの「初回3コマ案内ガイド」
+  // 📖 1. 初回3コマ案内ガイド
   // =========================================================
   const GUIDE_SLIDES = [
     {
@@ -115,7 +114,6 @@
             <span class="en-guide-step-pill">${s.step}</span>
             <button type="button" class="en-guide-skip" id="enGuideSkipBtn">スキップ</button>
           </div>
-
           <div class="en-guide-stage" id="enGuideSwipeArea">
             <div class="en-guide-visual">
               ${enchanImgTag('案内するエンちゃん')}
@@ -127,15 +125,11 @@
               ${s.points.map(pt => `<div class="en-guide-point-row">${ecSvg('check','sm')}<span>${esc(pt)}</span></div>`).join('')}
             </div>
           </div>
-
           <div class="en-guide-dots">
             ${GUIDE_SLIDES.map((_, i) => `<button type="button" class="en-guide-dot ${i === guideIdx ? 'active' : ''}" data-gdot="${i}" aria-label="${i + 1}コマ目"></button>`).join('')}
           </div>
-
           <div class="en-guide-foot">
-            ${guideIdx > 0
-              ? `<button type="button" class="en-guide-btn" id="enGuidePrevBtn">${ecSvg('chevL','sm')} 前へ</button>`
-              : ''}
+            ${guideIdx > 0 ? `<button type="button" class="en-guide-btn" id="enGuidePrevBtn">${ecSvg('chevL','sm')} 前へ</button>` : ''}
             <button type="button" class="en-guide-btn primary" id="enGuideNextBtn">
               ${isLast ? `${ecSvg('check','sm')} EN•joyをはじめる` : `つぎへ ${ecSvg('chevR','sm')}`}
             </button>
@@ -148,7 +142,7 @@
       modal.querySelector('#enGuideNextBtn').onclick = () => {
         if (isLast) {
           closeEnchanGuide(true);
-          if (typeof enToast === 'function') enToast('エンちゃん：いつでも上のアイコンから案内を見返せるよ！');
+          if (typeof enToast === 'function') enToast('エンちゃん：名刺の角や上の案内ボタンからいつでも呼んでね！');
         } else {
           guideIdx++;
           renderSlide();
@@ -158,7 +152,6 @@
         b.onclick = () => { guideIdx = Number(b.getAttribute('data-gdot')); renderSlide(); };
       });
 
-      // スマホ横スワイプ切替
       const swipeEl = modal.querySelector('#enGuideSwipeArea');
       if (swipeEl) {
         let sx = 0;
@@ -178,7 +171,7 @@
   window.openEnchanGuide = openEnchanGuide;
 
   // =========================================================
-  // 🏠 2. ホーム画面「マイ・エンちゃん」お出迎え枠
+  // 🏠 2. ホーム名刺の右上角にちょこんと乗せるエンちゃん（縦幅＋0px）
   // =========================================================
   let homeTipIdx = 0;
 
@@ -197,60 +190,124 @@
     ];
   }
 
-  function injectHomeEnchanWidget() {
+  function findHomeCardAnchor(wrap) {
+    if (!wrap) return null;
+    // 名刺カード本体（フリップ名刺 / デジタル名刺カード）を優先検出
+    return (
+      wrap.querySelector('.en-card-stage') ||
+      wrap.querySelector('.en-flip-wrap') ||
+      wrap.querySelector('.en-biz-card') ||
+      wrap.querySelector('.en-meishi-wrap') ||
+      wrap.querySelector('#homeBusinessCard') ||
+      wrap.querySelector('.card.en-card') ||
+      wrap.querySelector('.en-sec-head')
+    );
+  }
+
+  function positionPerchOnCard() {
     const wrap = document.querySelector('#view-home .en-wrap');
-    if (!wrap || wrap.querySelector('#enHomeEnchanCard')) return;
+    const perch = document.getElementById('enHomeCardPerch');
+    if (!wrap || !perch) return;
 
-    const tips = getEnchanTips();
-    const card = document.createElement('div');
-    card.id = 'enHomeEnchanCard';
-    card.className = 'en-home-enchan-card';
-    card.innerHTML = `
-      <div class="en-home-enchan-portrait" id="enHomeEnchanAva" title="タップするとエンちゃんが反応します">
-        ${enchanImgTag('マイ・エンちゃん')}
-      </div>
-      <div class="en-home-enchan-body">
-        <div class="en-home-enchan-top">
-          <span class="en-home-enchan-name">${ecSvg('sparkle','sm')} マイ・エンちゃん</span>
-          <span class="en-meta" style="font-size:10px;">タップでひとこと</span>
+    const target = findHomeCardAnchor(wrap);
+    if (!target) return;
+
+    const wRect = wrap.getBoundingClientRect();
+    const tRect = target.getBoundingClientRect();
+    if (wRect.width === 0 || tRect.width === 0) return;
+
+    // 名刺の右上辺にちょこんと座る座標をDOMを崩さず配置（縦幅増分0px）
+    const isHeaderFallback = target.classList.contains('en-sec-head');
+    const topPx = isHeaderFallback
+      ? Math.max(0, tRect.top - wRect.top - 4)
+      : Math.max(0, (tRect.top - wRect.top) - 22);
+    const rightPx = Math.max(6, (wRect.right - tRect.right) + 12);
+
+    perch.style.top = `${Math.round(topPx)}px`;
+    perch.style.right = `${Math.round(rightPx)}px`;
+  }
+
+  function mountHomeCornerEnchan() {
+    const wrap = document.querySelector('#view-home .en-wrap');
+    if (!wrap) return;
+
+    // 旧v1の独立カードが残っていたら確実に削除
+    wrap.querySelector('#enHomeEnchanCard')?.remove();
+
+    let perch = wrap.querySelector('#enHomeCardPerch');
+    if (!perch) {
+      perch = document.createElement('div');
+      perch.id = 'enHomeCardPerch';
+      perch.className = 'en-card-perch';
+      const tips = getEnchanTips();
+      perch.innerHTML = `
+        <button type="button" class="en-card-perch-btn" id="enPerchBtn" aria-label="エンちゃんのひとこと案内を開く">
+          ${enchanImgTag('名刺の上のエンちゃん')}
+          <span class="en-card-perch-ping">?</span>
+        </button>
+        <div class="en-perch-popover" id="enPerchPopover" role="dialog" aria-label="エンちゃんのひとこと">
+          <div class="en-perch-pop-head">
+            <span class="en-perch-pop-title">${ecSvg('sparkle','sm')} マイ・エンちゃん</span>
+            <button type="button" class="en-perch-pop-close" id="enPerchCloseBtn" aria-label="閉じる">${ecSvg('x','sm')}</button>
+          </div>
+          <div class="en-perch-pop-say" id="enPerchSay">${esc(tips[homeTipIdx % tips.length])}</div>
+          <div class="en-perch-pop-acts">
+            <button type="button" class="en-perch-pill" id="enPerchNextBtn">${ecSvg('refresh','sm')} つぎのヒント</button>
+            <button type="button" class="en-perch-pill primary" id="enPerchGuideBtn">${ecSvg('book','sm')} 3コマ案内</button>
+          </div>
         </div>
-        <div class="en-home-enchan-bubble" id="enHomeEnchanSay">${esc(tips[homeTipIdx % tips.length])}</div>
-        <div class="en-home-enchan-acts">
-          <button type="button" class="en-home-enchan-pill primary" id="enHomeOpenGuideBtn">${ecSvg('book','sm')} 3コマ案内</button>
-          <button type="button" class="en-home-enchan-pill" id="enHomeNextTipBtn">${ecSvg('refresh','sm')} つぎのヒント</button>
-        </div>
-      </div>
-    `;
+      `;
+      wrap.appendChild(perch);
 
-    // ホーム最上部の見出し直後へすっきり配置
-    const head = wrap.querySelector('.en-sec-head');
-    if (head) head.after(card);
-    else wrap.prepend(card);
+      const btn = perch.querySelector('#enPerchBtn');
+      const sayEl = perch.querySelector('#enPerchSay');
 
-    const hopAndSay = () => {
-      const ava = card.querySelector('#enHomeEnchanAva');
-      const say = card.querySelector('#enHomeEnchanSay');
-      const allTips = getEnchanTips();
-      homeTipIdx = (homeTipIdx + 1) % allTips.length;
-      if (say) say.textContent = allTips[homeTipIdx];
-      if (ava) {
-        ava.classList.remove('is-hopping');
-        void ava.offsetWidth;
-        ava.classList.add('is-hopping');
-      }
-    };
+      const hop = () => {
+        btn.classList.remove('is-hopping');
+        void btn.offsetWidth;
+        btn.classList.add('is-hopping');
+      };
 
-    card.querySelector('#enHomeEnchanAva')?.addEventListener('click', hopAndSay);
-    card.querySelector('#enHomeNextTipBtn')?.addEventListener('click', hopAndSay);
-    card.querySelector('#enHomeOpenGuideBtn')?.addEventListener('click', () => openEnchanGuide(0));
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        hop();
+        const willOpen = !perch.classList.contains('is-open');
+        perch.classList.toggle('is-open', willOpen);
+        if (willOpen) {
+          const allTips = getEnchanTips();
+          if (sayEl) sayEl.textContent = allTips[homeTipIdx % allTips.length];
+        }
+      });
+
+      perch.querySelector('#enPerchCloseBtn')?.addEventListener('click', e => {
+        e.stopPropagation();
+        perch.classList.remove('is-open');
+      });
+
+      perch.querySelector('#enPerchNextBtn')?.addEventListener('click', e => {
+        e.stopPropagation();
+        hop();
+        const allTips = getEnchanTips();
+        homeTipIdx = (homeTipIdx + 1) % allTips.length;
+        if (sayEl) sayEl.textContent = allTips[homeTipIdx];
+      });
+
+      perch.querySelector('#enPerchGuideBtn')?.addEventListener('click', e => {
+        e.stopPropagation();
+        perch.classList.remove('is-open');
+        openEnchanGuide(0);
+      });
+    }
+
+    requestAnimationFrame(positionPerchOnCard);
+    setTimeout(positionPerchOnCard, 120);
   }
 
   // =========================================================
-  // 🧭 3. ヘッダーにエンちゃん案内ボタンを常設
+  // 🧭 3. ヘッダー案内ボタン ＆ 空状態フォロー
   // =========================================================
   function ensureHeaderEnchanButton() {
     if (document.getElementById('enHdrEnchanBtn')) return;
-    // カスタムヘッダー(patch_header.js)優先、無ければ元のtopHeaderへ配置
     const target =
       document.querySelector('#en-hdr .en-hdr-right') ||
       document.querySelector('.en-hdr-right') ||
@@ -267,9 +324,6 @@
     target.prepend(btn);
   }
 
-  // =========================================================
-  // 💬 4. 全画面の空状態（.en-area-empty）へエンちゃんを自動配置
-  // =========================================================
   function pickEmptyComment(text) {
     const t = String(text || '');
     if (t.includes('カート')) return '気になる商品を見つけたら入れてみてね';
@@ -293,7 +347,7 @@
   }
 
   // =========================================================
-  // 🔌 5. フック＆初回自動案内（登録画面以外で1回だけ発火）
+  // 🔌 4. フック装着
   // =========================================================
   let installed = false;
   function installEnchanOnce() {
@@ -304,17 +358,34 @@
       const origHome = window.renderEnHome;
       window.renderEnHome = function () {
         const res = origHome.apply(this, arguments);
-        injectHomeEnchanWidget();
+        mountHomeCornerEnchan();
         ensureHeaderEnchanButton();
         return res;
       };
     }
 
+    // 吹き出しの外タップ・Escapeで即閉じる
+    document.addEventListener('pointerdown', e => {
+      const perch = document.getElementById('enHomeCardPerch');
+      if (perch && perch.classList.contains('is-open') && !perch.contains(e.target)) {
+        perch.classList.remove('is-open');
+      }
+    });
     window.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeEnchanGuide(true);
+      if (e.key === 'Escape') {
+        closeEnchanGuide(true);
+        document.getElementById('enHomeCardPerch')?.classList.remove('is-open');
+      }
     });
 
-    // 空状態＆ヘッダー再描画を軽量監視して自動デコレーション
+    // 画面リサイズ・ホームタブ復帰時にエンちゃん座標をぴったり再追従
+    window.addEventListener('resize', () => requestAnimationFrame(positionPerchOnCard));
+    document.addEventListener('click', e => {
+      if (e.target.closest('#bottomNav [data-tab="home"]')) {
+        setTimeout(positionPerchOnCard, 80);
+      }
+    });
+
     let obsTimer = null;
     const obs = new MutationObserver(() => {
       if (obsTimer) return;
@@ -322,22 +393,20 @@
         obsTimer = null;
         decorateEmptyStates();
         ensureHeaderEnchanButton();
+        positionPerchOnCard();
       }, 90);
     });
     obs.observe(document.body, { childList: true, subtree: true });
 
-    // 初回だけ3コマ案内ガイドを自動表示（登録フォーム編集中は邪魔しない）
     const maybeAutoShowGuide = () => {
-      try {
-        if (localStorage.getItem(GUIDE_SEEN_KEY)) return;
-      } catch (e) {}
+      try { if (localStorage.getItem(GUIDE_SEEN_KEY)) return; } catch (e) {}
       const regSec = document.getElementById('view-register');
       if (regSec && regSec.classList.contains('active')) return;
       openEnchanGuide(0);
     };
 
     ensureHeaderEnchanButton();
-    injectHomeEnchanWidget();
+    mountHomeCornerEnchan();
     decorateEmptyStates();
     setTimeout(maybeAutoShowGuide, 650);
   }

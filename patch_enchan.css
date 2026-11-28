@@ -1,7 +1,6 @@
 /* =========================================================
    EN•joy マスコット「エンちゃん」アプリ統合スタイル
-   （patch_enchan.css v1）
-   ・初回3コマ案内ガイド / ヘッダー案内ボタン / ホーム枠 / 空状態フォロー
+   （patch_enchan.css v2：ホーム縦幅＋0px・名刺の角ちょこん仕様）
    ========================================================= */
 
 .en-ec-svg {
@@ -18,20 +17,23 @@
 }
 .en-ec-svg.sm { width: 12px; height: 12px; }
 
-/* ぽてっと揺れる・跳ねるエンちゃんモーション */
 @keyframes enchanFloat {
   0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-4px) scale(1.015, 0.99); }
+  50% { transform: translateY(-3px) scale(1.015, 0.99); }
 }
 @keyframes enchanHop {
   0%   { transform: scale(1, 1) translateY(0); }
-  22%  { transform: scale(1.1, 0.88) translateY(2px); }
-  52%  { transform: scale(0.94, 1.08) translateY(-10px); }
+  22%  { transform: scale(1.12, 0.86) translateY(2px); }
+  52%  { transform: scale(0.93, 1.09) translateY(-10px); }
   78%  { transform: scale(1.04, 0.96) translateY(0); }
   100% { transform: scale(1, 1) translateY(0); }
 }
+@keyframes enchanPopIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
 
-/* --- 1. ヘッダー：エンちゃん案内エンブレム --- */
+/* --- 1. ヘッダー：エンちゃん案内ボタン --- */
 .en-hdr-enchan-btn {
   display: inline-flex;
   align-items: center;
@@ -48,10 +50,7 @@
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   transition: transform 0.14s ease, border-color 0.16s ease;
 }
-.en-hdr-enchan-btn:hover {
-  border-color: var(--en-accent);
-  transform: translateY(-1px);
-}
+.en-hdr-enchan-btn:hover { border-color: var(--en-accent); transform: translateY(-1px); }
 .en-hdr-enchan-btn:active { transform: scale(0.95); }
 .en-hdr-enchan-btn * { pointer-events: none; }
 .en-hdr-enchan-ava {
@@ -65,113 +64,154 @@
   place-items: center;
   flex-shrink: 0;
 }
-.en-hdr-enchan-ava img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+.en-hdr-enchan-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* --- 2. ホーム画面：「マイ・エンちゃん」お出迎え枠 --- */
-.en-home-enchan-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 13px;
-  border-radius: var(--en-radius, 18px);
-  background:
-    radial-gradient(circle at 12% 20%, rgba(249, 115, 22, 0.12), transparent 55%),
-    var(--en-surface);
-  border: 1.5px solid var(--en-border);
-  box-shadow: var(--en-shadow);
-}
-html.en-pc-mode #view-home .en-home-enchan-card {
-  grid-column: 1 / -1;
-}
-.en-home-enchan-portrait {
+/* --- 2. ホーム名刺の角「ちょこんとエンちゃん」（縦幅＋0px） --- */
+#view-home .en-wrap {
   position: relative;
-  width: 68px;
-  height: 68px;
+}
+.en-card-perch {
+  position: absolute;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.en-card-perch-btn {
+  position: relative;
+  pointer-events: auto;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: #ffffff;
-  border: 2.5px solid var(--en-accent-soft, rgba(224, 109, 31, 0.28));
-  box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.18);
-  overflow: hidden;
-  flex-shrink: 0;
-  cursor: pointer;
+  border: 2.5px solid var(--en-accent, #e06d1f);
+  box-shadow: 0 6px 16px -3px rgba(15, 23, 42, 0.28);
   padding: 2px;
-  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
   animation: enchanFloat 3.4s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
 }
-.en-home-enchan-portrait.is-hopping {
-  animation: enchanHop 0.48s cubic-bezier(.22, 1, .36, 1);
+.en-card-perch-btn.is-hopping {
+  animation: enchanHop 0.46s cubic-bezier(.22, 1, .36, 1);
 }
-.en-home-enchan-portrait img {
+.en-card-perch-btn img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
   border-radius: 50%;
+  display: block;
+  pointer-events: none;
 }
-.en-home-enchan-body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
+/* ちょこんと乗っているときの小さな吹き出しドット */
+.en-card-perch-ping {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--en-accent, #e06d1f);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-size: 8px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* タップでふわっと開く吹き出しポップオーバー */
+.en-perch-popover {
+  display: none;
+  pointer-events: auto;
+  position: relative;
+  margin-top: 8px;
+  width: min(272px, calc(100vw - 36px));
+  padding: 11px 12px;
+  border-radius: 16px;
+  background: var(--en-surface);
+  color: var(--en-text);
+  border: 1.5px solid var(--en-accent);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.24);
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
+  animation: enchanPopIn 0.18s cubic-bezier(.22, 1, .36, 1);
 }
-.en-home-enchan-top {
+.en-card-perch.is-open .en-perch-popover {
+  display: flex;
+}
+.en-perch-popover::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 17px;
+  width: 11px;
+  height: 11px;
+  background: var(--en-surface);
+  border-left: 1.5px solid var(--en-accent);
+  border-top: 1.5px solid var(--en-accent);
+  transform: rotate(45deg);
+}
+.en-perch-pop-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
 }
-.en-home-enchan-name {
-  font-size: 11.5px;
+.en-perch-pop-title {
+  font-size: 11px;
   font-weight: 900;
   color: var(--en-accent);
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
-.en-home-enchan-bubble {
-  position: relative;
-  padding: 7px 10px;
-  border-radius: 12px;
+.en-perch-pop-close {
+  border: none;
   background: var(--en-surface-2);
-  border: 1px solid var(--en-border);
-  font-size: 12px;
-  line-height: 1.48;
-  color: var(--en-text);
-  font-weight: 700;
+  color: var(--en-muted);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
 }
-.en-home-enchan-acts {
+.en-perch-pop-say {
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--en-text);
+}
+.en-perch-pop-acts {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
 }
-.en-home-enchan-pill {
+.en-perch-pill {
+  flex: 1;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  padding: 4px 9px;
-  border-radius: 999px;
+  padding: 6px 8px;
+  border-radius: 10px;
   border: 1px solid var(--en-border);
-  background: var(--en-surface);
+  background: var(--en-surface-2);
   color: var(--en-text);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
   cursor: pointer;
+  white-space: nowrap;
 }
-.en-home-enchan-pill:hover {
+.en-perch-pill.primary {
+  background: var(--en-accent);
   border-color: var(--en-accent);
-  color: var(--en-accent);
-}
-.en-home-enchan-pill.primary {
-  background: var(--en-accent-soft);
-  border-color: var(--en-accent);
-  color: var(--en-accent);
+  color: #ffffff;
 }
 
 /* --- 3. 空状態（.en-area-empty）のエンちゃんひとこと --- */
@@ -194,12 +234,7 @@ html.en-pc-mode #view-home .en-home-enchan-card {
   box-sizing: border-box;
   animation: enchanFloat 3.6s ease-in-out infinite;
 }
-.en-empty-enchan-ava img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
+.en-empty-enchan-ava img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .en-empty-enchan-say {
   padding: 3px 10px;
   border-radius: 999px;
@@ -222,9 +257,7 @@ html.en-pc-mode #view-home .en-home-enchan-card {
   justify-content: center;
   padding: 16px;
 }
-#en-enchan-guide-modal.open {
-  display: flex;
-}
+#en-enchan-guide-modal.open { display: flex; }
 .en-guide-card {
   width: 100%;
   max-width: 400px;
@@ -238,152 +271,43 @@ html.en-pc-mode #view-home .en-home-enchan-card {
   flex-direction: column;
   animation: enFadeUp 0.24s cubic-bezier(.22, 1, .36, 1);
 }
-.en-guide-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 15px 0;
-}
-.en-guide-step-pill {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--en-accent-soft);
-  color: var(--en-accent);
-  font-size: 10.5px;
-  font-weight: 900;
-}
-.en-guide-skip {
-  border: none;
-  background: transparent;
-  color: var(--en-muted);
-  font-size: 11.5px;
-  font-weight: 800;
-  cursor: pointer;
-  padding: 4px 6px;
-}
-.en-guide-stage {
-  padding: 16px 20px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 12px;
-  touch-action: pan-y;
-}
+.en-guide-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px 0; }
+.en-guide-step-pill { padding: 3px 10px; border-radius: 999px; background: var(--en-accent-soft); color: var(--en-accent); font-size: 10.5px; font-weight: 900; }
+.en-guide-skip { border: none; background: transparent; color: var(--en-muted); font-size: 11.5px; font-weight: 800; cursor: pointer; padding: 4px 6px; }
+.en-guide-stage { padding: 16px 20px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; touch-action: pan-y; }
 .en-guide-visual {
-  position: relative;
-  width: 146px;
-  height: 146px;
-  border-radius: 50%;
-  background: #ffffff;
+  position: relative; width: 146px; height: 146px; border-radius: 50%; background: #ffffff;
   border: 4px solid var(--en-accent-soft, rgba(224, 109, 31, 0.24));
   box-shadow: 0 14px 32px -8px rgba(224, 109, 31, 0.28);
-  display: grid;
-  place-items: center;
-  padding: 8px;
-  box-sizing: border-box;
+  display: grid; place-items: center; padding: 8px; box-sizing: border-box;
   animation: enchanFloat 3s ease-in-out infinite;
 }
-.en-guide-visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
+.en-guide-visual img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .en-guide-badge-orb {
-  position: absolute;
-  right: 2px;
-  bottom: 2px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  position: absolute; right: 2px; bottom: 2px; width: 36px; height: 36px; border-radius: 50%;
   background: linear-gradient(135deg, var(--en-accent), var(--en-accent-2, #f59e0b));
-  color: #ffffff;
-  border: 3px solid var(--en-surface);
-  display: grid;
-  place-items: center;
+  color: #ffffff; border: 3px solid var(--en-surface); display: grid; place-items: center;
   box-shadow: 0 4px 12px rgba(224, 109, 31, 0.35);
 }
-.en-guide-title {
-  font-size: 18px;
-  font-weight: 900;
-  line-height: 1.35;
-  color: var(--en-text);
-  margin: 0;
-}
-.en-guide-desc {
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--en-muted);
-  margin: 0;
-}
+.en-guide-title { font-size: 18px; font-weight: 900; line-height: 1.35; color: var(--en-text); margin: 0; }
+.en-guide-desc { font-size: 12.5px; line-height: 1.6; color: var(--en-muted); margin: 0; }
 .en-guide-points {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: left;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--en-surface-2);
-  border: 1px solid var(--en-border);
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--en-text);
+  width: 100%; display: flex; flex-direction: column; gap: 6px; text-align: left;
+  padding: 10px 12px; border-radius: 14px; background: var(--en-surface-2);
+  border: 1px solid var(--en-border); font-size: 11.5px; font-weight: 700; color: var(--en-text);
 }
-.en-guide-point-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
+.en-guide-point-row { display: flex; align-items: center; gap: 6px; }
 .en-guide-point-row svg { color: var(--en-accent); }
-
-.en-guide-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 4px 0 10px;
-}
-.en-guide-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 99px;
-  border: none;
-  padding: 0;
-  background: var(--en-border);
-  cursor: pointer;
-  transition: width 0.2s ease, background 0.2s ease;
-}
-.en-guide-dot.active {
-  width: 24px;
-  background: var(--en-accent);
-}
-.en-guide-foot {
-  padding: 10px 16px 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+.en-guide-dots { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 0 10px; }
+.en-guide-dot { width: 8px; height: 8px; border-radius: 99px; border: none; padding: 0; background: var(--en-border); cursor: pointer; transition: width 0.2s ease, background 0.2s ease; }
+.en-guide-dot.active { width: 24px; background: var(--en-accent); }
+.en-guide-foot { padding: 10px 16px 16px; display: flex; align-items: center; gap: 8px; }
 .en-guide-btn {
-  height: 42px;
-  border-radius: 13px;
-  border: 1px solid var(--en-border);
-  background: var(--en-surface-2);
-  color: var(--en-text);
-  font-size: 12.5px;
-  font-weight: 900;
-  padding: 0 14px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
+  height: 42px; border-radius: 13px; border: 1px solid var(--en-border); background: var(--en-surface-2);
+  color: var(--en-text); font-size: 12.5px; font-weight: 900; padding: 0 14px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
 }
 .en-guide-btn.primary {
-  flex: 1;
-  border: none;
-  background: linear-gradient(135deg, var(--en-accent), var(--en-accent-2, #f59e0b));
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(224, 109, 31, 0.34);
+  flex: 1; border: none; background: linear-gradient(135deg, var(--en-accent), var(--en-accent-2, #f59e0b));
+  color: #ffffff; box-shadow: 0 6px 16px rgba(224, 109, 31, 0.34);
 }
