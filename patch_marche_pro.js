@@ -1,10 +1,8 @@
 /* =========================================================
-   EN•joy マルシェ4本柱 本気モジュール（patch_marche_pro.js v2）
-   ・外見：古民家「墨緑×無垢木組みシェルフ」ギャラリー棚（情報少なめ・余白美）
-   ・中身：ふたを開けると複数写真ギャラリー(4枚)＋食品表示＋食べ方＋つくり手＋レビューぎっしり
-   ・カート（数量増減・送料無料進捗・テスト注文）＋ いいね ＋ 保存（絞り込み付）
-   ・X（Twitter）/ LINE / URLコピー共有（全4タブ対応）
-   ・夜間リサーチJSON（enjoy_daily_feed.json）自動ローダー＆つぶやき50:50連動
+   EN•joy マルシェ4本柱 本気モジュール（patch_marche_pro.js v3）
+   ・標準表示を「見やすいクリーン・ギャラリー」へ変更（明るい木棚へ切替可）
+   ・商品詳細モーダルへ「開発ヒストリー（年表・試作・多数決・ホワイトボード）」表示を追加
+   ・window.EN_MARCHE_API を公開し、巣立ちゲートv2からのプレビュー＆直接出品に対応
    ========================================================= */
 
 (function () {
@@ -42,7 +40,8 @@
     trash:    `<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>`,
     shield:   `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
     users:    `<circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a4.5 4.5 0 0 1 5 4.5"/>`,
-    chat:     `<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L4 20l1.1-4.2A8.5 8.5 0 1 1 21 11.5z"/>`
+    chat:     `<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L4 20l1.1-4.2A8.5 8.5 0 1 1 21 11.5z"/>`,
+    clock:    `<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`
   };
 
   function mSvg(name, cls = '') {
@@ -68,16 +67,11 @@
     { id: 'kyushu_okinawa', label: '九州・沖縄', prefs: ['福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'] }
   ];
 
-  // ぎっしり詳細データの標準リッチテンプレート（4枚写真・食品表示・食べ方・つくり手・レビュー）
   function buildRichDefaultsForProduct(p) {
     const imgs = (typeof EN_IMAGES !== 'undefined') ? EN_IMAGES : {};
     const richById = {
       'ec-p1': {
-        likes: 42,
-        volume: '30g × 3袋',
-        shelfLife: '製造より90日',
-        tempZone: '常温（メール便OK）',
-        shipDays: '3〜5営業日で発送',
+        likes: 42, volume: '30g × 3袋', shelfLife: '製造より90日', tempZone: '常温（メール便OK）', shipDays: '3〜5営業日で発送',
         photos: [
           { src: imgs.tomato || 'https://picsum.photos/seed/en-tomato/640/480', cap: '1/4 完熟トマトの濃密チップス（3袋セット）' },
           { src: 'https://picsum.photos/seed/en-tomato-closeup/640/480', cap: '2/4 低温60℃乾燥でサクサク＆甘み凝縮' },
@@ -98,119 +92,82 @@
           { name: 'カワチ乾燥加工所', role: '低温乾燥・袋詰め製造（大阪府東大阪市）' },
           { name: 'アトリエ木漏れ日', role: 'クラフトパッケージ・ラベル設計（大阪市）' }
         ],
+        devHistory: {
+          timeline: ['10月：買い手の「無添加野菜チップスがほしい」から企画誕生', '11月：低温乾燥テストVer.1→Ver.2で甘みと食感を確立', '12月：多数決でクラフト窓袋を採用し巣立ち販売開始'],
+          protoStory: 'Ver.1は塩気が強かったため、Ver.2で低温じっくり乾燥へ切替え完熟トマト本来の甘みを引き出しました。',
+          pollResult: 'パッケージ多数決：窓付きクラフト袋＋1色シールが最多支持で本採用！'
+        },
         reviews: [
           { author: 'かな（寝屋川市）', text: '子どもが一瞬で1袋ペロリでした！砂糖ゼロなのにフルーツみたいに甘くてリピ確定です。' },
           { author: 'ゆうた（京都市）', text: 'クラフト袋がおしゃれで手土産に喜ばれました。ビールのお供にも最高です。' }
         ]
       },
       'ec-p2': {
-        likes: 31,
-        volume: '200ml（約7杯分）',
-        shelfLife: '製造より180日',
-        tempZone: '常温（開栓後要冷蔵）',
-        shipDays: '2〜4営業日で発送',
+        likes: 31, volume: '200ml（約7杯分）', shelfLife: '製造より180日', tempZone: '常温（開栓後要冷蔵）', shipDays: '2〜4営業日で発送',
         photos: [
           { src: imgs.citrus || 'https://picsum.photos/seed/en-citrus/640/480', cap: '1/4 瀬戸内レモンの皮ごと無添加シロップ' },
           { src: 'https://picsum.photos/seed/en-lemon-soda/640/480', cap: '2/4 炭酸水で4倍希釈・爽やかな大人のほろ苦さ' },
           { src: imgs.jam || 'https://picsum.photos/seed/en-jamjar/640/480', cap: '3/4 遮光・手土産映えする小瓶仕上げ' },
           { src: 'https://picsum.photos/seed/en-setouchi-farm/640/480', cap: '4/4 広島・尾道の減農薬レモンを皮ごと仕込み' }
         ],
-        howToEat: [
-          'クラフトレモンスカッシュ：氷たっぷりの強炭酸水で4〜5倍に割って',
-          '冬のホットレモネード：お湯割り＋おろし生姜少々で体の芯からポカポカ',
-          'ヨーグルトソースに：米麹のやさしい甘みが無糖ヨーグルトと相性抜群'
-        ],
+        howToEat: ['クラフトレモンスカッシュ：氷たっぷりの強炭酸水で4〜5倍に割って', '冬のホットレモネード：お湯割り＋おろし生姜少々でポカポカに', 'ヨーグルトソースに：米麹のやさしい甘みが無糖ヨーグルトと相性抜群'],
         ingredients: 'レモン（広島県尾道市産・減農薬）、米麹甘酒、きび砂糖',
         allergens: '特定原材料等28品目：該当なし',
         nutrition: '100mlあたり：エネルギー 142kcal / たんぱく質 0.8g / 脂質 0.1g / 炭水化物 34.6g / 食塩相当量 0.01g',
         storage: '冷暗所保存（開栓後は冷蔵庫で保管し2週間を目安にお召し上がりください）',
-        makersList: [
-          { name: 'せとうち柑橘ラボ', role: '減農薬レモン提供（広島県尾道市）' },
-          { name: 'みちのく発酵蔵', role: '米麹仕込み・瓶詰殺菌（宮城県仙台市）' }
-        ],
-        reviews: [
-          { author: 'みさき（東京都）', text: '甘ったるくなく皮の香りが本物！冬のホット割りで毎日飲んでます。' }
-        ]
+        makersList: [{ name: 'せとうち柑橘ラボ', role: '減農薬レモン提供（広島県尾道市）' }, { name: 'みちのく発酵蔵', role: '米麹仕込み・瓶詰殺菌（宮城県仙台市）' }],
+        reviews: [{ author: 'みさき（東京都）', text: '甘ったるくなく皮の香りが本物！冬のホット割りで毎日飲んでます。' }]
       },
       'ec-p3': {
-        likes: 27,
-        volume: '45g × 1袋',
-        shelfLife: '製造より120日',
-        tempZone: '常温',
-        shipDays: '3〜5営業日で発送',
+        likes: 27, volume: '45g × 1袋', shelfLife: '製造より120日', tempZone: '常温', shipDays: '3〜5営業日で発送',
         photos: [
           { src: imgs.snack || 'https://picsum.photos/seed/en-snack/640/480', cap: '1/4 信州サンふじ低温アップルチップス' },
           { src: 'https://picsum.photos/seed/en-apple-slice/640/480', cap: '2/4 皮ごと薄切り・ノンフライで軽やかな食感' },
           { src: imgs.package || 'https://picsum.photos/seed/en-craftpkg/640/480', cap: '3/4 プチギフトにも渡しやすいクラフト帯' },
           { src: 'https://picsum.photos/seed/en-nagano-orchard/640/480', cap: '4/4 信州・松本の蜜入りりんごをレスキュー活用' }
         ],
-        howToEat: [
-          '紅茶に浮かべてアップルティーに：香りと甘みがふわっと広がります',
-          'バニラアイスに添えて：サクサク食感のアクセントとして最高'
-        ],
+        howToEat: ['紅茶に浮かべてアップルティーに', 'バニラアイスに添えてサクサク食感のアクセントに'],
         ingredients: 'りんご（長野県松本市産サンふじ）',
         allergens: '特定原材料等28品目：りんご',
         nutrition: '1袋(45g)あたり：エネルギー 154kcal / たんぱく質 0.6g / 脂質 0.3g / 炭水化物 39.2g / 食塩相当量 0g',
         storage: '直射日光・高温多湿を避け常温保存',
-        makersList: [
-          { name: '信州フルーツ乾燥工房', role: '乾燥加工・製造（長野県松本市）' },
-          { name: 'TOKYOパッケージ企画室', role: 'パッケージ企画（東京都渋谷区）' }
-        ],
-        reviews: [
-          { author: 'あおい（福岡県）', text: '原材料りんごだけとは思えない濃厚さ！紅茶に入れると最高でした。' }
-        ]
+        makersList: [{ name: '信州フルーツ乾燥工房', role: '乾燥加工・製造（長野県松本市）' }, { name: 'TOKYOパッケージ企画室', role: 'パッケージ企画（東京都渋谷区）' }],
+        reviews: [{ author: 'あおい（福岡県）', text: '原材料りんごだけとは思えない濃厚さ！紅茶に入れると最高でした。' }]
       },
       'ec-p4': {
-        likes: 19,
-        volume: '幅45×奥行28×高34cm',
-        shelfLife: '木製クラフト什器',
-        tempZone: '通常宅配便',
-        shipDays: '受注後7日以内発送',
+        likes: 19, volume: '幅45×奥行28×高34cm', shelfLife: '木製クラフト什器', tempZone: '通常宅配便', shipDays: '受注後7日以内発送',
         photos: [
           { src: imgs.package || 'https://picsum.photos/seed/en-craftpkg/640/480', cap: '1/4 間伐材マルシェ3段ディスプレイ棚' },
           { src: 'https://picsum.photos/seed/en-wood-joint/640/480', cap: '2/4 工具不要のほぞ組み構造・30秒で設営完了' },
           { src: 'https://picsum.photos/seed/en-marche-booth/640/480', cap: '3/4 小瓶ジャムや焼き菓子が映える段差設計' },
           { src: 'https://picsum.photos/seed/en-wood-workshop/640/480', cap: '4/4 金沢の木工職人が1点ずつ手仕上げ' }
         ],
-        howToEat: [
-          'マルシェ・イベント出店に：畳むと厚み4cmになり軽自動車にもラクラク積載',
-          '店舗・古民家カフェの常設棚に：温かみのある無垢木目で商品が際立ちます'
-        ],
+        howToEat: ['マルシェ・イベント出店に：畳むと厚み4cmになり軽自動車にもラクラク積載', '店舗・古民家カフェの常設棚に：温かみのある無垢木目で商品が際立ちます'],
         ingredients: '石川県産スギ間伐材・天然植物オイル仕上げ（食品陳列対応）',
         allergens: '該当なし（木製品・耐荷重 各段約4kg）',
         nutrition: '重量：約1.8kg ／ 付属品：綿キャンバス収納袋',
         storage: '水濡れ時は乾いた布で拭き取り陰干ししてください',
-        makersList: [
-          { name: '加賀ウッドクラフト', role: '設計・木工製作（石川県金沢市）' },
-          { name: '古民家カフェ en.茶寮', role: 'マルシェ現場監修（京都府宇治市）' }
-        ],
-        reviews: [
-          { author: 'たなか農園（高槻市）', text: '出店準備の時間が半分になりました！お客さんから棚自体も褒められます。' }
-        ]
+        makersList: [{ name: '加賀ウッドクラフト', role: '設計・木工製作（石川県金沢市）' }, { name: '古民家カフェ en.茶寮', role: 'マルシェ現場監修（京都府宇治市）' }],
+        reviews: [{ author: 'たなか農園（高槻市）', text: '出店準備の時間が半分になりました！お客さんから棚自体も褒められます。' }]
       }
     };
-
     const def = richById[p.id];
     if (def) return Object.assign({}, def, p);
 
     return Object.assign({
-      likes: p.likes || 12,
+      likes: p.likes || 1,
       volume: p.spec || '標準仕様',
-      shelfLife: 'パッケージ記載',
-      tempZone: '常温',
-      shipDays: '3〜5営業日',
-      photos: [
-        { src: p.photo || imgs.tomato, cap: `1/3 ${p.title}` },
-        { src: imgs.package || p.photo, cap: '2/3 パッケージ・お届けイメージ' },
-        { src: imgs.drying || p.photo, cap: '3/3 つくり手の開発現場' }
-      ],
-      howToEat: ['そのまま素材の味をお楽しみください', '大切な方へのちょっとした手土産にもおすすめです'],
-      ingredients: '開発ルーム「食品表示・法規」ボードの承認内容に準拠',
-      allergens: 'パッケージ一括表示欄をご確認ください',
-      nutrition: '1食あたりの推定値を商品裏面に明記',
-      storage: '直射日光・高温多湿を避けて保存',
-      makersList: [{ name: p.maker || 'EN•joyコラボチーム', role: p.area || '全国' }],
-      reviews: []
+      shelfLife: p.shelfLife || 'パッケージ記載',
+      tempZone: p.tempZone || '常温',
+      shipDays: p.shipDays || '3〜5営業日',
+      photos: (Array.isArray(p.photos) && p.photos.length) ? p.photos : [{ src: p.photo || imgs.tomato, cap: p.title }],
+      howToEat: p.howToEat || ['素材本来の味わいをお楽しみください'],
+      ingredients: p.ingredients || '商品一括表示欄に記載',
+      allergens: p.allergens || '特定原材料等28品目：商品表示をご確認ください',
+      nutrition: p.nutrition || '商品裏面に記載',
+      storage: p.storage || '直射日光・高温多湿を避けて保存',
+      makersList: p.makersList || [{ name: p.maker || 'EN•joyコラボチーム', role: p.area || '全国' }],
+      reviews: p.reviews || []
     }, p);
   }
 
@@ -225,14 +182,14 @@
 
     return {
       activeTab: 'shelf',
-      shelfLayout: 'shelf', // 'shelf'(古民家木組み棚) | 'grid'(通常一覧)
+      shelfLayout: 'gallery', // ★標準を一番見やすい「gallery」へ！ ('gallery' | 'wood')
       savedOnly: false,
       query: '',
       shelfCat: 'all',
       fiftyCat: 'all',
       eventRegion: 'all',
       eventOfficialOnly: false,
-      cart: [],             // [{ id, title, price, photo, qty }]
+      cart: [],
       likedProducts: {},
       savedProducts: {},
       watchedHatchIds: {},
@@ -265,12 +222,12 @@
       const raw = JSON.parse(localStorage.getItem(MARCHE_STORE_KEY) || 'null');
       if (raw && Array.isArray(raw.shelfProducts)) {
         const merged = Object.assign(def, raw);
-        // 既存v1データにも4枚ギャラリー・食品表示・食べ方を安全補完
         merged.shelfProducts = merged.shelfProducts.map(buildRichDefaultsForProduct);
         if (!Array.isArray(merged.cart)) merged.cart = [];
         if (!merged.likedProducts) merged.likedProducts = {};
         if (!merged.savedProducts) merged.savedProducts = {};
-        if (!merged.shelfLayout) merged.shelfLayout = 'shelf';
+        // 旧'shelf'（暗色古民家棚）だった場合は見やすい'gallery'へ1回だけ自動移行
+        if (merged.shelfLayout === 'shelf' || merged.shelfLayout === 'grid') merged.shelfLayout = 'gallery';
         return merged;
       }
     } catch (e) {}
@@ -281,37 +238,21 @@
     try { localStorage.setItem(MARCHE_STORE_KEY, JSON.stringify(mStore)); } catch (e) {}
   }
 
-  // =========================================================
-  // 📤 共通：X（Twitter）/ LINE / URLコピー 共有アクション
-  // =========================================================
+  // --- 共有・カート ---
   function shareToX(text) {
     const shareUrl = location.href.split('#')[0];
-    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}&hashtags=ENjoy,en_dress`;
-    window.open(url, '_blank', 'noopener');
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}&hashtags=ENjoy,en_dress`, '_blank', 'noopener');
   }
-
   function shareToLine(text) {
     const shareUrl = location.href.split('#')[0];
-    const url = `https://line.me/R/msg/text/?${encodeURIComponent(`${text}\n${shareUrl}`)}`;
-    window.open(url, '_blank', 'noopener');
+    window.open(`https://line.me/R/msg/text/?${encodeURIComponent(`${text}\n${shareUrl}`)}`, '_blank', 'noopener');
   }
-
   async function shareCopyOrNative(title, text) {
     const shareUrl = location.href.split('#')[0];
-    if (navigator.share) {
-      try {
-        await navigator.share({ title, text, url: shareUrl });
-        return;
-      } catch (e) {}
-    }
-    try {
-      await navigator.clipboard.writeText(`${text}\n${shareUrl}`);
-      enToast('共有用の文章とリンクをコピーしました');
-    } catch {
-      enToast('共有リンクを準備しました');
-    }
+    if (navigator.share) { try { await navigator.share({ title, text, url: shareUrl }); return; } catch (e) {} }
+    try { await navigator.clipboard.writeText(`${text}\n${shareUrl}`); enToast('共有用の文章とリンクをコピーしました'); }
+    catch { enToast('共有リンクを準備しました'); }
   }
-
   function openQuickShareSheet(title, text) {
     openEnSheetHtml('SNS・友だちに共有する', title, `
       <div class="en-formula" style="font-size:12px;">${esc(text)}</div>
@@ -326,15 +267,8 @@
     document.getElementById('enQsCopyBtn')?.addEventListener('click', () => { closeEnSheet(); shareCopyOrNative(title, text); });
   }
 
-  // =========================================================
-  // 🛒 カート管理 ＆ カートモーダル
-  // =========================================================
-  function getCartTotalQty() {
-    return (mStore.cart || []).reduce((s, it) => s + (Number(it.qty) || 0), 0);
-  }
-  function getCartTotalPrice() {
-    return (mStore.cart || []).reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 0), 0);
-  }
+  function getCartTotalQty() { return (mStore.cart || []).reduce((s, it) => s + (Number(it.qty) || 0), 0); }
+  function getCartTotalPrice() { return (mStore.cart || []).reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 0), 0); }
 
   function addToCart(product, qty) {
     const q = Math.max(1, Number(qty) || 1);
@@ -346,19 +280,14 @@
     renderMarchePro();
   }
 
-  function closeCartModal() {
-    document.getElementById('en-cart-modal')?.classList.remove('open');
-  }
-
+  function closeCartModal() { document.getElementById('en-cart-modal')?.classList.remove('open'); }
   function openCartModal() {
     let modal = document.getElementById('en-cart-modal');
     if (!modal) {
-      modal = document.createElement('div');
-      modal.id = 'en-cart-modal';
+      modal = document.createElement('div'); modal.id = 'en-cart-modal';
       modal.onclick = e => { if (e.target === modal) closeCartModal(); };
       document.body.appendChild(modal);
     }
-
     const items = mStore.cart || [];
     const totalQty = getCartTotalQty();
     const totalYen = getCartTotalPrice();
@@ -398,16 +327,12 @@
         </div>
         ${items.length ? `
           <div class="en-ecd-dock" style="justify-content:space-between;">
-            <div>
-              <div class="en-meta" style="font-size:10.5px;">商品合計（税込）</div>
-              <div class="en-ecd-price" style="font-size:20px;">¥${totalYen.toLocaleString()}</div>
-            </div>
+            <div><div class="en-meta" style="font-size:10.5px;">商品合計（税込）</div><div class="en-ecd-price" style="font-size:20px;">¥${totalYen.toLocaleString()}</div></div>
             <button type="button" class="en-ecd-buy-btn" style="max-width:230px;" id="enCartCheckoutBtn">${mSvg('check','sm')} 注文手続きへ（テスト）</button>
           </div>
         ` : ''}
       </div>
     `;
-
     modal.classList.add('open');
     document.getElementById('enCartCloseBtn').onclick = closeCartModal;
     modal.querySelectorAll('[data-cqty]').forEach(btn => {
@@ -416,43 +341,31 @@
         if (!mStore.cart[idx]) return;
         mStore.cart[idx].qty += delta;
         if (mStore.cart[idx].qty <= 0) mStore.cart.splice(idx, 1);
-        saveMarcheStore();
-        openCartModal();
-        renderMarchePro();
+        saveMarcheStore(); openCartModal(); renderMarchePro();
       };
     });
     modal.querySelectorAll('[data-cdel]').forEach(btn => {
-      btn.onclick = () => {
-        mStore.cart.splice(Number(btn.getAttribute('data-cdel')), 1);
-        saveMarcheStore();
-        openCartModal();
-        renderMarchePro();
-      };
+      btn.onclick = () => { mStore.cart.splice(Number(btn.getAttribute('data-cdel')), 1); saveMarcheStore(); openCartModal(); renderMarchePro(); };
     });
     document.getElementById('enCartCheckoutBtn')?.addEventListener('click', () => {
-      const sum = getCartTotalPrice();
-      const cnt = getCartTotalQty();
-      mStore.cart = [];
-      saveMarcheStore();
-      closeCartModal();
-      renderMarchePro();
+      const sum = getCartTotalPrice(), cnt = getCartTotalQty();
+      mStore.cart = []; saveMarcheStore(); closeCartModal(); renderMarchePro();
       enToast(`テスト注文完了（${cnt}点・合計¥${sum.toLocaleString()}）！ご応援ありがとうございます`);
     });
   }
 
   // =========================================================
   // 📦 ふたを開けたら情報ぎっしり！リッチ商品詳細モーダル
+  //    （巣立ちゲートからのプレビューモードにも対応）
   // =========================================================
-  function closeEcDetailModal() {
-    document.getElementById('en-ec-detail-modal')?.classList.remove('open');
-  }
+  function closeEcDetailModal() { document.getElementById('en-ec-detail-modal')?.classList.remove('open'); }
 
-  function openEcDetailModal(product) {
+  function openEcDetailModal(product, opts = {}) {
     const p = buildRichDefaultsForProduct(product);
+    const isPreview = !!opts.previewMode;
     let modal = document.getElementById('en-ec-detail-modal');
     if (!modal) {
-      modal = document.createElement('div');
-      modal.id = 'en-ec-detail-modal';
+      modal = document.createElement('div'); modal.id = 'en-ec-detail-modal';
       modal.onclick = e => { if (e.target === modal) closeEcDetailModal(); };
       document.body.appendChild(modal);
     }
@@ -466,23 +379,28 @@
       const liked = !!mStore.likedProducts[p.id];
       const saved = !!mStore.savedProducts[p.id];
       const likeCount = (p.likes || 0) + (liked ? 1 : 0);
-      const shareText = `【EN•マルシェ】${p.title}（¥${Number(p.price).toLocaleString()}）\n${p.story.slice(0, 70)}`;
+      const shareText = `【EN•マルシェ】${p.title}（¥${Number(p.price).toLocaleString()}）\n${String(p.story || '').slice(0, 70)}`;
+
+      const hist = p.devHistory || null;
+      const hasHistory = !!(hist && (
+        (hist.timeline && hist.timeline.length) ||
+        hist.protoStory || hist.pollResult || hist.whiteboardImg
+      ));
 
       modal.innerHTML = `
         <div class="en-ecd-shell">
           <div class="en-ecd-head">
-            <span class="en-pill" style="font-size:10px;">${esc(p.badge || 'EN•マルシェ')}</span>
+            <span class="en-pill" style="font-size:10px;">${isPreview ? '出品プレビュー' : esc(p.badge || 'EN•マルシェ')}</span>
             <strong class="en-ecd-head-title">${esc(p.title)}</strong>
             <button type="button" class="en-act-btn" style="padding:5px 9px;" id="enEcdCloseBtn">${mSvg('x','sm')}</button>
           </div>
 
           <div class="en-ecd-scroll">
             <div class="en-ecd-hero-grid">
-              <!-- 左：複数枚スワイプギャラリー -->
               <div class="en-ecd-gallery">
                 <div class="en-ecd-main-stage" id="enEcdMainStage">
                   <img src="${curPhoto.src}" alt="">
-                  <span class="en-ecd-cap">${esc(curPhoto.cap)}</span>
+                  <span class="en-ecd-cap">${esc(curPhoto.cap || `${photoIdx + 1}/${photos.length}`)}</span>
                   ${photos.length > 1 ? `
                     <button type="button" class="en-ecd-nav-btn prev" id="enEcdPrevPh">${mSvg('chevL')}</button>
                     <button type="button" class="en-ecd-nav-btn next" id="enEcdNextPh">${mSvg('chevR')}</button>
@@ -490,16 +408,11 @@
                 </div>
                 ${photos.length > 1 ? `
                   <div class="en-ecd-thumbs">
-                    ${photos.map((ph, i) => `
-                      <button type="button" class="en-ecd-thumb ${i === photoIdx ? 'active' : ''}" data-ecdph="${i}">
-                        <img src="${ph.src}" alt="">
-                      </button>
-                    `).join('')}
+                    ${photos.map((ph, i) => `<button type="button" class="en-ecd-thumb ${i === photoIdx ? 'active' : ''}" data-ecdph="${i}"><img src="${ph.src}" alt=""></button>`).join('')}
                   </div>
                 ` : ''}
               </div>
 
-              <!-- 右：コア情報・4仕様・SNS共有 -->
               <div class="en-ecd-core">
                 <div class="en-title" style="font-size:16.5px;line-height:1.35;">${esc(p.title)}</div>
                 <div class="en-meta">${mSvg('pin','sm')} ${esc(p.area)} ／ ${esc(p.maker)}</div>
@@ -519,21 +432,38 @@
                   ${(p.channels || []).map(c => `<span class="en-pill">${esc(c)}</span>`).join('')}
                 </div>
 
-                <div class="en-share-bar">
-                  <button type="button" class="en-share-btn line" id="enEcdShareLine">${mSvg('chat','sm')} LINEで送る</button>
-                  <button type="button" class="en-share-btn x" id="enEcdShareX">${mSvg('ext','sm')} Xで共有</button>
-                  <button type="button" class="en-share-btn" id="enEcdShareCopy">${mSvg('copy','sm')} URLコピー</button>
-                </div>
+                ${!isPreview ? `
+                  <div class="en-share-bar">
+                    <button type="button" class="en-share-btn line" id="enEcdShareLine">${mSvg('chat','sm')} LINEで送る</button>
+                    <button type="button" class="en-share-btn x" id="enEcdShareX">${mSvg('ext','sm')} Xで共有</button>
+                    <button type="button" class="en-share-btn" id="enEcdShareCopy">${mSvg('copy','sm')} URLコピー</button>
+                  </div>
+                ` : ''}
               </div>
             </div>
 
-            <!-- ① こだわり・誕生ストーリー -->
             <div class="en-ecd-sec">
               <div class="en-ecd-sec-h"><span>${mSvg('sparkle','sm')} こだわり・誕生ストーリー</span></div>
               <p class="en-text">${esc(p.story)}</p>
             </div>
 
-            <!-- ② おすすめの食べ方・使い方 -->
+            ${hasHistory ? `
+              <div class="en-ecd-sec">
+                <div class="en-ecd-sec-h">
+                  <span>${mSvg('clock','sm')} 開発ヒストリー（開示承認済み）</span>
+                  <span class="en-scope-badge public">PUBLIC</span>
+                </div>
+                ${(hist.timeline && hist.timeline.length) ? `
+                  <div class="en-hist-timeline">
+                    ${hist.timeline.map(step => `<div class="en-hist-step">${esc(step)}</div>`).join('')}
+                  </div>
+                ` : ''}
+                ${hist.protoStory ? `<div class="en-ecd-eat-row"><strong>試作のこだわり：</strong>${esc(hist.protoStory)}</div>` : ''}
+                ${hist.pollResult ? `<div class="en-ecd-eat-row"><strong>投票で決定：</strong>${esc(hist.pollResult)}</div>` : ''}
+                ${hist.whiteboardImg ? `<img class="en-hist-wb-img" src="${hist.whiteboardImg}" id="enHistWbZoom" alt="開発ラフ">` : ''}
+              </div>
+            ` : ''}
+
             <div class="en-ecd-sec">
               <div class="en-ecd-sec-h"><span>${mSvg('star','sm')} おすすめの楽しみ方・掛け合わせ</span></div>
               <div class="en-ecd-eat-list">
@@ -541,12 +471,8 @@
               </div>
             </div>
 
-            <!-- ③ 食品表示・アレルゲン・栄養成分（EN•joyならではの安心詳細） -->
             <div class="en-ecd-sec">
-              <div class="en-ecd-sec-h">
-                <span>${mSvg('shield','sm')} 原材料・アレルゲン・栄養成分</span>
-                <span class="en-meta" style="font-size:10px;">確認済み情報</span>
-              </div>
+              <div class="en-ecd-sec-h"><span>${mSvg('shield','sm')} 原材料・アレルゲン・栄養成分</span><span class="en-meta" style="font-size:10px;">確認済み情報</span></div>
               <table class="en-ecd-legal-tbl">
                 <tr><th>原材料・素材</th><td>${esc(p.ingredients)}</td></tr>
                 <tr><th>アレルゲン</th><td><strong>${esc(p.allergens)}</strong></td></tr>
@@ -555,142 +481,122 @@
               </table>
             </div>
 
-            <!-- ④ つくり手メンバー -->
             <div class="en-ecd-sec">
               <div class="en-ecd-sec-h"><span>${mSvg('users','sm')} この商品をつくった仲間</span></div>
               <div class="en-ecd-eat-list">
-                ${(p.makersList || []).map(mk => `
-                  <div class="en-ecd-eat-row"><strong>${esc(mk.name)}</strong><div class="en-meta">${esc(mk.role)}</div></div>
-                `).join('')}
+                ${(p.makersList || []).map(mk => `<div class="en-ecd-eat-row"><strong>${esc(mk.name)}</strong><div class="en-meta">${esc(mk.role)}</div></div>`).join('')}
               </div>
             </div>
 
-            <!-- ⑤ みんなの試食・購入レビュー -->
-            <div class="en-ecd-sec">
-              <div class="en-ecd-sec-h"><span>${mSvg('chat','sm')} みんなの声・レビュー（${(p.reviews || []).length}件）</span></div>
-              ${(p.reviews || []).length ? p.reviews.map(rv => `
-                <div class="en-ecd-eat-row"><strong>${esc(rv.author)}</strong><div>${esc(rv.text)}</div></div>
-              `).join('') : '<div class="en-meta">最初の感想を届けてみませんか？</div>'}
-              <div class="en-row" style="margin-top:2px;">
-                <input id="enEcdRevIn" class="en-input-field" placeholder="食べた感想や応援コメントを書く...">
-                <button type="button" class="en-act-btn primary" id="enEcdRevSend">投稿</button>
+            ${!isPreview ? `
+              <div class="en-ecd-sec">
+                <div class="en-ecd-sec-h"><span>${mSvg('chat','sm')} みんなの声・レビュー（${(p.reviews || []).length}件）</span></div>
+                ${(p.reviews || []).length ? p.reviews.map(rv => `<div class="en-ecd-eat-row"><strong>${esc(rv.author)}</strong><div>${esc(rv.text)}</div></div>`).join('') : '<div class="en-meta">最初の感想を届けてみませんか？</div>'}
+                <div class="en-row" style="margin-top:2px;">
+                  <input id="enEcdRevIn" class="en-input-field" placeholder="食べた感想や応援コメントを書く...">
+                  <button type="button" class="en-act-btn primary" id="enEcdRevSend">投稿</button>
+                </div>
               </div>
-            </div>
+            ` : ''}
           </div>
 
-          <!-- 固定購入ドック -->
           <div class="en-ecd-dock">
-            <button type="button" class="en-ecd-dock-ico ${liked ? 'liked' : ''}" id="enEcdLikeBtn">
-              ${mSvg('heart', liked ? 'filled' : '')}<span>${likeCount}</span>
-            </button>
-            <button type="button" class="en-ecd-dock-ico ${saved ? 'saved' : ''}" id="enEcdSaveBtn">
-              ${mSvg('bookmark', saved ? 'filled' : '')}<span>${saved ? '保存済' : '保存'}</span>
-            </button>
-            <div class="en-qty-box">
-              <button type="button" class="en-qty-btn" id="enEcdQtyMinus">−</button>
-              <span class="en-qty-val">${pickQty}</span>
-              <button type="button" class="en-qty-btn" id="enEcdQtyPlus">＋</button>
-            </div>
-            <button type="button" class="en-ecd-buy-btn" id="enEcdAddCartBtn">
-              ${mSvg('cart','sm')} <span>カートに入れる</span>
-            </button>
+            ${isPreview ? `
+              <button type="button" class="en-ecd-buy-btn" id="enEcdPreviewCloseBtn">${mSvg('check','sm')} この見え方でOK（登録画面へ戻る）</button>
+            ` : `
+              <button type="button" class="en-ecd-dock-ico ${liked ? 'liked' : ''}" id="enEcdLikeBtn">${mSvg('heart', liked ? 'filled' : '')}<span>${likeCount}</span></button>
+              <button type="button" class="en-ecd-dock-ico ${saved ? 'saved' : ''}" id="enEcdSaveBtn">${mSvg('bookmark', saved ? 'filled' : '')}<span>${saved ? '保存済' : '保存'}</span></button>
+              <div class="en-qty-box">
+                <button type="button" class="en-qty-btn" id="enEcdQtyMinus">−</button>
+                <span class="en-qty-val">${pickQty}</span>
+                <button type="button" class="en-qty-btn" id="enEcdQtyPlus">＋</button>
+              </div>
+              <button type="button" class="en-ecd-buy-btn" id="enEcdAddCartBtn">${mSvg('cart','sm')} <span>カートに入れる</span></button>
+            `}
           </div>
         </div>
       `;
 
       modal.querySelector('#enEcdCloseBtn').onclick = closeEcDetailModal;
+      modal.querySelector('#enEcdPreviewCloseBtn')?.addEventListener('click', closeEcDetailModal);
+      modal.querySelector('#enHistWbZoom')?.addEventListener('click', () => {
+        if (typeof openEnLightbox === 'function' && hist?.whiteboardImg) openEnLightbox(hist.whiteboardImg);
+      });
 
-      // ギャラリー切替・スワイプ・拡大表示
       const stage = modal.querySelector('#enEcdMainStage');
       if (stage) {
-        stage.onclick = e => {
-          if (e.target.closest('button')) return;
-          if (typeof openEnLightbox === 'function') openEnLightbox(curPhoto.src);
-        };
+        stage.onclick = e => { if (!e.target.closest('button') && typeof openEnLightbox === 'function') openEnLightbox(curPhoto.src); };
         let sx = 0;
         stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
         stage.addEventListener('touchend', e => {
           const dx = e.changedTouches[0].clientX - sx;
-          if (Math.abs(dx) > 40 && photos.length > 1) {
-            photoIdx = (photoIdx + (dx < 0 ? 1 : photos.length - 1)) % photos.length;
-            renderModal();
-          }
+          if (Math.abs(dx) > 40 && photos.length > 1) { photoIdx = (photoIdx + (dx < 0 ? 1 : photos.length - 1)) % photos.length; renderModal(); }
         }, { passive: true });
       }
       modal.querySelector('#enEcdPrevPh')?.addEventListener('click', e => { e.stopPropagation(); photoIdx = (photoIdx + photos.length - 1) % photos.length; renderModal(); });
       modal.querySelector('#enEcdNextPh')?.addEventListener('click', e => { e.stopPropagation(); photoIdx = (photoIdx + 1) % photos.length; renderModal(); });
       modal.querySelectorAll('[data-ecdph]').forEach(b => { b.onclick = () => { photoIdx = Number(b.getAttribute('data-ecdph')); renderModal(); }; });
 
-      // 共有ボタン
       modal.querySelector('#enEcdShareLine')?.addEventListener('click', () => shareToLine(shareText));
       modal.querySelector('#enEcdShareX')?.addEventListener('click', () => shareToX(shareText));
       modal.querySelector('#enEcdShareCopy')?.addEventListener('click', () => shareCopyOrNative(p.title, shareText));
 
-      // レビュー投稿
       modal.querySelector('#enEcdRevSend')?.addEventListener('click', () => {
         const txt = cleanText(modal.querySelector('#enEcdRevIn')?.value.trim() || '', 240);
         if (!txt) return;
         const who = (enViewState?.profile?.name && enViewState.profile.name !== 'マイ名刺') ? enViewState.profile.name : 'あなた';
         const target = mStore.shelfProducts.find(x => x.id === p.id);
-        if (target) {
-          target.reviews = target.reviews || [];
-          target.reviews.unshift({ author: who, text: txt });
-        }
+        if (target) { target.reviews = target.reviews || []; target.reviews.unshift({ author: who, text: txt }); }
         p.reviews = target ? target.reviews : [{ author: who, text: txt }, ...(p.reviews || [])];
-        saveMarcheStore();
-        enToast('レビューを投稿しました');
-        renderModal();
+        saveMarcheStore(); enToast('レビューを投稿しました'); renderModal();
       });
 
-      // いいね・保存・数量・カート投入
-      modal.querySelector('#enEcdLikeBtn').onclick = () => {
-        mStore.likedProducts[p.id] = !mStore.likedProducts[p.id];
-        saveMarcheStore();
-        renderModal();
-        renderMarchePro();
-      };
-      modal.querySelector('#enEcdSaveBtn').onclick = () => {
-        mStore.savedProducts[p.id] = !mStore.savedProducts[p.id];
-        saveMarcheStore();
-        enToast(mStore.savedProducts[p.id] ? 'お気に入り棚に保存しました' : '保存を解除しました');
-        renderModal();
-        renderMarchePro();
-      };
-      modal.querySelector('#enEcdQtyMinus').onclick = () => { pickQty = Math.max(1, pickQty - 1); renderModal(); };
-      modal.querySelector('#enEcdQtyPlus').onclick = () => { pickQty = Math.min(20, pickQty + 1); renderModal(); };
-      modal.querySelector('#enEcdAddCartBtn').onclick = () => {
-        addToCart(p, pickQty);
-        closeEcDetailModal();
-        openCartModal();
-      };
+      modal.querySelector('#enEcdLikeBtn')?.addEventListener('click', () => { mStore.likedProducts[p.id] = !mStore.likedProducts[p.id]; saveMarcheStore(); renderModal(); renderMarchePro(); });
+      modal.querySelector('#enEcdSaveBtn')?.addEventListener('click', () => { mStore.savedProducts[p.id] = !mStore.savedProducts[p.id]; saveMarcheStore(); enToast(mStore.savedProducts[p.id] ? 'お気に入り棚に保存しました' : '保存を解除しました'); renderModal(); renderMarchePro(); });
+      modal.querySelector('#enEcdQtyMinus')?.addEventListener('click', () => { pickQty = Math.max(1, pickQty - 1); renderModal(); });
+      modal.querySelector('#enEcdQtyPlus')?.addEventListener('click', () => { pickQty = Math.min(20, pickQty + 1); renderModal(); });
+      modal.querySelector('#enEcdAddCartBtn')?.addEventListener('click', () => { addToCart(p, pickQty); closeEcDetailModal(); openCartModal(); });
     };
 
     renderModal();
     modal.classList.add('open');
   }
 
-  // =========================================================
-  // 🌙 夜間自動リサーチJSON（enjoy_daily_feed.json）自動ローダー
-  // =========================================================
+  // ★巣立ちゲートv2からリッチ商品をそのまま出品できるAPI
+  function publishGraduatedProduct(productObj) {
+    const rich = buildRichDefaultsForProduct(productObj);
+    const idx = mStore.shelfProducts.findIndex(x => x.id === rich.id || (rich.sourceLabId && x.sourceLabId === rich.sourceLabId));
+    if (idx >= 0) mStore.shelfProducts[idx] = rich;
+    else mStore.shelfProducts.unshift(rich);
+    mStore.activeTab = 'shelf';
+    saveMarcheStore();
+    renderMarchePro();
+    return rich;
+  }
+
+  window.EN_MARCHE_API = {
+    openEcDetailModal,
+    publishGraduatedProduct,
+    renderMarchePro
+  };
+
+  // --- 夜間JSON・50:50・イベント（v2継承） ---
   async function tryLoadDailyResearchFeed() {
-    const paths = ['./enjoy_daily_feed.json', './data/enjoy_daily_feed.json'];
-    for (const p of paths) {
+    for (const p of ['./enjoy_daily_feed.json', './data/enjoy_daily_feed.json']) {
       try {
         const res = await fetch(p, { cache: 'no-store' });
         if (!res.ok) continue;
         const json = await res.json();
-        if (!json || typeof json !== 'object') continue;
-        const incomingEvents = json.marche_events || json.events || json.flea_markets || [];
-        if (Array.isArray(incomingEvents) && incomingEvents.length) {
+        const incomingEvents = json?.marche_events || json?.events || json?.flea_markets || [];
+        if (Array.isArray(incomingEvents)) {
           incomingEvents.forEach((ev, idx) => {
             const title = cleanText(ev.title || ev.name || '', 80);
             if (!title || mStore.events.some(x => x.title === title)) return;
             mStore.events.push({
-              id: 'ev-json-' + idx + '-' + Date.now(), official: false,
-              org: cleanText(ev.organizer || '夜間自動収集', 30), date: cleanText(ev.date || '2026-12-31', 16),
-              dateText: cleanText(ev.date_text || ev.date || '日程確認', 30), pref: cleanText(ev.pref || ev.prefecture || '', 10),
-              area: cleanText(ev.area || ev.location || ev.pref || '全国', 60), title,
-              kind: cleanText(ev.category || '蚤の市・マルシェ', 20), note: cleanText(ev.summary || ev.note || '', 140),
+              id: 'ev-json-' + idx + '-' + Date.now(), official: false, org: cleanText(ev.organizer || '夜間自動収集', 30),
+              date: cleanText(ev.date || '2026-12-31', 16), dateText: cleanText(ev.date_text || ev.date || '日程確認', 30),
+              pref: cleanText(ev.pref || ev.prefecture || '', 10), area: cleanText(ev.area || ev.location || ev.pref || '全国', 60),
+              title, kind: cleanText(ev.category || '蚤の市・マルシェ', 20), note: cleanText(ev.summary || ev.note || '', 140),
               url: cleanUrl(ev.url || ''), source: '夜間JSON'
             });
           });
@@ -703,24 +609,18 @@
     }
   }
 
-  // =========================================================
-  // ⚖️ 50:50 登録＆統合ロジック
-  // =========================================================
   function registerFiftyItem({ name, url, reviewText, cat, priceNote, author }) {
     const cleanName = cleanText(name, 80).trim();
     const cleanReview = cleanText(reviewText, 240).trim();
     const safeUrl = cleanUrl(url);
     if (!cleanName) return null;
-
     const who = cleanText(author || (enViewState?.profile?.name !== 'マイ名刺' ? enViewState?.profile?.name : 'あなた'), 30);
     const existing = mStore.fiftyItems.find(x => x.name.trim().toLowerCase() === cleanName.toLowerCase());
     if (existing) {
       if (cleanReview) existing.reviews.unshift({ id: 'rv-' + Date.now(), author: who, text: cleanReview, applied: 0 });
       if (!existing.url && safeUrl) existing.url = safeUrl;
-      saveMarcheStore();
-      return { merged: true, item: existing };
+      saveMarcheStore(); return { merged: true, item: existing };
     }
-
     const imgs = (typeof EN_IMAGES !== 'undefined') ? EN_IMAGES : {};
     const photoMap = { gear: imgs.gear, pack: imgs.package, food: imgs.jam };
     const created = {
@@ -729,9 +629,7 @@
       pairing: 'つぶやき・現場の声から発掘されたおすすめアイテムです', stats: { op: 0, disc: 0, maker: 0 }, lastRoute: '',
       reviews: cleanReview ? [{ id: 'rv-' + Date.now(), author: who, text: cleanReview, applied: 0 }] : []
     };
-    mStore.fiftyItems.unshift(created);
-    saveMarcheStore();
-    return { merged: false, item: created };
+    mStore.fiftyItems.unshift(created); saveMarcheStore(); return { merged: false, item: created };
   }
 
   function executeFiftyLinkRotation(itemId, viaAuthor) {
@@ -759,8 +657,7 @@
       }
     }
     item.lastRoute = `最新遷移先：${routeLabel}`;
-    saveMarcheStore();
-    enToast(`50:50自動切替 → ${routeLabel}`);
+    saveMarcheStore(); enToast(`50:50自動切替 → ${routeLabel}`);
     if (item.url) window.open(item.url, '_blank', 'noopener');
     window.renderEnShop();
   }
@@ -773,7 +670,7 @@
         <div><div class="en-meta" style="font-weight:800;margin-bottom:3px;">価格目安（任意）</div><input id="enF50Price" class="en-input-field" placeholder="例：¥3,980目安"></div>
       </div>
       <div><div class="en-meta" style="font-weight:800;margin-bottom:3px;">楽天・Amazon等のURL（https://〜）</div><input id="enF50Url" class="en-input-field" type="url" placeholder="https://..."></div>
-      <div><div class="en-meta" style="font-weight:800;margin-bottom:3px;">現場で使った一言レビュー（必須）</div><textarea id="enF50Rev" class="en-input-field" rows="2" placeholder="例：軽自動車に積めて設営30秒！小瓶ジャムがすごく映えます。"></textarea></div>
+      <div><div class="en-meta" style="font-weight:800;margin-bottom:3px;">現場で使った一言レビュー（必須）</div><textarea id="enF50Rev" class="en-input-field" rows="2" placeholder="例：軽自動車に積めて設営30秒！"></textarea></div>
       <label class="en-row" style="font-size:12px;font-weight:700;cursor:pointer;"><input type="checkbox" id="enF50AlsoTweet" checked><span>同時につぶやきタイムラインにもシェアする</span></label>
       <button type="button" class="en-act-btn primary" style="justify-content:center;" id="enF50SubmitBtn">${mSvg('scale','sm')} 50:50 へ登録する</button>
     `);
@@ -800,7 +697,7 @@
         <div><div class="en-meta" style="font-weight:800;margin-bottom:3px;">都道府県</div><select id="enEvPrefIn" class="en-input-field">${allPrefs.map(p => `<option value="${p}" ${p === '大阪府' ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
       </div>
       <div><div class="en-meta" style="font-weight:800;margin-bottom:3px;">会場・エリア詳細</div><input id="enEvAreaIn" class="en-input-field" placeholder="例：大阪府 寝屋川市・香里園駅前広場"></div>
-      <div><div class="en-meta" style="font-weight:800;margin-bottom:3px;">見どころ・出店条件メモ</div><textarea id="enEvNoteIn" class="en-input-field" rows="2" placeholder="例：EN•joyメンバー優先枠あり・試食提供OK"></textarea></div>
+      <div><div class="en-meta" style="font-weight:800;margin-bottom:3px;">見どころ・出店条件メモ</div><textarea id="enEvNoteIn" class="en-input-field" rows="2"></textarea></div>
       <label class="en-row" style="font-size:12px;font-weight:800;cursor:pointer;"><input type="checkbox" id="enEvOfficialChk" checked><span>EN•joy / en.dress 公式・主催イベント枠として上部ピックアップ</span></label>
       <button type="button" class="en-act-btn primary" style="justify-content:center;" id="enEvSaveBtn">${mSvg('calendar','sm')} 日程に掲載する</button>
     `);
@@ -831,7 +728,8 @@
             id: 'hatch-live-' + l.id, labId: l.id, stageLabel: stNames[d.stage] || '商品化準備中', pct: Math.max(60, gate.pct || 65),
             eta: '商品化寸前（ラボ連動）', title: l.title, maker: `${enViewState.profile?.name || 'マイ名刺'} × 開発チーム`,
             area: enViewState.profile?.area || '全国', estPrice: d.launch?.detailPrice ? `予定 ¥${Number(d.launch.detailPrice).toLocaleString()}` : '価格調整中',
-            photo: d.launch?.photo || l.photo || EN_IMAGES.tomato, publicNote: d.publicStory || '開発チームで試作を進めています！応援よろしくお願いします。', cheers: 12
+            photo: d.launch?.photos?.[0]?.src || d.launch?.photo || l.photo || EN_IMAGES.tomato,
+            publicNote: d.publicStory || '開発チームで試作を進めています！応援よろしくお願いします。', cheers: 12
           });
         }
       });
@@ -841,7 +739,7 @@
   }
 
   // =========================================================
-  // 🎪 メイン描画：renderMarchePro（v2）
+  // 🎪 メイン描画：renderMarchePro（v3）
   // =========================================================
   function renderMarchePro() {
     const sec = document.getElementById('view-shop');
@@ -890,22 +788,10 @@
             <div class="en-ssearch-panel" id="enMarcheSearchPanel">
               <div class="en-ssearch-sec">
                 <div class="en-ssearch-sec-lbl"><span>${tab === 'events' ? '地域ブロックで絞り込み（全国対応）' : 'カテゴリで絞り込み'}</span></div>
-                <div class="en-ssearch-chips">
-                  ${sc.chips.map(([val, lbl]) => `<button type="button" class="en-ssearch-chip ${sc.cur === val ? 'active' : ''}" data-mchip="${val}">${esc(lbl)}</button>`).join('')}
-                </div>
+                <div class="en-ssearch-chips">${sc.chips.map(([val, lbl]) => `<button type="button" class="en-ssearch-chip ${sc.cur === val ? 'active' : ''}" data-mchip="${val}">${esc(lbl)}</button>`).join('')}</div>
               </div>
-              ${tab === 'shelf' ? `
-                <label class="en-row" style="font-size:11.5px;font-weight:800;cursor:pointer;">
-                  <input type="checkbox" id="enShelfSavedOnlyChk" ${mStore.savedOnly ? 'checked' : ''}>
-                  <span>保存した商品だけ表示する</span>
-                </label>
-              ` : ''}
-              ${tab === 'events' ? `
-                <label class="en-row" style="font-size:11.5px;font-weight:800;cursor:pointer;">
-                  <input type="checkbox" id="enEvOffOnlyChk" ${mStore.eventOfficialOnly ? 'checked' : ''}>
-                  <span>EN•joy / en.dress 公式・主催イベントのみ表示</span>
-                </label>
-              ` : ''}
+              ${tab === 'shelf' ? `<label class="en-row" style="font-size:11.5px;font-weight:800;cursor:pointer;"><input type="checkbox" id="enShelfSavedOnlyChk" ${mStore.savedOnly ? 'checked' : ''}><span>保存した商品だけ表示する</span></label>` : ''}
+              ${tab === 'events' ? `<label class="en-row" style="font-size:11.5px;font-weight:800;cursor:pointer;"><input type="checkbox" id="enEvOffOnlyChk" ${mStore.eventOfficialOnly ? 'checked' : ''}><span>EN•joy / en.dress 公式・主催イベントのみ表示</span></label>` : ''}
               <div class="en-ssearch-foot">
                 <button type="button" class="en-act-btn" style="padding:4px 9px;font-size:11px;" id="enMarcheResetFilter">リセット</button>
                 <button type="button" class="en-act-btn primary" style="padding:4px 12px;font-size:11px;" id="enMarcheClosePanel">閉じる</button>
@@ -927,7 +813,6 @@
       const qWords = (mStore.query || '').trim().toLowerCase().split(/[\s ]+/).filter(Boolean);
       const matchQ = text => !qWords.length || qWords.every(w => String(text || '').toLowerCase().includes(w));
 
-      // --- ① 商品棚（古民家シェルフ ⇄ シンプル一覧） ---
       if (tab === 'shelf') {
         const gradExtra = (enViewState?.marcheItems || [])
           .filter(x => x.type === 'product' && !mStore.shelfProducts.some(sp => sp.title === x.title))
@@ -944,111 +829,105 @@
           matchQ(`${p.title} ${p.maker} ${p.area} ${p.ingredients || ''} ${p.story || ''}`)
         );
 
-        const isShelf = mStore.shelfLayout !== 'grid';
+        const isWood = mStore.shelfLayout === 'wood';
+        const isPc = document.documentElement.classList.contains('en-pc-mode');
+        const perRow = isPc ? 3 : 2;
+
+        // 明るい木棚用：2個（PCは3個）ごとに1段の棚板を生成
+        const buildWoodRows = () => {
+          let html = '';
+          for (let i = 0; i < filtered.length; i += perRow) {
+            const chunk = filtered.slice(i, i + perRow);
+            html += `
+              <div class="en-light-shelf-row">
+                <div class="en-light-shelf-items">
+                  ${chunk.map(p => {
+                    const liked = !!mStore.likedProducts[p.id];
+                    const saved = !!mStore.savedProducts[p.id];
+                    const phCnt = (p.photos && p.photos.length) || 1;
+                    return `
+                      <div class="en-light-shelf-unit" data-openec="${p.id}">
+                        <div class="en-light-shelf-photo">
+                          <img src="${p.photos?.[0]?.src || p.photo}" alt="" loading="lazy">
+                          <span class="en-cubby-photo-cnt">${mSvg('image','sm')} ${phCnt}</span>
+                          <div class="en-cubby-quick-acts" onclick="event.stopPropagation()">
+                            <button type="button" class="en-cubby-icon-btn ${saved ? 'saved' : ''}" data-shsave="${p.id}">${mSvg('bookmark', saved ? 'sm filled' : 'sm')}</button>
+                            <button type="button" class="en-cubby-icon-btn ${liked ? 'liked' : ''}" data-shlike="${p.id}">${mSvg('heart', liked ? 'sm filled' : 'sm')}</button>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="en-light-plank"></div>
+                <div class="en-light-shelf-meta">
+                  ${chunk.map(p => {
+                    const lCnt = (p.likes || 0) + (mStore.likedProducts[p.id] ? 1 : 0);
+                    return `
+                      <div class="en-light-meta-cell" data-openec="${p.id}">
+                        <div class="en-ec-name">${esc(p.title)}</div>
+                        <div class="en-ec-foot">
+                          <span class="en-ec-price">¥${Number(p.price).toLocaleString()}</span>
+                          <span class="en-ec-like-cnt">${mSvg('heart','sm')} ${lCnt}</span>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }
+          return html;
+        };
 
         bodySlot.innerHTML = `
           <div class="en-shelf-toolbar">
             <span class="en-meta" style="font-weight:800;">タップで複数写真・成分・詳細を見る（${filtered.length}品）</span>
             <div class="en-shelf-view-sw">
-              <button type="button" class="en-shelf-view-btn ${isShelf ? 'active' : ''}" data-slayout="shelf">古民家棚</button>
-              <button type="button" class="en-shelf-view-btn ${!isShelf ? 'active' : ''}" data-slayout="grid">一覧</button>
+              <button type="button" class="en-shelf-view-btn ${!isWood ? 'active' : ''}" data-slayout="gallery">ギャラリー</button>
+              <button type="button" class="en-shelf-view-btn ${isWood ? 'active' : ''}" data-slayout="wood">木棚</button>
             </div>
           </div>
 
-          ${!filtered.length ? '<div class="en-area-empty">条件に合う商品がまだありません</div>' : isShelf ? `
-            <div class="en-kominka-wall">
-              <div class="en-kominka-topbeam">
-                <span class="en-kominka-brand">en. GALLERY SHELF</span>
-                <span class="en-kominka-sub">物語を飾る商品棚</span>
-              </div>
-              <div class="en-shelf-grid">
-                ${filtered.map(p => {
-                  const liked = !!mStore.likedProducts[p.id];
-                  const saved = !!mStore.savedProducts[p.id];
-                  const phCnt = (p.photos && p.photos.length) || 1;
-                  const lCnt = (p.likes || 0) + (liked ? 1 : 0);
-                  return `
-                    <div class="en-shelf-cubby" data-openec="${p.id}">
-                      <div class="en-cubby-stage">
-                        <img src="${p.photos?.[0]?.src || p.photo}" alt="" loading="lazy">
-                        <span class="en-cubby-photo-cnt">${mSvg('image','sm')} ${phCnt}</span>
-                        <div class="en-cubby-quick-acts" onclick="event.stopPropagation()">
-                          <button type="button" class="en-cubby-icon-btn ${saved ? 'saved' : ''}" data-shsave="${p.id}" aria-label="保存">${mSvg('bookmark', saved ? 'sm filled' : 'sm')}</button>
-                          <button type="button" class="en-cubby-icon-btn ${liked ? 'liked' : ''}" data-shlike="${p.id}" aria-label="いいね">${mSvg('heart', liked ? 'sm filled' : 'sm')}</button>
-                        </div>
-                      </div>
-                      <div class="en-shelf-plank">
-                        <div class="en-plank-name">${esc(p.title)}</div>
-                        <div class="en-plank-meta">
-                          <span>¥${Number(p.price).toLocaleString()}</span>
-                          <span class="en-plank-like">${mSvg('heart','sm')} ${lCnt}</span>
-                        </div>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          ` : `
+          ${!filtered.length ? '<div class="en-area-empty">条件に合う商品がまだありません</div>' : !isWood ? `
             <div class="en-ec-grid">
               ${filtered.map(p => {
                 const liked = !!mStore.likedProducts[p.id];
                 const saved = !!mStore.savedProducts[p.id];
                 const phCnt = (p.photos && p.photos.length) || 1;
+                const lCnt = (p.likes || 0) + (liked ? 1 : 0);
                 return `
                   <div class="en-ec-item" data-openec="${p.id}">
                     <div class="en-ec-thumb">
                       <img src="${p.photos?.[0]?.src || p.photo}" alt="" loading="lazy">
                       <span class="en-cubby-photo-cnt">${mSvg('image','sm')} ${phCnt}</span>
                       <div class="en-cubby-quick-acts" onclick="event.stopPropagation()">
-                        <button type="button" class="en-cubby-icon-btn ${saved ? 'saved' : ''}" data-shsave="${p.id}">${mSvg('bookmark', saved ? 'sm filled' : 'sm')}</button>
-                        <button type="button" class="en-cubby-icon-btn ${liked ? 'liked' : ''}" data-shlike="${p.id}">${mSvg('heart', liked ? 'sm filled' : 'sm')}</button>
+                        <button type="button" class="en-cubby-icon-btn ${saved ? 'saved' : ''}" data-shsave="${p.id}" aria-label="保存">${mSvg('bookmark', saved ? 'sm filled' : 'sm')}</button>
+                        <button type="button" class="en-cubby-icon-btn ${liked ? 'liked' : ''}" data-shlike="${p.id}" aria-label="いいね">${mSvg('heart', liked ? 'sm filled' : 'sm')}</button>
                       </div>
                     </div>
                     <div class="en-ec-body">
                       <div class="en-ec-name">${esc(p.title)}</div>
+                      <div class="en-ec-area">${esc(p.area)}</div>
                       <div class="en-ec-foot">
                         <span class="en-ec-price">¥${Number(p.price).toLocaleString()}</span>
-                        <span class="en-meta" style="font-size:10px;">${esc(p.area)}</span>
+                        <span class="en-ec-like-cnt">${mSvg('heart','sm')} ${lCnt}</span>
                       </div>
                     </div>
                   </div>
                 `;
               }).join('')}
             </div>
-          `}
+          ` : `<div class="en-light-shelf">${buildWoodRows()}</div>`}
         `;
 
-        bodySlot.querySelectorAll('[data-slayout]').forEach(b => {
-          b.onclick = () => { mStore.shelfLayout = b.getAttribute('data-slayout'); saveMarcheStore(); renderBodyOnly(); };
-        });
-        bodySlot.querySelectorAll('[data-openec]').forEach(el => {
-          el.onclick = () => {
-            const p = allProds.find(x => x.id === el.getAttribute('data-openec'));
-            if (p) openEcDetailModal(p);
-          };
-        });
-        bodySlot.querySelectorAll('[data-shlike]').forEach(btn => {
-          btn.onclick = () => {
-            const id = btn.getAttribute('data-shlike');
-            mStore.likedProducts[id] = !mStore.likedProducts[id];
-            saveMarcheStore();
-            renderBodyOnly();
-          };
-        });
-        bodySlot.querySelectorAll('[data-shsave]').forEach(btn => {
-          btn.onclick = () => {
-            const id = btn.getAttribute('data-shsave');
-            mStore.savedProducts[id] = !mStore.savedProducts[id];
-            saveMarcheStore();
-            enToast(mStore.savedProducts[id] ? 'お気に入り棚に保存しました' : '保存を解除しました');
-            renderBodyOnly();
-          };
-        });
+        bodySlot.querySelectorAll('[data-slayout]').forEach(b => { b.onclick = () => { mStore.shelfLayout = b.getAttribute('data-slayout'); saveMarcheStore(); renderBodyOnly(); }; });
+        bodySlot.querySelectorAll('[data-openec]').forEach(el => { el.onclick = () => { const p = allProds.find(x => x.id === el.getAttribute('data-openec')); if (p) openEcDetailModal(p); }; });
+        bodySlot.querySelectorAll('[data-shlike]').forEach(btn => { btn.onclick = () => { const id = btn.getAttribute('data-shlike'); mStore.likedProducts[id] = !mStore.likedProducts[id]; saveMarcheStore(); renderBodyOnly(); }; });
+        bodySlot.querySelectorAll('[data-shsave]').forEach(btn => { btn.onclick = () => { const id = btn.getAttribute('data-shsave'); mStore.savedProducts[id] = !mStore.savedProducts[id]; saveMarcheStore(); enToast(mStore.savedProducts[id] ? 'お気に入り棚に保存しました' : '保存を解除しました'); renderBodyOnly(); }; });
         return;
       }
 
-      // --- ② 巣立ち予定 ---
       if (tab === 'hatching') {
         const list = collectHatchingItems().filter(h => matchQ(`${h.title} ${h.maker} ${h.area} ${h.publicNote}`));
         bodySlot.innerHTML = `
@@ -1057,11 +936,7 @@
             const watched = !!mStore.watchedHatchIds[h.id];
             return `
               <div class="en-hatch-card">
-                <div class="en-hatch-media">
-                  <img src="${h.photo}" alt="" loading="lazy">
-                  <span class="en-hatch-ribbon">${mSvg('sparkle','sm')} ${esc(h.stageLabel)}</span>
-                  <span class="en-hatch-pct-pill">完成度 ${h.pct}%</span>
-                </div>
+                <div class="en-hatch-media"><img src="${h.photo}" alt="" loading="lazy"><span class="en-hatch-ribbon">${mSvg('sparkle','sm')} ${esc(h.stageLabel)}</span><span class="en-hatch-pct-pill">完成度 ${h.pct}%</span></div>
                 <div class="en-hatch-body">
                   <div class="en-between"><span class="en-pill">${esc(h.eta)}</span><strong style="font-size:12.5px;color:var(--en-accent);">${esc(h.estPrice)}</strong></div>
                   <div class="en-title">${esc(h.title)}</div>
@@ -1078,39 +953,17 @@
             `;
           }).join('') : '<div class="en-area-empty">該当する巣立ち予定の商品はありません</div>'}
         `;
-        bodySlot.querySelectorAll('[data-watchhatch]').forEach(btn => {
-          btn.onclick = () => {
-            const id = btn.getAttribute('data-watchhatch');
-            mStore.watchedHatchIds[id] = !mStore.watchedHatchIds[id];
-            saveMarcheStore();
-            enToast(mStore.watchedHatchIds[id] ? '先行早割・発売通知をONにしました' : '発売通知をOFFにしました');
-            renderBodyOnly();
-          };
-        });
-        bodySlot.querySelectorAll('[data-sharehatch]').forEach(btn => {
-          btn.onclick = () => {
-            const h = list.find(x => x.id === btn.getAttribute('data-sharehatch'));
-            if (h) openQuickShareSheet(h.title, `【もうすぐ巣立ち】${h.title}（${h.estPrice}）\n${h.publicNote}`);
-          };
-        });
-        bodySlot.querySelectorAll('[data-peekhatch]').forEach(btn => {
-          btn.onclick = () => { if (typeof openEnRoomModal === 'function') openEnRoomModal(btn.getAttribute('data-peekhatch'), 'progress', true); };
-        });
+        bodySlot.querySelectorAll('[data-watchhatch]').forEach(btn => { btn.onclick = () => { const id = btn.getAttribute('data-watchhatch'); mStore.watchedHatchIds[id] = !mStore.watchedHatchIds[id]; saveMarcheStore(); enToast(mStore.watchedHatchIds[id] ? '先行早割・発売通知をONにしました' : '発売通知をOFFにしました'); renderBodyOnly(); }; });
+        bodySlot.querySelectorAll('[data-sharehatch]').forEach(btn => { btn.onclick = () => { const h = list.find(x => x.id === btn.getAttribute('data-sharehatch')); if (h) openQuickShareSheet(h.title, `【もうすぐ巣立ち】${h.title}（${h.estPrice}）\n${h.publicNote}`); }; });
+        bodySlot.querySelectorAll('[data-peekhatch]').forEach(btn => { btn.onclick = () => { if (typeof openEnRoomModal === 'function') openEnRoomModal(btn.getAttribute('data-peekhatch'), 'progress', true); }; });
         return;
       }
 
-      // --- ③ 50:50 ---
       if (tab === 'fifty') {
         const list = mStore.fiftyItems.filter(it => (mStore.fiftyCat === 'all' || it.cat === mStore.fiftyCat) && matchQ(`${it.name} ${it.discoverer} ${it.pairing} ${(it.reviews || []).map(r => r.text).join(' ')}`));
         bodySlot.innerHTML = `
-          <div class="en-between">
-            <span class="en-meta" style="font-weight:800;">現場の愛用品・掛け合わせ紹介（${list.length}件）</span>
-            <button type="button" class="en-act-btn primary" style="padding:5px 10px;font-size:11px;" id="enOpenAddFiftyBtn">${mSvg('plus','sm')} 商品を紹介登録</button>
-          </div>
-          <div class="en-fifty-rule-box">
-            <strong>50:50 リンク交互切替（つぶやき投稿からも登録OK）</strong><br>
-            レビュー経由：<strong>初発掘者5%＋紹介者45%＋運営50%</strong> ／ 一覧直接：<strong>初発掘者15%＋現場愛用者35%＋運営50%</strong>
-          </div>
+          <div class="en-between"><span class="en-meta" style="font-weight:800;">現場の愛用品・掛け合わせ紹介（${list.length}件）</span><button type="button" class="en-act-btn primary" style="padding:5px 10px;font-size:11px;" id="enOpenAddFiftyBtn">${mSvg('plus','sm')} 商品を紹介登録</button></div>
+          <div class="en-fifty-rule-box"><strong>50:50 リンク交互切替（つぶやき投稿からも登録OK）</strong><br>レビュー経由：<strong>初発掘者5%＋紹介者45%＋運営50%</strong> ／ 一覧直接：<strong>初発掘者15%＋現場愛用者35%＋運営50%</strong></div>
           ${list.length ? list.map(it => {
             const tot = (it.stats?.op || 0) + (it.stats?.disc || 0) + (it.stats?.maker || 0);
             return `
@@ -1142,52 +995,27 @@
         `;
         bodySlot.querySelector('#enOpenAddFiftyBtn')?.addEventListener('click', openAddFiftySheet);
         bodySlot.querySelectorAll('[data-f50buy]').forEach(b => { b.onclick = () => { const [iid, via] = b.getAttribute('data-f50buy').split('|'); executeFiftyLinkRotation(iid, via || ''); }; });
-        bodySlot.querySelectorAll('[data-f50share]').forEach(b => {
-          b.onclick = () => {
-            const it = mStore.fiftyItems.find(x => x.id === b.getAttribute('data-f50share'));
-            if (it) openQuickShareSheet(it.name, `【EN•joy 50:50愛用品】${it.name}（${it.priceNote}）\n${it.pairing}`);
-          };
-        });
-        bodySlot.querySelectorAll('[data-f50app]').forEach(b => {
-          b.onclick = () => {
-            const [iid, rvid] = b.getAttribute('data-f50app').split(':');
-            const rv = mStore.fiftyItems.find(x => x.id === iid)?.reviews.find(r => r.id === rvid);
-            if (rv) { rv.applied = (rv.applied || 0) + 1; saveMarcheStore(); enToast('現場で活かした！を記録しました'); renderBodyOnly(); }
-          };
-        });
+        bodySlot.querySelectorAll('[data-f50share]').forEach(b => { b.onclick = () => { const it = mStore.fiftyItems.find(x => x.id === b.getAttribute('data-f50share')); if (it) openQuickShareSheet(it.name, `【EN•joy 50:50愛用品】${it.name}（${it.priceNote}）\n${it.pairing}`); }; });
+        bodySlot.querySelectorAll('[data-f50app]').forEach(b => { b.onclick = () => { const [iid, rvid] = b.getAttribute('data-f50app').split(':'); const rv = mStore.fiftyItems.find(x => x.id === iid)?.reviews.find(r => r.id === rvid); if (rv) { rv.applied = (rv.applied || 0) + 1; saveMarcheStore(); enToast('現場で活かした！を記録しました'); renderBodyOnly(); } }; });
         bodySlot.querySelectorAll('[data-f50addrev]').forEach(b => {
           b.onclick = () => {
-            const item = mStore.fiftyItems.find(x => x.id === b.getAttribute('data-f50addrev'));
-            if (!item) return;
+            const item = mStore.fiftyItems.find(x => x.id === b.getAttribute('data-f50addrev')); if (!item) return;
             openEnSheetHtml('現場レビューを追記する', item.name, `<textarea id="enF50ExtraRev" class="en-input-field" rows="3" placeholder="実際に現場で使ってみた感想..."></textarea><button type="button" class="en-act-btn primary" style="justify-content:center;" id="enF50ExtraSave">レビューを追加</button>`);
-            document.getElementById('enF50ExtraSave')?.addEventListener('click', () => {
-              const txt = cleanText(document.getElementById('enF50ExtraRev')?.value.trim() || '', 240);
-              if (!txt) return enToast('レビューを入力してください');
-              item.reviews.unshift({ id: 'rv-' + Date.now(), author: enViewState?.profile?.name || 'あなた', text: txt, applied: 0 });
-              saveMarcheStore(); closeEnSheet(); enToast('レビューを追記しました'); renderBodyOnly();
-            });
+            document.getElementById('enF50ExtraSave')?.addEventListener('click', () => { const txt = cleanText(document.getElementById('enF50ExtraRev')?.value.trim() || '', 240); if (!txt) return enToast('レビューを入力してください'); item.reviews.unshift({ id: 'rv-' + Date.now(), author: enViewState?.profile?.name || 'あなた', text: txt, applied: 0 }); saveMarcheStore(); closeEnSheet(); enToast('レビューを追記しました'); renderBodyOnly(); });
           };
         });
         return;
       }
 
-      // --- ④ マルシェ日程 ---
       const regDef = PREF_REGIONS.find(r => r.id === mStore.eventRegion);
-      const regionMatch = ev => {
-        if (mStore.eventRegion === 'all' || !regDef || !regDef.prefs.length) return true;
-        return regDef.prefs.some(p => (ev.pref || '').includes(p) || (ev.area || '').includes(p));
-      };
+      const regionMatch = ev => mStore.eventRegion === 'all' || !regDef || !regDef.prefs.length || regDef.prefs.some(p => (ev.pref || '').includes(p) || (ev.area || '').includes(p));
       const allEvs = [...mStore.events].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
       const matched = allEvs.filter(ev => regionMatch(ev) && (!mStore.eventOfficialOnly || ev.official) && matchQ(`${ev.title} ${ev.area} ${ev.pref} ${ev.kind} ${ev.org} ${ev.note}`));
       const officialEvs = matched.filter(ev => ev.official);
       const nationEvs = matched.filter(ev => !ev.official);
-
       const buildEvCard = ev => `
         <div class="en-ev-card ${ev.official ? 'is-official' : ''}">
-          <div class="en-between">
-            ${ev.official ? `<span class="en-ev-official-pill">${mSvg('star','sm filled')} ${esc(ev.org)}</span>` : `<span class="en-pill">${esc(ev.kind)}</span>`}
-            <span class="en-ev-source-pill">${esc(ev.source || '全国収集')}</span>
-          </div>
+          <div class="en-between">${ev.official ? `<span class="en-ev-official-pill">${mSvg('star','sm filled')} ${esc(ev.org)}</span>` : `<span class="en-pill">${esc(ev.kind)}</span>`}<span class="en-ev-source-pill">${esc(ev.source || '全国収集')}</span></div>
           <div class="en-title" style="font-size:14px;">${esc(ev.title)}</div>
           <div class="en-meta" style="font-weight:800;color:var(--en-text);">${mSvg('calendar','sm')} ${esc(ev.dateText)}</div>
           <div class="en-meta">${mSvg('pin','sm')} ${esc(ev.area)}</div>
@@ -1199,37 +1027,22 @@
           </div>
         </div>
       `;
-
       bodySlot.innerHTML = `
-        <div class="en-ev-feed-banner">
-          <span>${mSvg('refresh','sm')} 夜間リサーチ連動：<strong>${dailyFeedStatus.loaded ? `JSON同期済 (${dailyFeedStatus.updatedAt})` : '全国サンプル表示中'}</strong></span>
-          <button type="button" class="en-act-btn primary" style="padding:4.5px 9px;font-size:10.5px;" id="enOpenAddEvBtn">${mSvg('plus','sm')} 主催掲載</button>
-        </div>
+        <div class="en-ev-feed-banner"><span>${mSvg('refresh','sm')} 夜間リサーチ連動：<strong>${dailyFeedStatus.loaded ? `JSON同期済 (${dailyFeedStatus.updatedAt})` : '全国サンプル表示中'}</strong></span><button type="button" class="en-act-btn primary" style="padding:4.5px 9px;font-size:10.5px;" id="enOpenAddEvBtn">${mSvg('plus','sm')} 主催掲載</button></div>
         ${officialEvs.length ? `<div class="en-ev-official-wrap"><div class="en-sec-head"><h3 class="en-sec-h2" style="font-size:13.5px;">${mSvg('star','sm')} EN•joy / en.dress 公式・主催イベント（${officialEvs.length}件）</h3></div>${officialEvs.map(buildEvCard).join('')}</div>` : ''}
         ${!mStore.eventOfficialOnly ? `<div class="en-sec-head" style="margin-top:4px;"><h3 class="en-sec-h2" style="font-size:13.5px;">${mSvg('calendar','sm')} 全国のマルシェ・蚤の市（${nationEvs.length}件）</h3><span class="en-sec-sub">${esc(regDef?.label || '全国')}</span></div>${nationEvs.length ? nationEvs.map(buildEvCard).join('') : '<div class="en-area-empty">この地域のマルシェ日程はまだ見つかりません</div>'}` : ''}
       `;
       bodySlot.querySelector('#enOpenAddEvBtn')?.addEventListener('click', openAddEventSheet);
       bodySlot.querySelectorAll('[data-evcal]').forEach(b => { b.onclick = () => enToast(`「${b.getAttribute('data-evcal')}」をメモしました`); });
-      bodySlot.querySelectorAll('[data-evshare]').forEach(b => {
-        b.onclick = () => {
-          const ev = matched.find(x => x.id === b.getAttribute('data-evshare'));
-          if (ev) openQuickShareSheet(ev.title, `【マルシェ情報】${ev.title}\n日時：${ev.dateText}\n会場：${ev.area}`);
-        };
-      });
+      bodySlot.querySelectorAll('[data-evshare]').forEach(b => { b.onclick = () => { const ev = matched.find(x => x.id === b.getAttribute('data-evshare')); if (ev) openQuickShareSheet(ev.title, `【マルシェ情報】${ev.title}\n日時：${ev.dateText}\n会場：${ev.area}`); }; });
     };
 
     sec.querySelector('#enOpenCartBtn')?.addEventListener('click', openCartModal);
-    sec.querySelectorAll('[data-mtab]').forEach(btn => {
-      btn.onclick = () => { mStore.activeTab = btn.getAttribute('data-mtab'); saveMarcheStore(); renderMarchePro(); };
-    });
+    sec.querySelectorAll('[data-mtab]').forEach(btn => { btn.onclick = () => { mStore.activeTab = btn.getAttribute('data-mtab'); saveMarcheStore(); renderMarchePro(); }; });
     sInp?.addEventListener('focus', () => { if (sc.chips.length) sBox.classList.add('is-open'); });
     sec.querySelector('#enMarcheStatusBtn')?.addEventListener('click', () => sBox.classList.toggle('is-open'));
     sec.querySelector('#enMarcheClosePanel')?.addEventListener('click', () => sBox.classList.remove('is-open'));
-
-    const onOut = e => {
-      if (!document.body.contains(sBox)) { document.removeEventListener('pointerdown', onOut); return; }
-      if (!sBox.contains(e.target)) sBox.classList.remove('is-open');
-    };
+    const onOut = e => { if (!document.body.contains(sBox)) { document.removeEventListener('pointerdown', onOut); return; } if (!sBox.contains(e.target)) sBox.classList.remove('is-open'); };
     document.addEventListener('pointerdown', onOut);
 
     if (sInp) {
@@ -1240,13 +1053,10 @@
       sInp.addEventListener('input', e => { if (!comp) runQ(e.target.value); });
     }
     clrBtn?.addEventListener('click', () => { if (sInp) { sInp.value = ''; sInp.focus(); } mStore.query = ''; clrBtn.classList.remove('show'); renderBodyOnly(); });
-
     sec.querySelectorAll('[data-mchip]').forEach(b => {
       b.onclick = () => {
         const val = b.getAttribute('data-mchip');
-        if (tab === 'shelf') mStore.shelfCat = val;
-        else if (tab === 'fifty') mStore.fiftyCat = val;
-        else if (tab === 'events') mStore.eventRegion = val;
+        if (tab === 'shelf') mStore.shelfCat = val; else if (tab === 'fifty') mStore.fiftyCat = val; else if (tab === 'events') mStore.eventRegion = val;
         saveMarcheStore(); sBox.classList.remove('is-open'); renderMarchePro();
       };
     });
@@ -1268,8 +1078,7 @@
     const txtArea = document.getElementById('enNewTweetText');
     if (!content || !txtArea || content.querySelector('#enTw50Box')) return;
     const box = document.createElement('div');
-    box.id = 'enTw50Box';
-    box.className = 'en-tw50-box';
+    box.id = 'enTw50Box'; box.className = 'en-tw50-box';
     box.innerHTML = `
       <label class="en-row" style="font-size:12px;font-weight:800;cursor:pointer;"><input type="checkbox" id="enTw50EnableChk"><span>${mSvg('scale','sm')} このつぶやきで「50:50おすすめ商品」も一緒に登録する（任意）</span></label>
       <div class="en-tw50-fields">
@@ -1286,10 +1095,7 @@
     if (marcheHooksInstalled) return;
     marcheHooksInstalled = true;
     window.renderEnShop = renderMarchePro;
-
-    window.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closeEcDetailModal(); closeCartModal(); }
-    });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeEcDetailModal(); closeCartModal(); } });
 
     if (typeof window.updateActionFab === 'function') {
       const origFab = window.updateActionFab;
