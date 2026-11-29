@@ -60,7 +60,7 @@
     const imgs = (typeof EN_IMAGES !== 'undefined') ? EN_IMAGES : {};
     return [
       { id: 'daikon', cat: 'veg', catLabel: '野菜', name: '冬大根', months: [11,12,1,2], rescue: true, wastePct: 16, area: '大阪・京都・千葉',
-        topNutri: 'ビタミンC・消化酵素', img: '[https://picsum.photos/seed/dec-daikon/360/360](https://picsum.photos/seed/dec-daikon/360/360)',
+        topNutri: 'ビタミンC・消化酵素', img: 'https://picsum.photos/seed/dec-daikon/360/360',
         desc: '寒さで甘みが凝縮する冬の主役。割れや二股の規格外ほど甘く、煮物やみぞれ鍋に最高です。',
         wasteReason: '生育中の裂根（割れ）や曲がり・二股による規格外品（農水省作物統計ベース目安）',
         wastePart: '捨てがちな「葉」はほうれん草以上のカルシウム＆ビタミンA！ごま油炒めふりかけに。',
@@ -68,7 +68,7 @@
         storage: { room: '新聞紙に包み冷暗所で約1週間（葉は切り離す）', fridge: 'カット後はラップ密着で野菜室5〜7日', warm: '煮物は一度冷まして再加熱（保温調理）で味染み2倍' }
       },
       { id: 'hakusai', cat: 'veg', catLabel: '野菜', name: '霜降り白菜', months: [11,12,1,2], rescue: true, wastePct: 18, area: '茨城・長野・関西',
-        topNutri: 'カリウム・ビタミンC', img: '[https://picsum.photos/seed/dec-hakusai/360/360](https://picsum.photos/seed/dec-hakusai/360/360)',
+        topNutri: 'カリウム・ビタミンC', img: 'https://picsum.photos/seed/dec-hakusai/360/360',
         desc: '霜に当たるとデンプンが糖に変わり激甘に。1玉買いすると余りがちなので重ね蒸し＆鍋で大量消費！',
         wasteReason: '豊作期の価格下落や外葉の虫食いで圃場廃棄が増えやすい冬野菜',
         wastePart: '外葉はスープ・鍋のフタ代わりや細切り炒めにすると旨みたっぷり。',
@@ -76,7 +76,7 @@
         storage: { room: '丸ごとなら新聞紙で包み立てて冷暗所2〜3週間', fridge: 'カット品は芯に切れ目を入れポリ袋で野菜室1週間', warm: 'スープジャーや土鍋保温でトロトロ甘味アップ' }
       },
       { id: 'horenso', cat: 'veg', catLabel: '野菜', name: 'ちぢみほうれん草', months: [11,12,1,2], rescue: false, wastePct: 12, area: '大阪・京都・埼玉',
-        topNutri: '鉄分・葉酸・βカロテン', img: '[https://picsum.photos/seed/dec-spinach/360/360](https://picsum.photos/seed/dec-spinach/360/360)',
+        topNutri: '鉄分・葉酸・βカロテン', img: 'https://picsum.photos/seed/dec-spinach/360/360',
         desc: '冬採れは夏採りの約3倍のビタミンC！冷えやすい季節の鉄分・葉酸チャージの最強野菜です。',
         wasteReason: '葉先のわずかな傷みやサイズ過大で市場出荷から外れる品が直売でお得',
         wastePart: '赤い根元が一番甘くマンガン豊富！よく洗って十字に切り込みを入れ丸ごと調理。',
@@ -84,7 +84,7 @@
         storage: { room: '常温NG（しおれやすいので即冷蔵）', fridge: '湿らせたペーパーで包み立てて冷蔵4〜5日', warm: '下茹では30秒！冷凍ストックなら汁物に凍ったまま投入OK' }
       },
       { id: 'broccoli', cat: 'veg', catLabel: '野菜', name: '冬ブロッコリー', months: [11,12,1,2,3], rescue: false, wastePct: 13, area: '香川・埼玉・関西',
-        topNutri: 'VitC・植物たんぱく', img: '[https://picsum.photos/seed/dec-broccoli/360/360](https://picsum.photos/seed/dec-broccoli/360/360)',
+        topNutri: 'VitC・植物たんぱく', img: 'https://picsum.photos/seed/dec-broccoli/360/360',
         desc: '野菜トップクラスのビタミンCとたんぱく質。実は「茎」のほうが甘くて栄養豊富なので丸ごと使おう！',
         wasteReason: '寒さで紫がかった品（アントシアニン増で実は激甘）が敬遠されがち',
         wastePart: '茎は外皮を厚めにむいて薄切りにするとアスパラ風の甘さに！',
@@ -92,7 +92,7 @@
         storage: { room: '常温NG（すぐ黄色くなるため冷蔵へ）', fridge: 'チルド室（0℃付近）にポリ袋で10日シャキシャキ', warm: '茹でず「少量の水で2分蒸し」でビタミンC流出ゼロ' }
       },
       { id: 'renkon', cat: 'veg', catLabel: '野菜', name: '新れんこん', months: [10,11,12,1,2], rescue: false, wastePct: 14, area: '茨城・徳島・大阪門真',
-        topNutri: '食物繊維・ポリフェノール', img: '[https://picsum.photos/seed/dec-renkon/360/360](https://picsum.photos/seed/dec-renkon/360/360)',
+        topNutri: '食物繊維・ポリフェノール', img: 'https://picsum.photos/seed/dec-renkon/360/360',
         desc: '冬の粘り気が強いれんこんは免疫サポートに◎。ビタミンCがデンプンに守られ加熱しても壊れにくい！',
         wasteReason: '収穫時の折れ品や小さな節（小節）が規格外として安価に出回る',
         wastePart: '節と皮にポリフェノール集中！よく洗って皮ごとすりおろすと絶品とろみ汁に。',
@@ -100,7 +100,7 @@
         storage: { room: '泥付きなら新聞紙で包み冷暗所1週間', fridge: '洗い品は濡れペーパー＋ラップで野菜室5〜7日', warm: 'すりおろして汁物に入れるととろみ＆保温効果が長続き' }
       },
       { id: 'shungiku', cat: 'veg', catLabel: '野菜', name: '香り春菊', months: [11,12,1,2,3], rescue: false, wastePct: 11, area: '大阪泉州・千葉',
-        topNutri: 'βカロテン・カルシウム', img: '[https://picsum.photos/seed/dec-shungiku/360/360](https://picsum.photos/seed/dec-shungiku/360/360)',
+        topNutri: 'βカロテン・カルシウム', img: 'https://picsum.photos/seed/dec-shungiku/360/360',
         desc: '鍋の必須メンバー。香気成分が胃腸を温め、不足しがちなカルシウムとβカロテンが豊富です。',
         wasteReason: '大阪の「菊菜」は柔らかく生食向きだが日持ち短く見切り品になりやすい',
         wastePart: '茎の下部も細かく刻んでごま和えやみそ汁に入れるとシャキシャキ旨い。',
@@ -108,7 +108,7 @@
         storage: { room: '常温NG（乾燥に弱い）', fridge: '濡れペーパーで包み袋に入れて立てて野菜室3〜4日', warm: '鍋の最後にサッと10秒くぐらせるだけで香りMAX' }
       },
       { id: 'mikan', cat: 'fruit', catLabel: '果物', name: '完熟みかん', months: [11,12,1], rescue: true, wastePct: 14, area: '大阪南河内・和歌山・愛媛',
-        topNutri: 'VitC・βクリプト', img: imgs.citrus || '[https://picsum.photos/seed/dec-mikan/360/360](https://picsum.photos/seed/dec-mikan/360/360)',
+        topNutri: 'VitC・βクリプト', img: imgs.citrus || 'https://picsum.photos/seed/dec-mikan/360/360',
         desc: '豊作＆サイズ不揃いの規格外が大量に出る時期！白い筋とワタごと食べると血管ケア＆食物繊維UP。',
         wasteReason: 'サイズ不揃い（S/2L過多）や風傷による非出荷品（作物統計ベース目安）',
         wastePart: '無農薬なら皮ごとレンジ加熱でホットみかん紅茶・マーマレードに！',
@@ -116,7 +116,7 @@
         storage: { room: 'ヘタを下にして風通しの良い涼しい場所で2週間', fridge: '暖かい部屋なら野菜室へ（底から傷むので天地返し）', warm: '焼きみかん・ホットみかんで体を冷やさず甘み倍増' }
       },
       { id: 'ringo', cat: 'fruit', catLabel: '果物', name: '蜜入りりんご', months: [10,11,12,1], rescue: true, wastePct: 12, area: '長野・青森・山形',
-        topNutri: 'ペクチン・ポリフェノール', img: imgs.snack || '[https://picsum.photos/seed/dec-apple/360/360](https://picsum.photos/seed/dec-apple/360/360)',
+        topNutri: 'ペクチン・ポリフェノール', img: imgs.snack || 'https://picsum.photos/seed/dec-apple/360/360',
         desc: '皮のすぐ下にポリフェノールが集中。傷あり品は皮ごとコンポートやアップルチップスに最強！',
         wasteReason: '台風・降雹キズやツル割れ品（甘みは贈答品と全く同じ！）',
         wastePart: '皮ごと薄切り乾燥またはレンジ3分のホットりんごで整腸ペクチン活性化。',
@@ -124,7 +124,7 @@
         storage: { room: '寒い玄関・廊下で新聞紙包み2週間', fridge: '1個ずつポリ袋で密閉して冷蔵1ヶ月OK', warm: 'レンジ3分のホットりんごで芯までぽかぽか' }
       },
       { id: 'yuzu', cat: 'fruit', catLabel: '果物', name: '冬至ゆず', months: [11,12], rescue: true, wastePct: 15, area: '大阪箕面・高知・徳島',
-        topNutri: 'VitC(皮)・リモネン', img: '[https://picsum.photos/seed/dec-yuzu/360/360](https://picsum.photos/seed/dec-yuzu/360/360)',
+        topNutri: 'VitC(皮)・リモネン', img: 'https://picsum.photos/seed/dec-yuzu/360/360',
         desc: '皮のビタミンCは果汁の約4倍！余ったゆずは千切り冷凍で1年中使えます。',
         wasteReason: 'トゲ傷がつきやすい果実のため見た目キズ品が大量に出る',
         wastePart: '搾りかすの皮と種は「ゆず湯」やジャムのとろみ付けに。',
@@ -132,7 +132,7 @@
         storage: { room: '冬場の冷暗所で1〜2週間', fridge: 'ポリ袋に入れて野菜室で約3週間', warm: 'ゆず湯＆はちみつゆず茶で体の芯までポカポカ保温' }
       },
       { id: 'buri', cat: 'fish', catLabel: '魚介', name: '寒ぶり', months: [11,12,1,2], rescue: false, wastePct: 8, area: '富山・石川・長崎',
-        topNutri: 'ビタミンD・EPA/DHA', img: '[https://picsum.photos/seed/dec-buri/360/360](https://picsum.photos/seed/dec-buri/360/360)',
+        topNutri: 'ビタミンD・EPA/DHA', img: 'https://picsum.photos/seed/dec-buri/360/360',
         desc: '冬の日照不足で激減する「ビタミンD」の最強補給源！脂がのって旨みも栄養も1年でピークです。',
         wasteReason: '切り落としアラは旨み最強なのに売れ残りやすく超お買い得',
         wastePart: 'アラは熱湯で霜降りすれば極上のぶり大根・あら汁に！',
@@ -140,7 +140,7 @@
         storage: { room: '常温NG', fridge: '水分を拭き塩少々＋ラップでチルド室2日', warm: 'ぶり大根は余熱保温20分で身がふっくら' }
       },
       { id: 'tara', cat: 'fish', catLabel: '魚介', name: '真鱈（たら）', months: [12,1,2], rescue: false, wastePct: 9, area: '北海道・東北・日本海',
-        topNutri: '高たんぱく・VitD・低脂質', img: '[https://picsum.photos/seed/dec-tara/360/360](https://picsum.photos/seed/dec-tara/360/360)',
+        topNutri: '高たんぱく・VitD・低脂質', img: 'https://picsum.photos/seed/dec-tara/360/360',
         desc: '高たんぱく＆超低脂質でPFCバランスを整える優等生！冬に不足するビタミンDも豊富で鍋に万能。',
         wasteReason: '豊漁時に小型サイズが安く流通しやすい冬の家計の味方',
         wastePart: '皮と骨から極上の白だしが出るため鍋やスープに最適。',
@@ -148,7 +148,7 @@
         storage: { room: '常温NG', fridge: '水気を拭きチルド室1〜2日', warm: '酒と塩を振って10分置くと臭みゼロ＆ふっくら' }
       },
       { id: 'kaki', cat: 'fish', catLabel: '魚介', name: '冬牡蠣（かき）', months: [11,12,1,2,3], rescue: false, wastePct: 7, area: '広島・岡山・兵庫',
-        topNutri: '亜鉛・鉄分・VitB12', img: '[https://picsum.photos/seed/dec-oyster/360/360](https://picsum.photos/seed/dec-oyster/360/360)',
+        topNutri: '亜鉛・鉄分・VitB12', img: 'https://picsum.photos/seed/dec-oyster/360/360',
         desc: '「海のミルク」と呼ばれる冬のごちそう。免疫と冷え対策に欠かせない亜鉛・鉄分が圧倒的トップクラス！',
         wasteReason: '加熱用むき身は栄養・旨みが濃厚でグラタンや鍋にコスパ抜群',
         wastePart: '旨みが出た煮汁はそのままスープやリゾットへ全量活用！',
@@ -156,7 +156,7 @@
         storage: { room: '常温NG', fridge: '塩水ごとチルド室で消費期限内（1〜2日）', warm: '片栗粉を薄くまぶして加熱すると縮まず旨みキープ' }
       },
       { id: 'satsumaimo', cat: 'veg', catLabel: '野菜', name: '熟成さつまいも', months: [9,10,11], rescue: true, wastePct: 15, area: '徳島・茨城・鹿児島',
-        topNutri: '食物繊維・加熱に強いVitC', img: imgs.snack || '[https://picsum.photos/seed/en-imo/360/360](https://picsum.photos/seed/en-imo/360/360)',
+        topNutri: '食物繊維・加熱に強いVitC', img: imgs.snack || 'https://picsum.photos/seed/en-imo/360/360',
         desc: '収穫後2〜4週間寝かせるとデンプンが糖に変わり、ねっとり極甘になります。',
         wasteReason: '極細・特大サイズや収穫時の折れ品が干し芋・チップス加工に最適',
         wastePart: '皮と実の境目にヤラピン・食物繊維集中！皮ごと調理が鉄則。',
@@ -164,7 +164,7 @@
         storage: { room: '新聞紙で包み13〜15℃の常温暗所', fridge: '冷蔵庫は低温障害NG！', warm: '65〜70℃でじっくり加熱すると糖度MAX' }
       },
       { id: 'ichigo', cat: 'fruit', catLabel: '果物', name: '完熟いちご', months: [1,2,3,4,5], rescue: true, wastePct: 11, area: '奈良・大阪・栃木・福岡',
-        topNutri: 'ビタミンC・葉酸', img: imgs.jam || '[https://picsum.photos/seed/en-ichigo/360/360](https://picsum.photos/seed/en-ichigo/360/360)',
+        topNutri: 'ビタミンC・葉酸', img: imgs.jam || 'https://picsum.photos/seed/en-ichigo/360/360',
         desc: '先端ほど甘いためヘタ側から食べると最後まで甘みMAX。小粒の完熟品はジャムや冷凍に最強！',
         wasteReason: '完熟しすぎ・押し傷で市場輸送できない朝採れ品が地元直売で狙い目',
         wastePart: '小粒品はそのまま冷凍してスムージーや無添加クラフトジャムに！',
@@ -172,7 +172,7 @@
         storage: { room: '常温NG', fridge: '洗わずヘタ付きのまま冷蔵2〜3日', warm: '加熱ジャムでペクチン＆香り引き立つ' }
       },
       { id: 'cabbage', cat: 'veg', catLabel: '野菜', name: '春キャベツ', months: [3,4,5], rescue: true, wastePct: 15, area: '大阪泉州・神奈川・愛知',
-        topNutri: 'ビタミンC・ビタミンU', img: '[https://picsum.photos/seed/en-cabbage/360/360](https://picsum.photos/seed/en-cabbage/360/360)',
+        topNutri: 'ビタミンC・ビタミンU', img: 'https://picsum.photos/seed/en-cabbage/360/360',
         desc: '巻きがふんわりして軽いものが良品。生食やサッと蒸しで春の甘みが弾けます。',
         wasteReason: '気温急上昇による一斉結球や割れ玉で規格外が発生しやすい',
         wastePart: '芯は薄切りにしてみそ汁やスープに入れると一番甘い出汁に！',
@@ -180,7 +180,7 @@
         storage: { room: '常温NG', fridge: '芯をくり抜き濡れペーパーを詰めて野菜室1週間', warm: '強火でサッと蒸し焼きにすると甘み倍増' }
       },
       { id: 'takenoko', cat: 'veg', catLabel: '野菜', name: '朝掘りたけのこ', months: [3,4,5], rescue: true, wastePct: 19, area: '京都西山・大阪北摂・福岡',
-        topNutri: '食物繊維・カリウム', img: '[https://picsum.photos/seed/en-bamboo/360/360](https://picsum.photos/seed/en-bamboo/360/360)',
+        topNutri: '食物繊維・カリウム', img: 'https://picsum.photos/seed/en-bamboo/360/360',
         desc: '掘った瞬間からえぐみが増えるため、皮付きのまま米ぬかで即ゆでるのが鉄則。',
         wasteReason: '成長が速く穂先が伸びすぎたものが市場規格外になりやすい',
         wastePart: '硬い根元は薄切りにして炊き込みご飯やメンマ風作り置きに最高！',
@@ -188,7 +188,7 @@
         storage: { room: '常温NG（即日アク抜き）', fridge: 'ゆで後に水に浸して冷蔵（毎日水替え4〜5日）', warm: '若竹煮は余熱で味を染み込ませる' }
       },
       { id: 'tomato', cat: 'veg', catLabel: '野菜', name: '完熟露地トマト', months: [6,7,8,9,10], rescue: true, wastePct: 13, area: '大阪枚方・熊本・北海道',
-        topNutri: 'リコピン・ビタミンC', img: imgs.tomato || '[https://picsum.photos/seed/en-tomato/360/360](https://picsum.photos/seed/en-tomato/360/360)',
+        topNutri: 'リコピン・ビタミンC', img: imgs.tomato || 'https://picsum.photos/seed/en-tomato/360/360',
         desc: 'お尻の白い放射状の筋（スターマーク）が糖度の証。裂果品ほど完熟で濃厚！',
         wasteReason: '長雨や猛暑による裂果・日焼け果（味は完熟でむしろ最高！）',
         wastePart: '皮にリコピン集中！裂果品は低温乾燥チップスや無水トマトソース・みそ汁に。',
@@ -196,7 +196,7 @@
         storage: { room: '追熟前は常温', fridge: '完熟後はヘタを下にして野菜室へ', warm: '油と一緒に加熱するとリコピン吸収率3倍' }
       },
       { id: 'nasu', cat: 'veg', catLabel: '野菜', name: '泉州水なす・夏なす', months: [6,7,8,9], rescue: true, wastePct: 14, area: '大阪泉州・高知・熊本',
-        topNutri: 'ナスニン・カリウム', img: '[https://picsum.photos/seed/en-nasu/360/360](https://picsum.photos/seed/en-nasu/360/360)',
+        topNutri: 'ナスニン・カリウム', img: 'https://picsum.photos/seed/en-nasu/360/360',
         desc: '泉州水なすはアクが少なく手で裂いて浅漬けにするだけで瑞々しい甘みが弾けます。',
         wasteReason: '風擦れ傷（ボケなす）は見た目だけで中身は同じ品質',
         wastePart: '紫の皮「ナスニン」は強い抗酸化作用。皮ごと調理が基本！',
@@ -204,7 +204,7 @@
         storage: { room: '夏場は冷暗所1〜2日', fridge: '1本ずつラップし野菜室（10℃前後）', warm: 'ごま油でサッと焼くと旨み閉じ込め' }
       },
       { id: 'katsuo', cat: 'fish', catLabel: '魚介', name: '初がつお・戻りがつお', months: [4,5,6,9,10], rescue: false, wastePct: 8, area: '高知・宮崎・気仙沼',
-        topNutri: '高たんぱく・鉄分・VitD', img: '[https://picsum.photos/seed/en-katsuo/360/360](https://picsum.photos/seed/en-katsuo/360/360)',
+        topNutri: '高たんぱく・鉄分・VitD', img: 'https://picsum.photos/seed/en-katsuo/360/360',
         desc: '初夏はさっぱり高たんぱく、秋は脂ののったEPA/DHA＆鉄分チャージの定番魚！',
         wasteReason: '血合い部分は鉄分・タウリン豊富なのに敬遠され安く買える',
         wastePart: '血合いは生姜醤油で竜田揚げにすると臭みゼロで絶品おつまみ！',
@@ -224,7 +224,7 @@
     return [
       // --- 【主菜 main】 ---
       { id: 'rec-base-a', title: '大根と鶏のトロトロみぞれ煮', dishType: 'main', dishLabel: '主菜', style: 'jp', mealFit: ['lunch', 'dinner'], time: '18分', keepDays: 3,
-        shunIds: ['daikon'], img: '[https://picsum.photos/seed/en-rec1/480/320](https://picsum.photos/seed/en-rec1/480/320)',
+        shunIds: ['daikon'], img: 'https://picsum.photos/seed/en-rec1/480/320',
         kcal: 340, p: 28, f: 14, c: 22, saltG: 1.8, vitD: 15, vitC: 28, iron: 20, fiber: 22, calc: 15,
         baseGroupId: 'base-daikon-chicken', branchTitle: '大根＆鶏だしの共通仕込み（主菜⇄汁物へ分岐！）',
         sharedSteps: ['大根1/2本をいちょう切り、鶏もも肉300gを一口大に切る', '鍋に水400ml・無添加だしパック・大根・鶏肉を入れ中火で10分煮る'],
@@ -234,7 +234,7 @@
         seasonings: [{ name: '無添加だしパック', qtyText: '1袋' }, { name: 'しょうゆ', qtyText: '大さじ1' }, { name: '本みりん', qtyText: '大さじ1' }]
       },
       { id: 'rec-1', title: '寒ぶりと冬大根の余熱「ぶり大根」', dishType: 'main', dishLabel: '主菜', style: 'jp', mealFit: ['dinner'], time: '25分', keepDays: 3,
-        shunIds: ['buri', 'daikon', 'yuzu'], img: '[https://picsum.photos/seed/rec-buridaikon/480/320](https://picsum.photos/seed/rec-buridaikon/480/320)',
+        shunIds: ['buri', 'daikon', 'yuzu'], img: 'https://picsum.photos/seed/rec-buridaikon/480/320',
         kcal: 360, p: 26, f: 18, c: 20, saltG: 2.0, vitD: 75, vitC: 18, iron: 22, fiber: 18, calc: 15,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '寒ぶり切り身', qty: 1, unit: '切れ', cat: '魚・肉' }, { name: '冬大根', qty: 0.25, unit: '本', cat: '野菜・果物' }, { name: '冬至ゆず', qty: 0.2, unit: '個', cat: '野菜・果物' }],
@@ -242,7 +242,7 @@
         steps: ['大根は2cm厚の半月切りで下茹で', 'ぶりに熱湯をかけて霜降りし臭みオフ', '煮汁で15分煮て余熱保温15分で完成']
       },
       { id: 'rec-2', title: '真鱈と白菜の「ゆず香る白だし豆乳鍋」', dishType: 'main', dishLabel: '主菜', style: 'jp', mealFit: ['dinner'], time: '15分', keepDays: 1,
-        shunIds: ['tara', 'hakusai', 'shungiku', 'yuzu'], img: '[https://picsum.photos/seed/rec-taranabe/480/320](https://picsum.photos/seed/rec-taranabe/480/320)',
+        shunIds: ['tara', 'hakusai', 'shungiku', 'yuzu'], img: 'https://picsum.photos/seed/rec-taranabe/480/320',
         kcal: 290, p: 28, f: 10, c: 18, saltG: 2.1, vitD: 60, vitC: 32, iron: 28, fiber: 28, calc: 35,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '真鱈切り身', qty: 1, unit: '切れ', cat: '魚・肉' }, { name: '霜降り白菜', qty: 0.2, unit: '玉', cat: '野菜・果物' }, { name: '香り春菊', qty: 0.3, unit: '束', cat: '野菜・果物' }, { name: '無調整豆乳', qty: 150, unit: 'ml', cat: '乳製品・大豆' }],
@@ -250,7 +250,7 @@
         steps: ['白菜の芯から白だしで煮る', '真鱈と豆乳を加え弱火で煮る', '春菊とゆず皮をのせて完成']
       },
       { id: 'rec-3', title: '牡蠣とほうれん草の鉄分グラタン', dishType: 'main', dishLabel: '主菜', style: 'west', mealFit: ['lunch', 'dinner'], time: '20分', keepDays: 2,
-        shunIds: ['kaki', 'horenso'], img: '[https://picsum.photos/seed/rec-oystergratin/480/320](https://picsum.photos/seed/rec-oystergratin/480/320)',
+        shunIds: ['kaki', 'horenso'], img: 'https://picsum.photos/seed/rec-oystergratin/480/320',
         kcal: 380, p: 22, f: 18, c: 30, saltG: 1.7, vitD: 30, vitC: 26, iron: 55, fiber: 22, calc: 42,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '冬牡蠣（加熱用）', qty: 80, unit: 'g', cat: '魚・肉' }, { name: 'ちぢみほうれん草', qty: 0.3, unit: '束', cat: '野菜・果物' }, { name: 'ピザ用チーズ', qty: 30, unit: 'g', cat: '乳製品・大豆' }],
@@ -258,7 +258,7 @@
         steps: ['牡蠣をソテーしほうれん草と米粉ホワイトソースを絡める', 'チーズをのせてトースターで焼く']
       },
       { id: 'rec-4', title: '規格外みかんの皮ごと甘酢チキン', dishType: 'main', dishLabel: '主菜', style: 'any', mealFit: ['lunch', 'dinner'], time: '18分', keepDays: 3,
-        shunIds: ['mikan', 'broccoli'], img: '[https://picsum.photos/seed/rec-mikanchicken/480/320](https://picsum.photos/seed/rec-mikanchicken/480/320)',
+        shunIds: ['mikan', 'broccoli'], img: 'https://picsum.photos/seed/rec-mikanchicken/480/320',
         kcal: 390, p: 29, f: 17, c: 28, saltG: 1.6, vitD: 12, vitC: 55, iron: 20, fiber: 26, calc: 18,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '鶏もも肉', qty: 150, unit: 'g', cat: '魚・肉' }, { name: '完熟みかん', qty: 1, unit: '個', cat: '野菜・果物', priority: 'high' }, { name: '冬ブロッコリー', qty: 0.3, unit: '株', cat: '野菜・果物' }],
@@ -266,7 +266,7 @@
         steps: ['鶏肉をカリッと焼き蒸しブロッコリーを添える', 'みかん果汁＋薄切り皮＋醤油・酢で甘酢ダレを煮絡める']
       },
       { id: 'rec-6', title: '白菜と豚バラのゆずポン重ね蒸し', dishType: 'main', dishLabel: '主菜', style: 'jp', mealFit: ['lunch', 'dinner'], time: '15分', keepDays: 2,
-        shunIds: ['hakusai', 'yuzu'], img: '[https://picsum.photos/seed/rec-millefeuille/480/320](https://picsum.photos/seed/rec-millefeuille/480/320)',
+        shunIds: ['hakusai', 'yuzu'], img: 'https://picsum.photos/seed/rec-millefeuille/480/320',
         kcal: 350, p: 21, f: 22, c: 15, saltG: 1.8, vitD: 10, vitC: 35, iron: 18, fiber: 26, calc: 20,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '霜降り白菜', qty: 0.2, unit: '玉', cat: '野菜・果物' }, { name: '豚バラ薄切り', qty: 120, unit: 'g', cat: '魚・肉' }, { name: '冬至ゆず', qty: 0.3, unit: '個', cat: '野菜・果物' }],
@@ -274,7 +274,7 @@
         steps: ['白菜と豚肉を重ねて鍋に敷き詰め酒で12分蒸し、ゆずポン酢でいただく']
       },
       { id: 'rec-7', title: '鮭とブロッコリーのビタミンDクリーム煮', dishType: 'main', dishLabel: '主菜', style: 'west', mealFit: ['lunch', 'dinner'], time: '18分', keepDays: 2,
-        shunIds: ['broccoli', 'horenso'], img: '[https://picsum.photos/seed/rec-salmoncream/480/320](https://picsum.photos/seed/rec-salmoncream/480/320)',
+        shunIds: ['broccoli', 'horenso'], img: 'https://picsum.photos/seed/rec-salmoncream/480/320',
         kcal: 370, p: 28, f: 16, c: 24, saltG: 1.5, vitD: 85, vitC: 48, iron: 26, fiber: 24, calc: 35,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '生鮭切り身', qty: 1, unit: '切れ', cat: '魚・肉' }, { name: '冬ブロッコリー', qty: 0.3, unit: '株', cat: '野菜・果物' }, { name: '無調整豆乳', qty: 120, unit: 'ml', cat: '乳製品・大豆' }],
@@ -282,7 +282,7 @@
         steps: ['鮭とブロッコリーをソテーし豆乳とコンソメで8分煮込む']
       },
       { id: 'rec-m-morning-salmon', title: '塩鮭とふわふわだし巻き卵（朝定番）', dishType: 'main', dishLabel: '主菜', style: 'jp', mealFit: ['breakfast', 'lunch'], time: '10分', keepDays: 2,
-        shunIds: [], img: '[https://picsum.photos/seed/en-msalmon/480/320](https://picsum.photos/seed/en-msalmon/480/320)',
+        shunIds: [], img: 'https://picsum.photos/seed/en-msalmon/480/320',
         kcal: 245, p: 24, f: 13, c: 4, saltG: 1.4, vitD: 70, vitC: 5, iron: 20, fiber: 2, calc: 14,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '甘塩鮭', qty: 1, unit: '切れ', cat: '魚・肉' }, { name: '卵', qty: 1, unit: '個', cat: '乳製品・大豆' }],
@@ -290,7 +290,7 @@
         steps: ['鮭をグリルで7分焼き、卵1個でミニだし巻きを焼くだけ']
       },
       { id: 'rec-m-morning-egg', title: 'ほうれん草とチーズの巣ごもり卵', dishType: 'main', dishLabel: '主菜', style: 'west', mealFit: ['breakfast', 'lunch'], time: '7分', keepDays: 1,
-        shunIds: ['horenso'], img: '[https://picsum.photos/seed/en-megg/480/320](https://picsum.photos/seed/en-megg/480/320)',
+        shunIds: ['horenso'], img: 'https://picsum.photos/seed/en-megg/480/320',
         kcal: 220, p: 15, f: 15, c: 5, saltG: 0.9, vitD: 25, vitC: 24, iron: 30, fiber: 14, calc: 26,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '卵', qty: 2, unit: '個', cat: '乳製品・大豆' }, { name: 'ちぢみほうれん草', qty: 0.25, unit: '束', cat: '野菜・果物' }, { name: 'ピザ用チーズ', qty: 15, unit: 'g', cat: '乳製品・大豆' }],
@@ -300,7 +300,7 @@
 
       // --- 【副菜 side】 ---
       { id: 'rec-side-1', title: '規格外みかん＆白菜の塩麹コールスロー', dishType: 'side', dishLabel: '副菜', style: 'any', mealFit: ['breakfast', 'lunch', 'dinner'], time: '10分', keepDays: 3,
-        shunIds: ['mikan', 'hakusai'], img: imgs.citrus || '[https://picsum.photos/seed/en-rec4/480/320](https://picsum.photos/seed/en-rec4/480/320)',
+        shunIds: ['mikan', 'hakusai'], img: imgs.citrus || 'https://picsum.photos/seed/en-rec4/480/320',
         kcal: 95, p: 2, f: 5, c: 12, saltG: 0.7, vitD: 0, vitC: 42, iron: 10, fiber: 22, calc: 14,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '完熟みかん', qty: 1, unit: '個', cat: '野菜・果物', priority: 'high' }, { name: '霜降り白菜', qty: 0.1, unit: '玉', cat: '野菜・果物' }],
@@ -308,7 +308,7 @@
         steps: ['白菜を千切りにして塩麹を揉み込み、白いワタごとみかんとオリーブ油で和える']
       },
       { id: 'rec-side-2', title: 'ちぢみほうれん草のごまおひたし', dishType: 'side', dishLabel: '副菜', style: 'jp', mealFit: ['breakfast', 'lunch', 'dinner'], time: '6分', keepDays: 3,
-        shunIds: ['horenso'], img: '[https://picsum.photos/seed/dec-spinach/480/320](https://picsum.photos/seed/dec-spinach/480/320)',
+        shunIds: ['horenso'], img: 'https://picsum.photos/seed/dec-spinach/480/320',
         kcal: 68, p: 4, f: 3, c: 5, saltG: 0.6, vitD: 0, vitC: 35, iron: 36, fiber: 20, calc: 18,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: 'ちぢみほうれん草', qty: 0.3, unit: '束', cat: '野菜・果物' }],
@@ -316,7 +316,7 @@
         steps: ['ほうれん草を30秒サッと茹でて冷水にとり、醤油とすりごまで和える']
       },
       { id: 'rec-side-3', title: '新れんこんのシャキシャキきんぴら', dishType: 'side', dishLabel: '副菜', style: 'jp', mealFit: ['breakfast', 'lunch', 'dinner'], time: '10分', keepDays: 4,
-        shunIds: ['renkon'], img: '[https://picsum.photos/seed/dec-renkon/480/320](https://picsum.photos/seed/dec-renkon/480/320)',
+        shunIds: ['renkon'], img: 'https://picsum.photos/seed/dec-renkon/480/320',
         kcal: 110, p: 2, f: 4, c: 17, saltG: 0.8, vitD: 0, vitC: 30, iron: 12, fiber: 24, calc: 10,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '新れんこん', qty: 80, unit: 'g', cat: '野菜・果物' }],
@@ -324,7 +324,7 @@
         steps: ['薄切りれんこんをごま油で炒め、醤油・みりんを照りよく絡める']
       },
       { id: 'rec-side-4', title: 'ブロッコリーとゆで卵の塩麹サラダ', dishType: 'side', dishLabel: '副菜', style: 'west', mealFit: ['breakfast', 'lunch', 'dinner'], time: '8分', keepDays: 2,
-        shunIds: ['broccoli'], img: '[https://picsum.photos/seed/dec-broccoli/480/320](https://picsum.photos/seed/dec-broccoli/480/320)',
+        shunIds: ['broccoli'], img: 'https://picsum.photos/seed/dec-broccoli/480/320',
         kcal: 125, p: 9, f: 7, c: 6, saltG: 0.6, vitD: 15, vitC: 58, iron: 18, fiber: 22, calc: 14,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '冬ブロッコリー', qty: 0.25, unit: '株', cat: '野菜・果物' }, { name: '卵', qty: 0.5, unit: '個', cat: '乳製品・大豆' }],
@@ -334,7 +334,7 @@
 
       // --- 【みそ汁・汁物 soup】 ---
       { id: 'rec-soup-1', title: '冬大根と油揚げの定番みそ汁', dishType: 'soup', dishLabel: 'みそ汁・汁物', style: 'jp', mealFit: ['breakfast', 'lunch', 'dinner'], time: '8分', keepDays: 2,
-        shunIds: ['daikon'], img: '[https://picsum.photos/seed/en-miso1/480/320](https://picsum.photos/seed/en-miso1/480/320)',
+        shunIds: ['daikon'], img: 'https://picsum.photos/seed/en-miso1/480/320',
         kcal: 78, p: 5, f: 3, c: 8, saltG: 1.2, vitD: 0, vitC: 12, iron: 14, fiber: 15, calc: 16,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '冬大根', qty: 0.1, unit: '本', cat: '野菜・果物' }, { name: '油揚げ', qty: 0.5, unit: '枚', cat: '乳製品・大豆' }],
@@ -342,7 +342,7 @@
         steps: ['だし汁でいちょう切り大根と油揚げを5分煮て、火を止め味噌を溶く']
       },
       { id: 'rec-base-b', title: '鶏と冬大根の塩麹生姜スープ（分岐）', dishType: 'soup', dishLabel: 'みそ汁・汁物', style: 'any', mealFit: ['breakfast', 'lunch', 'dinner'], time: '10分', keepDays: 2,
-        shunIds: ['daikon'], img: '[https://picsum.photos/seed/en-rec2/480/320](https://picsum.photos/seed/en-rec2/480/320)',
+        shunIds: ['daikon'], img: 'https://picsum.photos/seed/en-rec2/480/320',
         kcal: 145, p: 13, f: 5, c: 11, saltG: 1.1, vitD: 10, vitC: 20, iron: 14, fiber: 18, calc: 12,
         baseGroupId: 'base-daikon-chicken', branchTitle: '主菜の共通ベースから5分で完成！',
         sharedSteps: ['大根1/2本と鶏もも肉を無添加だしで10分煮た共通ベースを使用'],
@@ -352,7 +352,7 @@
         seasonings: [{ name: '塩麹', qtyText: '大さじ1' }, { name: '無添加だしパック', qtyText: '1袋' }]
       },
       { id: 'rec-5', title: '新れんこんと豚のすりおろし保温とろみ汁', dishType: 'soup', dishLabel: 'みそ汁・汁物', style: 'jp', mealFit: ['lunch', 'dinner'], time: '15分', keepDays: 2,
-        shunIds: ['renkon', 'daikon'], img: '[https://picsum.photos/seed/rec-renkonsoup/480/320](https://picsum.photos/seed/rec-renkonsoup/480/320)',
+        shunIds: ['renkon', 'daikon'], img: 'https://picsum.photos/seed/rec-renkonsoup/480/320',
         kcal: 195, p: 11, f: 9, c: 16, saltG: 1.3, vitD: 8, vitC: 28, iron: 16, fiber: 26, calc: 14,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '豚バラ薄切り', qty: 50, unit: 'g', cat: '魚・肉' }, { name: '新れんこん', qty: 70, unit: 'g', cat: '野菜・果物' }],
@@ -360,7 +360,7 @@
         steps: ['豚と薄切りれんこんを煮て味噌を溶き、最後にすりおろしれんこんでとろみ保温']
       },
       { id: 'rec-soup-tomato', title: '完熟トマトと豆腐の洋風コンソメみそ汁', dishType: 'soup', dishLabel: 'みそ汁・汁物', style: 'west', mealFit: ['breakfast', 'lunch', 'dinner'], time: '8分', keepDays: 1,
-        shunIds: ['tomato'], img: imgs.tomato || '[https://picsum.photos/seed/en-rec6/480/320](https://picsum.photos/seed/en-rec6/480/320)',
+        shunIds: ['tomato'], img: imgs.tomato || 'https://picsum.photos/seed/en-rec6/480/320',
         kcal: 92, p: 6, f: 4, c: 9, saltG: 1.1, vitD: 0, vitC: 22, iron: 16, fiber: 16, calc: 18,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '完熟トマト', qty: 1, unit: '個', cat: '野菜・果物' }, { name: '木綿豆腐', qty: 0.25, unit: '丁', cat: '乳製品・大豆' }],
@@ -370,28 +370,28 @@
 
       // --- 【ご飯・主食 staple】 ---
       { id: 'stp-rice', title: 'ほかほか白米（茶碗1杯 150g）', dishType: 'staple', dishLabel: 'ご飯・主食', style: 'jp', mealFit: ['breakfast', 'lunch', 'dinner'], time: '0分', keepDays: 2,
-        shunIds: [], img: '[https://picsum.photos/seed/en-rice/480/320](https://picsum.photos/seed/en-rice/480/320)',
+        shunIds: [], img: 'https://picsum.photos/seed/en-rice/480/320',
         kcal: 234, p: 3.8, f: 0.5, c: 55.6, saltG: 0, vitD: 0, vitC: 0, iron: 4, fiber: 6, calc: 2,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: 'お米（白米）', qty: 65, unit: 'g', cat: '主食・穀物', priority: 'high' }], seasonings: [],
         steps: ['炊きたてまたは冷凍ストックを温めていただく']
       },
       { id: 'stp-zakkoku', title: '十六雑穀ごはん（150g・食物繊維UP）', dishType: 'staple', dishLabel: 'ご飯・主食', style: 'jp', mealFit: ['breakfast', 'lunch', 'dinner'], time: '0分', keepDays: 2,
-        shunIds: [], img: '[https://picsum.photos/seed/en-zakkoku/480/320](https://picsum.photos/seed/en-zakkoku/480/320)',
+        shunIds: [], img: 'https://picsum.photos/seed/en-zakkoku/480/320',
         kcal: 242, p: 5.2, f: 1.2, c: 53.5, saltG: 0, vitD: 0, vitC: 0, iron: 14, fiber: 18, calc: 8,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: 'お米（白米）', qty: 55, unit: 'g', cat: '主食・穀物', priority: 'high' }, { name: '国産雑穀ブレンド', qty: 10, unit: 'g', cat: '主食・穀物', priority: 'high' }], seasonings: [],
         steps: ['白米に雑穀を混ぜて通常炊飯するだけ']
       },
       { id: 'stp-toast', title: '全粒粉トースト（6枚切 1枚）', dishType: 'staple', dishLabel: 'ご飯・主食', style: 'west', mealFit: ['breakfast', 'lunch'], time: '3分', keepDays: 3,
-        shunIds: [], img: '[https://picsum.photos/seed/en-toast/480/320](https://picsum.photos/seed/en-toast/480/320)',
+        shunIds: [], img: 'https://picsum.photos/seed/en-toast/480/320',
         kcal: 165, p: 6.2, f: 2.8, c: 29.0, saltG: 0.7, vitD: 0, vitC: 0, iron: 12, fiber: 16, calc: 6,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '全粒粉食パン', qty: 1, unit: '枚', cat: '主食・穀物' }], seasonings: [],
         steps: ['トースターでこんがり焼く']
       },
       { id: 'stp-udon', title: '温かいうどん（1玉・消化◎）', dishType: 'staple', dishLabel: 'ご飯・主食', style: 'jp', mealFit: ['lunch', 'dinner'], time: '5分', keepDays: 1,
-        shunIds: [], img: '[https://picsum.photos/seed/en-udon/480/320](https://picsum.photos/seed/en-udon/480/320)',
+        shunIds: [], img: 'https://picsum.photos/seed/en-udon/480/320',
         kcal: 240, p: 6.5, f: 0.8, c: 51.0, saltG: 0.6, vitD: 0, vitC: 0, iron: 6, fiber: 8, calc: 4,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '冷凍さぬきうどん', qty: 1, unit: '玉', cat: '主食・穀物' }], seasonings: [],
@@ -400,7 +400,7 @@
 
       // --- 【作り置き・＋もう1品 prep】 ---
       { id: 'rec-prep-1', title: '捨てない大根の葉とじゃこのふりかけ', dishType: 'prep', dishLabel: '作り置き', style: 'jp', mealFit: ['breakfast', 'lunch', 'dinner'], time: '8分', keepDays: 5,
-        shunIds: ['daikon'], img: '[https://picsum.photos/seed/en-rec3/480/320](https://picsum.photos/seed/en-rec3/480/320)',
+        shunIds: ['daikon'], img: 'https://picsum.photos/seed/en-rec3/480/320',
         kcal: 55, p: 4, f: 3, c: 4, saltG: 0.5, vitD: 22, vitC: 25, iron: 20, fiber: 14, calc: 35,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '冬大根の葉', qty: 0.3, unit: '本分', cat: '野菜・果物' }, { name: 'ちりめんじゃこ', qty: 15, unit: 'g', cat: '魚・肉', priority: 'high' }],
@@ -408,14 +408,14 @@
         steps: ['刻んだ大根の葉をごま油で炒め、じゃこ・白ごま・醤油で炒り上げる']
       },
       { id: 'rec-prep-2', title: 'そのまま完熟みかん（デザート・VitC補給）', dishType: 'prep', dishLabel: '作り置き', style: 'any', mealFit: ['breakfast', 'lunch', 'dinner'], time: '1分', keepDays: 7,
-        shunIds: ['mikan'], img: imgs.citrus || '[https://picsum.photos/seed/dec-mikan/480/320](https://picsum.photos/seed/dec-mikan/480/320)',
+        shunIds: ['mikan'], img: imgs.citrus || 'https://picsum.photos/seed/dec-mikan/480/320',
         kcal: 45, p: 0.7, f: 0.1, c: 11.5, saltG: 0, vitD: 0, vitC: 35, iron: 2, fiber: 14, calc: 4,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '完熟みかん', qty: 1, unit: '個', cat: '野菜・果物', priority: 'high' }], seasonings: [],
         steps: ['白い筋ごと美味しく食べて食物繊維＆ビタミンCチャージ']
       },
       { id: 'rec-prep-3', title: 'はちみつゆず＆無糖ヨーグルト', dishType: 'prep', dishLabel: '作り置き', style: 'west', mealFit: ['breakfast', 'lunch'], time: '2分', keepDays: 3,
-        shunIds: ['yuzu'], img: '[https://picsum.photos/seed/dec-yuzu/480/320](https://picsum.photos/seed/dec-yuzu/480/320)',
+        shunIds: ['yuzu'], img: 'https://picsum.photos/seed/dec-yuzu/480/320',
         kcal: 95, p: 4.5, f: 3.0, c: 12.0, saltG: 0.1, vitD: 0, vitC: 20, iron: 2, fiber: 4, calc: 26,
         baseGroupId: '', sharedSteps: [], branchPoint: '', arrangeLinks: [],
         ingredients: [{ name: '無糖ヨーグルト', qty: 100, unit: 'g', cat: '乳製品・大豆' }, { name: '冬至ゆず', qty: 0.2, unit: '個', cat: '野菜・果物' }],
@@ -434,19 +434,19 @@
       { id: 'rsc-1', title: '朝採れ・裂果あり完熟トマト 1.5kg（味は贈答級！）', keyword: 'トマト', seller: '山田農園',
         publicArea: '大阪府 枚方市 穂谷周辺（車で約8分）', privatePin: '枚方市穂谷2丁目 農園直売小屋前（赤い屋根が目印・駐車2台可）',
         unmannedMemo: '道路沿いの青い保冷ボックス内「EN•joy予約袋」からお名前分をお持ちください（暗証番号：2580）',
-        price: 450, remain: 6, deadline: '今日 17:30 まで', photo: imgs.tomato || '[https://picsum.photos/seed/en-tomato/500/380](https://picsum.photos/seed/en-tomato/500/380)',
+        price: 450, remain: 6, deadline: '今日 17:30 まで', photo: imgs.tomato || 'https://picsum.photos/seed/en-tomato/500/380',
         methods: ['farm', 'box', 'shop', 'bike'], shopName: '古民家カフェ en.茶寮（枚方公園駅ちかく・18時まで預かりOK）'
       },
       { id: 'rsc-2', title: 'サイズ不揃い 完熟みかん 2kg袋（皮ごとOK減農薬）', keyword: 'みかん', seller: '南河内・さとう果樹園',
         publicArea: '大阪府 寝屋川市 香里園周辺', privatePin: '寝屋川市香里南之町 協力店「ベーカリー木漏れ日」軒先マルシェ棚',
         unmannedMemo: 'レジ横のEN•joy受け取り棚にて受付番号をお伝えください',
-        price: 500, remain: 9, deadline: '明日 16:00 まで', photo: imgs.citrus || '[https://picsum.photos/seed/en-mikan/500/380](https://picsum.photos/seed/en-mikan/500/380)',
+        price: 500, remain: 9, deadline: '明日 16:00 まで', photo: imgs.citrus || 'https://picsum.photos/seed/en-mikan/500/380',
         methods: ['shop', 'bike', 'pro'], shopName: '協力店 ベーカリー木漏れ日（香里園駅 徒歩4分）'
       },
       { id: 'rsc-3', title: '葉付き冬大根 2本セット（少し曲がりあり・葉が超新鮮！）', keyword: '大根', seller: 'たなか農園',
         publicArea: '大阪府 高槻市・枚方大橋ちかく', privatePin: '高槻市大塚町 畑横の無人直売棚（白い軽トラが目印）',
         unmannedMemo: '無人棚の上段「予約済みカゴ」に入っています。受け取り後完了タップをお願いします',
-        price: 250, remain: 4, deadline: '今日 18:00 まで', photo: '[https://picsum.photos/seed/dec-daikon/500/380](https://picsum.photos/seed/dec-daikon/500/380)',
+        price: 250, remain: 4, deadline: '今日 18:00 まで', photo: 'https://picsum.photos/seed/dec-daikon/500/380',
         methods: ['farm', 'box', 'bike'], shopName: ''
       }
     ];
@@ -541,66 +541,135 @@
   let seasonalMaster = buildDefaultSeasonalMaster();
   let recipesDb = buildDefaultRecipesDb();
   let externalSyncNote = '12ヶ月図鑑・八訂栄養';
+async function tryLoadExternalResearchJsons() {
+    let smArr = null;
+    let rdbArr = null;
+    let fromR2 = false;
 
-  async function tryLoadExternalResearchJsons() {
-    const tryFetch = async paths => {
-      for (const p of paths) {
-        try { const res = await fetch(p, { cache: 'no-store' }); if (res.ok) return await res.json(); } catch (e) {}
+    // 1. 本番配管（ENJOY_API：Cloudflare R2 + IndexedDB）から優先取得
+    if (window.ENJOY_API) {
+      try {
+        const [seasonal, recipes] = await Promise.all([
+          window.ENJOY_API.getSeasonalItems(),
+          window.ENJOY_API.getRecipesIndex()
+        ]);
+        if (Array.isArray(seasonal) && seasonal.length) {
+          smArr = seasonal;
+          fromR2 = true;
+        }
+        if (Array.isArray(recipes) && recipes.length) {
+          rdbArr = recipes;
+          fromR2 = true;
+        }
+      } catch (e) {
+        console.warn('[EN•joy] ENJOY_API からのマスター取得スキップ:', e);
       }
-      return null;
-    };
-    const [sm, rdb] = await Promise.all([
-      tryFetch(['./enjoy_seasonal_master.json', './data/enjoy_seasonal_master.json']),
-      tryFetch(['./enjoy_recipes_db.json', './data/enjoy_recipes_db.json'])
-    ]);
+    } else {
+      // 2. ENJOY_API 未導入環境向けのフォールバック
+      const tryFetch = async paths => {
+        for (const p of paths) {
+          try { const res = await fetch(p, { cache: 'no-store' }); if (res.ok) return await res.json(); } catch (e) {}
+        }
+        return null;
+      };
+      const [sm, rdb] = await Promise.all([
+        tryFetch(['./enjoy_seasonal_master.json', './data/enjoy_seasonal_master.json']),
+        tryFetch(['./enjoy_recipes_db.json', './data/enjoy_recipes_db.json'])
+      ]);
+      if (sm && Array.isArray(sm.items || sm.seasonal || sm)) smArr = sm.items || sm.seasonal || sm;
+      if (rdb && Array.isArray(rdb.recipes_index || rdb.recipes || rdb)) rdbArr = rdb.recipes_index || rdb.recipes || rdb;
+    }
+
     let synced = false;
-    if (sm && Array.isArray(sm.items || sm.seasonal || sm)) {
-      const arr = sm.items || sm.seasonal || sm;
-      if (arr.length) {
-        seasonalMaster = arr.map((it, i) => ({
-          id: it.id || 'shun-ext-' + i, cat: it.category_code || 'veg', catLabel: cleanText(it.category || '野菜', 10),
-          name: cleanText(it.name || '旬食材', 30), months: Array.isArray(it.months) ? it.months.map(Number) : [new Date().getMonth() + 1],
-          rescue: Number(it.waste_info?.non_shipped_rate_pct || 0) >= 12, wastePct: Number(it.waste_info?.non_shipped_rate_pct || 14),
-          area: cleanText((Array.isArray(it.main_areas) ? it.main_areas.join('・') : it.area) || '全国', 36),
-          topNutri: cleanText(it.nutrition_summary || '八訂栄養データ', 40),
-          img: resolveImgUrl(it.image_url || it.photo, '[https://picsum.photos/seed/en-s](https://picsum.photos/seed/en-s)' + i + '/360/360'),
-          desc: cleanText(it.trivia || '', 160), wasteReason: cleanText(it.waste_info?.loss_reason || '', 140),
-          wastePart: cleanText(it.waste_part_tip || '', 120),
-          nutrients: it.nutrients || [{ n: 'ビタミン', v: 86 }, { n: '食物繊維', v: 80 }, { n: 'ミネラル', v: 78 }, { n: '抗酸化', v: 74 }],
-          storage: { room: cleanText(it.storage_room || it.storage_tip || '冷暗所', 80), fridge: cleanText(it.storage_fridge || '野菜室', 80), warm: cleanText(it.storage_warm || '余熱保温', 80) }
-        }));
-        synced = true;
+
+    if (Array.isArray(smArr) && smArr.length) {
+      const extSeasonal = smArr.map((it, i) => ({
+        id: it.id || 'shun-ext-' + i,
+        cat: it.category_code || 'veg',
+        catLabel: cleanText(it.category || '野菜', 10),
+        name: cleanText(it.name || '旬食材', 30),
+        months: Array.isArray(it.months) ? it.months.map(Number) : [new Date().getMonth() + 1],
+        rescue: Number(it.waste_info?.non_shipped_rate_pct || 0) >= 12,
+        wastePct: Number(it.waste_info?.non_shipped_rate_pct || 14),
+        area: cleanText((Array.isArray(it.main_areas) ? it.main_areas.join('・') : it.area) || '全国', 36),
+        topNutri: cleanText(it.nutrition_summary || '八訂栄養データ', 40),
+        img: resolveImgUrl(it.image_url || it.photo, 'https://picsum.photos/seed/en-s' + i + '/360/360'),
+        desc: cleanText(it.trivia || '', 160),
+        wasteReason: cleanText(it.waste_info?.loss_reason || '', 140),
+        wastePart: cleanText(it.waste_part_tip || '', 120),
+        nutrients: it.nutrients || [{ n: 'ビタミン', v: 86 }, { n: '食物繊維', v: 80 }, { n: 'ミネラル', v: 78 }, { n: '抗酸化', v: 74 }],
+        storage: {
+          room: cleanText(it.storage_room || it.storage_tip || '冷暗所', 80),
+          fridge: cleanText(it.storage_fridge || '野菜室', 80),
+          warm: cleanText(it.storage_warm || '余熱保温', 80)
+        }
+      }));
+
+      if (extSeasonal.length >= 12) {
+        // 本番の12ヶ月マスターが揃ったら全差し替え
+        seasonalMaster = extSeasonal;
+      } else {
+        // テスト・部分配信時は先頭にマージし、既存データを壊さない
+        const extIds = new Set(extSeasonal.map(x => x.id));
+        seasonalMaster = [...extSeasonal, ...seasonalMaster.filter(x => !extIds.has(x.id))];
       }
+      synced = true;
     }
-    if (rdb && Array.isArray(rdb.recipes || rdb)) {
-      const arr = rdb.recipes || rdb;
-      if (arr.length) {
-        const ext = arr.map((r, i) => ({
-          id: r.id || 'rec-ext-' + i, title: cleanText(r.title || '旬レシピ', 60),
-          dishType: r.dish_type || 'main', dishLabel: { main: '主菜', side: '副菜', soup: 'みそ汁・汁物', staple: 'ご飯・主食', prep: '作り置き' }[r.dish_type] || '主菜',
-          style: r.style || 'any', mealFit: Array.isArray(r.meal_fit) ? r.meal_fit : ['breakfast', 'lunch', 'dinner'],
-          time: `${r.prep_time_min || 15}分`, keepDays: Number(r.keep_days || 2),
-          shunIds: r.linked_seasonal_ids || [], img: resolveImgUrl(r.image_url || r.photo, '[https://picsum.photos/seed/en-r](https://picsum.photos/seed/en-r)' + i + '/480/320'),
-          kcal: Number(r.nutrition_per_serving?.kcal || 260), p: Number(r.nutrition_per_serving?.p || 18), f: Number(r.nutrition_per_serving?.f || 10), c: Number(r.nutrition_per_serving?.c || 24),
-          saltG: Number(r.nutrition_per_serving?.salt_g || 1.2),
-          vitD: Number(r.nutrition_per_serving?.vitD || 25), vitC: Number(r.nutrition_per_serving?.vitC || 30), iron: Number(r.nutrition_per_serving?.iron || 20), fiber: Number(r.nutrition_per_serving?.fiber || 20), calc: Number(r.nutrition_per_serving?.calc || 18),
-          baseGroupId: r.base_group_id || '', branchTitle: cleanText(r.branch_title || '', 50),
-          sharedSteps: Array.isArray(r.shared_steps) ? r.shared_steps : [], branchPoint: cleanText(r.branch_point || '', 120),
-          steps: Array.isArray(r.finish_steps) ? r.finish_steps : [], arrangeLinks: Array.isArray(r.arrange_links) ? r.arrange_links : [],
-          ingredients: Array.isArray(r.ingredients) ? r.ingredients.map(ig => ({ name: cleanText(ig.name, 30), qty: Number(ig.amount_num || 1), unit: cleanText(ig.unit || '個', 10), cat: cleanText(ig.category || '野菜・果物', 14), priority: ig.net_buy_priority || 'low' })) : [],
-          seasonings: Array.isArray(r.seasonings) ? r.seasonings.map(sg => ({ name: cleanText(sg.name, 30), qtyText: cleanText(sg.amount_text || '適量', 20) })) : []
-        }));
-        // 既存主食(staple)が無い場合は標準主食を残して合流
-        recipesDb = [...ext, ...recipesDb.filter(x => x.dishType === 'staple')];
-        synced = true;
-      }
+
+    if (Array.isArray(rdbArr) && rdbArr.length) {
+      const extRecipes = rdbArr.map((r, i) => ({
+        id: r.id || 'rec-ext-' + i,
+        title: cleanText(r.title || '旬レシピ', 60),
+        dishType: r.dish_type || 'main',
+        dishLabel: { main: '主菜', side: '副菜', soup: 'みそ汁・汁物', staple: 'ご飯・主食', prep: '作り置き' }[r.dish_type] || '主菜',
+        style: r.style || 'any',
+        mealFit: Array.isArray(r.meal_fit) ? r.meal_fit : ['breakfast', 'lunch', 'dinner'],
+        time: `${r.prep_time_min || 15}分`,
+        keepDays: Number(r.keep_days || 2),
+        shunIds: r.linked_seasonal_ids || [],
+        img: resolveImgUrl(r.image_url || r.photo, 'https://picsum.photos/seed/en-r' + i + '/480/320'),
+        kcal: Number(r.nutrition_per_serving?.kcal ?? r.kcal ?? 260),
+        p: Number(r.nutrition_per_serving?.p ?? r.p ?? 18),
+        f: Number(r.nutrition_per_serving?.f ?? r.f ?? 10),
+        c: Number(r.nutrition_per_serving?.c ?? r.c ?? 24),
+        saltG: Number(r.nutrition_per_serving?.salt_g ?? r.salt_g ?? 1.2),
+        vitD: Number(r.nutrition_per_serving?.vitD ?? 25),
+        vitC: Number(r.nutrition_per_serving?.vitC ?? 30),
+        iron: Number(r.nutrition_per_serving?.iron ?? 20),
+        fiber: Number(r.nutrition_per_serving?.fiber ?? 20),
+        calc: Number(r.nutrition_per_serving?.calc ?? 18),
+        baseGroupId: r.base_group_id || '',
+        branchTitle: cleanText(r.branch_title || '', 50),
+        sharedSteps: Array.isArray(r.shared_steps) ? r.shared_steps : [],
+        branchPoint: cleanText(r.branch_point || '', 120),
+        steps: Array.isArray(r.finish_steps) ? r.finish_steps : [],
+        arrangeLinks: Array.isArray(r.arrange_links) ? r.arrange_links : [],
+        ingredients: Array.isArray(r.ingredients) ? r.ingredients.map(ig => ({
+          name: cleanText(ig.name, 30),
+          qty: Number(ig.amount_num || 1),
+          unit: cleanText(ig.unit || '個', 10),
+          cat: cleanText(ig.category || '野菜・果物', 14),
+          priority: ig.net_buy_priority || 'low'
+        })) : [],
+        seasonings: Array.isArray(r.seasonings) ? r.seasonings.map(sg => ({
+          name: cleanText(sg.name, 30),
+          qtyText: cleanText(sg.amount_text || '適量', 20)
+        })) : []
+      }));
+
+      // 1週間献立のプリセットIDを壊さないよう先頭にマージ
+      const extIds = new Set(extRecipes.map(x => x.id));
+      recipesDb = [...extRecipes, ...recipesDb.filter(x => !extIds.has(x.id))];
+      synced = true;
     }
+
     if (synced) {
-      externalSyncNote = '夜間リサーチJSON 同期済';
-      if (enViewState?.activeMainTab === 'tips') renderTipsProV3();
+      externalSyncNote = fromR2 ? 'R2 / IndexedDB 同期済' : '夜間リサーチJSON 同期済';
+      if (document.getElementById('enTipsProV3Wrap')) renderTipsProV3();
     }
   }
-
+ 
+  
   // =========================================================
   // 🧮 リアルタイムPFC ＆ 栄養バランス計算（1日合計 / 7日間平均）
   // =========================================================
@@ -709,7 +778,7 @@
 
   function buildOpsAffUrls(keyword) {
     const q = encodeURIComponent(keyword);
-    return { rakuten: `[https://search.rakuten.co.jp/search/mall/$](https://search.rakuten.co.jp/search/mall/$){q}/`, amazon: `[https://www.amazon.co.jp/s?k=$](https://www.amazon.co.jp/s?k=$){q}` };
+    return { rakuten: `https://search.rakuten.co.jp/search/mall/${q}/`, amazon: `https://www.amazon.co.jp/s?k=${q}` };
   }
   function getUserAreaShort() {
     const raw = (typeof enViewState !== 'undefined' && enViewState.profile?.area) || '大阪府 枚方市・寝屋川市';
@@ -1049,8 +1118,14 @@
   // =========================================================
   // 🎯 メイン描画：renderTipsProV3
   // =========================================================
-  function renderTipsProV3() {
-    const sec = document.getElementById('view-tips');
+  function renderTipsProV3(embedOpts) {
+    /* === TAB_RELOC_V1 === */
+    if (!embedOpts && typeof enViewState !== 'undefined' && enViewState.activeMainTab === 'shop') {
+      const mHost = document.getElementById('enMarcheRescueHost');
+      if (mHost) return renderTipsProV3({ target: mHost, tab: 'local' });
+    }
+    const isEmbedded = !!(embedOpts && embedOpts.target);
+    const sec = isEmbedded ? embedOpts.target : document.getElementById('view-tips');
     if (!sec) return;
 
     if (typeof enViewState !== 'undefined' && enViewState.tipsSubTab) {
@@ -1062,12 +1137,18 @@
       enViewState.tipsSubTab = '';
     }
 
-    const tab = tStore.activeTab || 'shun';
+    let tab = isEmbedded ? embedOpts.tab : (tStore.activeTab || 'shun');
+    if (!isEmbedded && tab === 'local') {
+      tab = 'shun';
+      tStore.activeTab = 'shun';
+    }
     const nowMonth = new Date().getMonth() + 1;
     const selMonth = tStore.selectedMonth || nowMonth;
     const shopAgg = buildAggregatedShoppingAll();
 
-    sec.innerHTML = `
+    sec.innerHTML = isEmbedded ? `
+      <div id="enTipsProBody" class="en-rescue-embed-body" style="display:flex;flex-direction:column;gap:10px;"></div>
+    ` : `
       <div class="en-wrap" id="enTipsProV3Wrap">
         <div class="en-sec-head">
           <h2 class="en-sec-h2">${tSvg('leaf')} 役立ちコーナー</h2>
@@ -1077,8 +1158,8 @@
         <div class="en-tips-tabs">
           <button type="button" class="en-tips-tab ${tab==='shun'?'active':''}" data-tptab="shun">${tSvg('leaf','sm')} 旬の者たち</button>
           <button type="button" class="en-tips-tab ${tab==='recipe'?'active':''}" data-tptab="recipe">${tSvg('book','sm')} レシピ献立</button>
-          <button type="button" class="en-tips-tab ${tab==='local'?'active':''}" data-tptab="local">${tSvg('truck','sm')} レスキュー便</button>
-          <button type="button" class="en-tips-tab ${tab==='news'?'active':''}" data-tptab="news">${tSvg('news','sm')} ニュース2択</button>
+          <button type="button" class="en-tips-tab ${tab==='fifty'?'active':''}" data-tptab="fifty">${tSvg('sparkle','sm')} 50:50</button>
+          <button type="button" class="en-tips-tab ${tab==='news'?'active':''}" data-tptab="news">${tSvg('news','sm')} ニュース・日程</button>
         </div>
 
         <div id="enTipsProBody" style="display:flex;flex-direction:column;gap:10px;"></div>
@@ -1308,9 +1389,9 @@
               <span class="en-pill" style="font-size:9.5px;">${esc(userArea)}</span>
             </div>
             <div class="en-flyer-links">
-              <a class="en-flyer-btn" href="[https://tokubai.co.jp/search?keyword=$](https://tokubai.co.jp/search?keyword=$){areaQ}" target="_blank" rel="noopener">${tSvg('ext','sm')} トクバイ</a>
-              <a class="en-flyer-btn" href="[https://www.shufoo.net/pntweb/search/freeword/?freeword=$](https://www.shufoo.net/pntweb/search/freeword/?freeword=$){areaQ}" target="_blank" rel="noopener">${tSvg('ext','sm')} Shufoo!</a>
-              <a class="en-flyer-btn" href="[https://www.google.com/maps/search/$](https://www.google.com/maps/search/$){encodeURIComponent(userArea + ' スーパー')}" target="_blank" rel="noopener">${tSvg('pin','sm')} 近所マップ</a>
+              <a class="en-flyer-btn" href="https://tokubai.co.jp/search?keyword=${areaQ}" target="_blank" rel="noopener">${tSvg('ext','sm')} トクバイ</a>
+              <a class="en-flyer-btn" href="https://www.shufoo.net/pntweb/search/freeword/?freeword=${areaQ}" target="_blank" rel="noopener">${tSvg('ext','sm')} Shufoo!</a>
+              <a class="en-flyer-btn" href="https://www.google.com/maps/search/${encodeURIComponent(userArea + ' スーパー')}" target="_blank" rel="noopener">${tSvg('pin','sm')} 近所マップ</a>
             </div>
           </div>
 
@@ -1412,7 +1493,7 @@
         };
       });
       body.querySelector('#enGoBuyFromWeekBtn')?.addEventListener('click', () => { tStore.recipeMode = 'buy'; saveStore(); renderTipsProV3(); });
-      body.querySelector('#enBuyGoRescueBtn')?.addEventListener('click', () => { tStore.activeTab = 'local'; tStore.localView = 'feed'; saveStore(); renderTipsProV3(); });
+      body.querySelector('#enBuyGoRescueBtn')?.addEventListener('click', () => { if (typeof enGoTab === 'function') enGoTab('shop'); else if (typeof switchView === 'function') switchView('shop'); });
       body.querySelectorAll('[data-buyck]').forEach(cb => { cb.onchange = () => { tStore.boughtChecks[cb.getAttribute('data-buyck')] = cb.checked; saveStore(); renderTipsProV3(); }; });
       body.querySelector('#enCopyBuyListBtn')?.addEventListener('click', async () => {
         const txt = '【EN•joy 1週間買い物リスト】\n' +
@@ -1528,7 +1609,7 @@
           unmannedMemo: '予約確定後に受取メモを表示します', price: Math.max(100, Number(body.querySelector('#enRscPriceIn')?.value) || 350),
           remain: Math.max(1, Number(body.querySelector('#enRscQtyIn')?.value) || 5),
           deadline: cleanText(body.querySelector('#enRscDeadIn')?.value || '今日 17:30 まで', 30),
-          photo: imgs.tomato || '[https://picsum.photos/seed/en-newrsc/500/380](https://picsum.photos/seed/en-newrsc/500/380)', methods: methods.length ? methods : ['farm'], shopName: '近隣協力店預かり対応'
+          photo: imgs.tomato || 'https://picsum.photos/seed/en-newrsc/500/380', methods: methods.length ? methods : ['farm'], shopName: '近隣協力店預かり対応'
         });
         tStore.localView = 'feed'; saveStore(); enToast('15秒レスキュー速報を公開しました'); renderTipsProV3();
       });
@@ -1557,76 +1638,117 @@
       });
     }
 
-    // ----- TAB 4：📰 ニュース＆2択 -----
+    // ----- TAB 3(新)：⚖️ 50:50（マルシェから引っ越し・本物連動） -----
+    else if (tab === 'fifty') {
+      body.innerHTML = '<div id="enTipsFiftyHost"></div>';
+      const host = body.querySelector('#enTipsFiftyHost');
+      if (host && typeof window.ENJOY_RENDER_MARCHE_EMBED === 'function') {
+        window.ENJOY_RENDER_MARCHE_EMBED(host, 'fifty');
+      } else {
+        body.innerHTML = '<div class="en-area-empty">50:50モジュールを読み込み中です…</div>';
+      }
+    }
+
+    // ----- TAB 4(新)：📰 ニュース ＆ 📅 マルシェ日程（2タブ切替・2択は縁へ移動済み） -----
     else {
-      const feed = window.EN_DAILY_FEED || { trends: [], polls: [] };
-      const newsList = (typeof EN_MOCK_NEWS !== 'undefined' ? EN_MOCK_NEWS : []).map((n, i) => ({
-        title: n.title, summary: n.summary, date: n.date, cat: i === 0 ? 'foodloss' : 'agri', catLabel: i === 0 ? 'フードロス' : '農業・地域'
-      }));
-      const extraTrends = (feed.trends || []).map(tr => ({ title: tr.title, summary: tr.summary, date: tr.score || '注目', cat: 'trend', catLabel: tr.tag || 'トレンド' }));
-      const allNews = [...newsList, ...extraTrends].filter(x => tStore.newsCat === 'all' || x.cat === tStore.newsCat);
-
-      let dhState = { votes: {}, stampCount: 0 };
-      try { const raw = JSON.parse(localStorage.getItem(DAILY_HUB_KEY) || 'null'); if (raw) dhState = raw; } catch (e) {}
-      const polls = feed.polls || [];
-
-      body.innerHTML = `
-        <div class="en-chip-row">
-          ${[['all','すべて'],['agri','農業・地域'],['foodloss','フードロス'],['trend','関西トレンド']].map(([k, l]) =>
-            `<button type="button" class="en-tag-chip ${tStore.newsCat === k ? 'active' : ''}" data-ncat="${k}">${l}</button>`
-          ).join('')}
+      const sub = tStore.newsSubTab === 'events' ? 'events' : 'news';
+      const subBarHtml = `
+        <div class="en-tips-news-switch">
+          <button type="button" class="en-tag-chip ${sub === 'news' ? 'active' : ''}" data-tnav="news">📰 農食・トレンドニュース</button>
+          <button type="button" class="en-tag-chip ${sub === 'events' ? 'active' : ''}" data-tnav="events">📅 マルシェ開催日程</button>
         </div>
-        ${polls.length ? `
-          <div class="en-rescue-card">
-            <div class="en-between"><strong style="font-size:12.5px;">${tSvg('vote','sm')} みんなの2択投票（ホームと連動）</strong><span class="en-pill">応援スタンプ ${dhState.stampCount || 0}日</span></div>
-            ${polls.slice(0, 2).map(p => {
-              const picked = dhState.votes?.[p.id] || '';
-              const a = (p.votesA || 10) + (picked === 'a' ? 1 : 0), b = (p.votesB || 10) + (picked === 'b' ? 1 : 0);
-              const pctA = Math.round((a / Math.max(1, a + b)) * 100);
-              return `
-                <div class="en-formula" style="gap:6px;">
-                  <div style="font-weight:900;font-size:12px;">${esc(p.q)}</div>
-                  <div class="en-dh-ab-row">
-                    <button type="button" class="en-dh-ab-btn ${picked === 'a' ? 'picked' : ''}" data-npoll="${p.id}:a">${esc(p.optA)} (${pctA}%)</button>
-                    <button type="button" class="en-dh-ab-btn ${picked === 'b' ? 'picked' : ''}" data-npoll="${p.id}:b">${esc(p.optB)} (${100 - pctA}%)</button>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        ` : ''}
-        ${allNews.map(n => `
-          <div class="en-rescue-card">
-            <div class="en-between"><span class="en-pill" style="font-size:9.5px;">${esc(n.catLabel)}</span><span class="en-meta" style="font-size:10px;">${esc(n.date)}</span></div>
-            <div class="en-title" style="font-size:13.5px;">${esc(n.title)}</div>
-            <div class="en-meta" style="color:var(--en-text);">${esc(n.summary)}</div>
-            <div class="en-actions" style="padding-top:4px;"><button type="button" class="en-act-btn primary" style="margin-left:auto;" data-nseed="${esc(n.title)}">${tSvg('sparkle','sm')} タネにする</button></div>
-          </div>
-        `).join('')}
       `;
 
-      body.querySelectorAll('[data-ncat]').forEach(b => { b.onclick = () => { tStore.newsCat = b.getAttribute('data-ncat'); saveStore(); renderTipsProV3(); }; });
-      body.querySelectorAll('[data-nseed]').forEach(b => { b.onclick = () => { if (typeof openSeedSheet === 'function') openSeedSheet(b.getAttribute('data-nseed'), 'ニュース'); }; });
-      body.querySelectorAll('[data-npoll]').forEach(b => {
+      if (sub === 'events') {
+        body.innerHTML = `${subBarHtml}<div id="enTipsEventsHost"></div>`;
+        const eHost = body.querySelector('#enTipsEventsHost');
+        if (eHost && typeof window.ENJOY_RENDER_MARCHE_EMBED === 'function') {
+          window.ENJOY_RENDER_MARCHE_EMBED(eHost, 'events');
+        }
+      } else {
+        const feed = window.EN_DAILY_FEED || { trends: [], news: [] };
+        const r2News = (feed.news || []).map(n => ({
+          title: n.title, summary: n.summary, date: n.published || '新着',
+          cat: 'agri', catLabel: n.source || 'R2農食ニュース', url: n.url || ''
+        }));
+        const mockNews = (typeof EN_MOCK_NEWS !== 'undefined' ? EN_MOCK_NEWS : []).map((n, i) => ({
+          title: n.title, summary: n.summary, date: n.date,
+          cat: i === 0 ? 'foodloss' : 'agri', catLabel: i === 0 ? 'フードロス' : '農業・地域', url: ''
+        }));
+        const extraTrends = (feed.trends || []).map(tr => ({
+          title: tr.title, summary: tr.summary, date: tr.score || '注目',
+          cat: 'trend', catLabel: tr.tag || 'トレンド', url: tr.url || ''
+        }));
+        const allNews = [...r2News, ...mockNews, ...extraTrends].filter(x => tStore.newsCat === 'all' || x.cat === tStore.newsCat);
+
+        body.innerHTML = `
+          ${subBarHtml}
+          <div class="en-chip-row">
+            ${[['all','すべて'],['agri','農業・地域'],['foodloss','フードロス'],['trend','関西トレンド']].map(([k, l]) =>
+              `<button type="button" class="en-tag-chip ${tStore.newsCat === k ? 'active' : ''}" data-ncat="${k}">${l}</button>`
+            ).join('')}
+          </div>
+          ${allNews.map(n => `
+            <div class="en-rescue-card">
+              <div class="en-between"><span class="en-pill" style="font-size:9.5px;">${esc(n.catLabel)}</span><span class="en-meta" style="font-size:10px;">${esc(n.date)}</span></div>
+              <div class="en-title" style="font-size:13.5px;">${esc(n.title)}</div>
+              <div class="en-meta" style="color:var(--en-text);">${esc(n.summary)}</div>
+              <div class="en-actions" style="padding-top:4px;display:flex;align-items:center;gap:8px;">
+                ${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener" class="en-act-btn" style="text-decoration:none;">記事を開く ↗</a>` : ''}
+                <button type="button" class="en-act-btn primary" style="margin-left:auto;" data-nseed="${esc(n.title)}">${tSvg('sparkle','sm')} タネにする</button>
+              </div>
+            </div>
+          `).join('')}
+        `;
+
+        body.querySelectorAll('[data-ncat]').forEach(b => { b.onclick = () => { tStore.newsCat = b.getAttribute('data-ncat'); saveStore(); renderTipsProV3(); }; });
+        body.querySelectorAll('[data-nseed]').forEach(b => { b.onclick = () => { if (typeof openSeedSheet === 'function') openSeedSheet(b.getAttribute('data-nseed'), 'ニュース'); }; });
+      }
+
+      body.querySelectorAll('[data-tnav]').forEach(b => {
         b.onclick = () => {
-          const [pid, ch] = b.getAttribute('data-npoll').split(':');
-          dhState.votes = dhState.votes || {}; dhState.votes[pid] = ch;
-          try { localStorage.setItem(DAILY_HUB_KEY, JSON.stringify(dhState)); } catch (e) {}
-          enToast('2択投票を受け付けました！'); renderTipsProV3();
+          tStore.newsSubTab = b.getAttribute('data-tnav');
+          saveStore();
+          renderTipsProV3();
         };
       });
     }
 
     sec.querySelectorAll('[data-tptab]').forEach(b => { b.onclick = () => { tStore.activeTab = b.getAttribute('data-tptab'); saveStore(); renderTipsProV3(); }; });
+    if (!isEmbedded && typeof window.ENJOY_REFRESH_PHASE4 === 'function') window.ENJOY_REFRESH_PHASE4();
     if (typeof enSyncTheme === 'function') enSyncTheme();
   }
 
   function installTipsProV3Once() {
     if (tipsProInstalled) return;
     tipsProInstalled = true;
+    window.ENJOY_OPEN_RESCUE_POST = () => {
+      try { localStorage.setItem('en_marche_rescue_empty_sim', '0'); } catch (e) {}
+      tStore.localView = 'post';
+      saveStore();
+      if (typeof enGoTab === 'function') enGoTab('shop');
+      else if (typeof switchView === 'function') switchView('shop');
+      setTimeout(() => {
+        if (typeof window.renderEnShop === 'function') window.renderEnShop();
+        setTimeout(() => {
+          const el = document.getElementById('enMarcheRescueZone') || document.getElementById('enRscTitleIn');
+          el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.getElementById('enRscTitleIn')?.focus();
+        }, 120);
+      }, 60);
+    };
+    window.ENJOY_RENDER_RESCUE_EMBED = (targetEl) => {
+      if (!targetEl) return;
+      renderTipsProV3({ target: targetEl, tab: 'local' });
+    };
+    window.ENJOY_GET_RESCUE_COUNT = () => {
+      const list = tStore.rescues || tStore.localRescues || tStore.rescuePosts || [];
+      return Array.isArray(list) ? list.length : 0;
+    };
     window.renderEnTips = renderTipsProV3;
     window.addEventListener('keydown', e => { if (e.key === 'Escape') closeTipsProModal(); });
     renderTipsProV3();
+    if (typeof window.renderEnShop === 'function') window.renderEnShop();
     tryLoadExternalResearchJsons();
   }
 

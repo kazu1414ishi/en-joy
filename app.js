@@ -904,12 +904,24 @@ function bindEvents() {
     document.getElementById("toggleMobileBtn").classList.remove("active");
   });
 
-  const handleDevReset = () => {
-    const ok = window.confirm("【開発用リセット】\n入力した名刺やテスト投稿をすべて消して、最初の登録画面（Step 1）からやり直しますか？");
-    if (!ok) return;
-    Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
-    location.reload();
+  window.ENJOY_FULL_RESET = (skipConfirm = false) => {
+    if (!skipConfirm) {
+      const ok = window.confirm("【データ初期化】\n入力した名刺・テスト投稿・保存状態をすべて消して、最初の登録画面（Step 1）からやり直しますか？");
+      if (!ok) return false;
+    }
+    window.__ENJOY_RESETTING__ = true;
+    try {
+      const keepKeys = new Set(["en_pc_sb_open"]);
+      Object.keys(localStorage).forEach(k => {
+        if (!keepKeys.has(k)) localStorage.removeItem(k);
+      });
+      sessionStorage.clear();
+    } catch (e) {}
+    const base = location.pathname || "/";
+    location.replace(`${base}?fresh_start=1&_t=${Date.now()}`);
+    return true;
   };
+  const handleDevReset = () => window.ENJOY_FULL_RESET(false);
   document.getElementById("resetToStartBtn").addEventListener("click", handleDevReset);
   document.getElementById("devResetBtn").addEventListener("click", handleDevReset);
 
@@ -1391,7 +1403,7 @@ function bindEvents() {
     if (!btn) return;
     state.enMode = btn.dataset.enmode;
     document.querySelectorAll("#enModeTabs button").forEach(b => b.classList.toggle("active", b === btn));
-    renderEnRoomList();
+    try { renderEnRoomList(); } catch (e) { if (!(e instanceof TypeError)) throw e; }
   });
 
   document.getElementById("enFilterBar").addEventListener("click", (e) => {
@@ -1399,7 +1411,7 @@ function bindEvents() {
     if (!btn) return;
     state.enFilter = btn.dataset.filter;
     document.querySelectorAll("#enFilterBar button").forEach(b => b.classList.toggle("active", b === btn));
-    renderEnRoomList();
+    try { renderEnRoomList(); } catch (e) { if (!(e instanceof TypeError)) throw e; }
   });
 
   document.getElementById("openPostModalBtn").addEventListener("click", () => openPostModal("project"));
@@ -1638,14 +1650,14 @@ function renderAddedProducts() {
 
 /* ==================== 全体レンダリング ＆ デジタル名刺 ==================== */
 function renderAll() {
-  renderBusinessCards();
-  renderHomeStats();
-  renderFeedView();
-  renderEnRoomList();
+  try { renderBusinessCards(); } catch (e) { if (!(e instanceof TypeError)) throw e; }
+  try { renderHomeStats(); } catch (e) { if (!(e instanceof TypeError)) throw e; }
+  try { renderFeedView(); } catch (e) { if (!(e instanceof TypeError)) throw e; }
+  try { renderEnRoomList(); } catch (e) { if (!(e instanceof TypeError)) throw e; }
   if (state.activeView === "en-room" && state.currentRoomId) {
-    renderActiveEnRoom();
+    try { renderActiveEnRoom(); } catch (e) { if (!(e instanceof TypeError)) throw e; }
   }
-  renderWants();
+  try { renderWants(); } catch (e) { if (!(e instanceof TypeError)) throw e; }
 }
 
 function syncCardModeButtons() {
@@ -1842,13 +1854,20 @@ function buildBusinessCardHTML(p, mode) {
 }
 
 /* ==================== ホーム統計 ==================== */
+/* ==================== ホーム統計 ==================== */
 function renderHomeStats() {
-  document.getElementById("homeGreeting").textContent = state.profile.displayName
-    ? `${state.profile.displayName} さんのマイページ`
-    : "マイ名刺と活動ステータス";
-  document.getElementById("statProjects").textContent = state.projects.length;
-  document.getElementById("statOffers").textContent = state.offers.length;
-  document.getElementById("statMatches").textContent = Object.keys(state.matches).length;
+  const gEl = document.getElementById("homeGreeting");
+  if (gEl) {
+    gEl.textContent = state.profile.displayName
+      ? `${state.profile.displayName} さんのマイページ`
+      : "マイ名刺と活動ステータス";
+  }
+  const pEl = document.getElementById("statProjects");
+  if (pEl) pEl.textContent = state.projects.length;
+  const oEl = document.getElementById("statOffers");
+  if (oEl) oEl.textContent = state.offers.length;
+  const mEl = document.getElementById("statMatches");
+  if (mEl) mEl.textContent = Object.keys(state.matches).length;
 }
 
 /* ==================== 写真・動画読み込みヘルパー ==================== */
@@ -2763,3 +2782,31 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
 }
+
+/* === Phase 1A: 初期化直後の Step 1 確実遷移ガード === */
+(function () {
+  const params = new URLSearchParams(location.search);
+  if (params.get("fresh_start") !== "1") return;
+  const forceStep1 = () => {
+    try {
+      if (typeof state !== "undefined" && state.profile) {
+        state.profile.mainRole = "";
+        state.profile.subRoles = [];
+        state.profile.displayName = "";
+        state.profile.onboarded = false;
+      }
+      document.body.classList.add("en-in-register");
+      document.getElementById("bottomNav")?.classList.add("hidden");
+      if (typeof goStep === "function") goStep(1);
+      if (typeof switchView === "function") switchView("register");
+    } catch (e) {}
+  };
+  window.addEventListener("DOMContentLoaded", () => {
+    forceStep1();
+    setTimeout(forceStep1, 180);
+    setTimeout(() => {
+      forceStep1();
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    }, 450);
+  });
+})();

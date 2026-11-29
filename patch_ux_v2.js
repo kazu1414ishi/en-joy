@@ -510,7 +510,9 @@
   // =========================================================
   // 🏠 3. ホーム画面へ「ご縁インボックス（相手から / 自分から）」注入
   // =========================================================
+  /* === UNIFY_CLEAN_V1 === */
   function injectHomeEnInbox() {
+    return; // ホーム一括アクションハブへ統合済み
     const wrap = document.querySelector('#view-home .en-wrap');
     if (!wrap || wrap.querySelector('#enHomeInboxGrid')) return;
 
@@ -1463,40 +1465,72 @@
       };
     }
 
-    // B) 縁を繋げる：3タブ構成（つぶやき / おすすめ人材[リスト・マップ] / AIディア）＋スマート検索統一
+    // B) 縁を繋げる：4タブ統一（つぶやき / 地域のつくり手 / AIディア / リサーチ）
     if (typeof window.renderEnFeed === 'function') {
       const origFeed = window.renderEnFeed;
       window.renderEnFeed = function () {
         const sec = document.getElementById('view-feed');
         if (!sec) return origFeed.apply(this, arguments);
+        const curSub = enViewState.enSubTab || 'tweet';
 
-        if (enViewState.enSubTab === 'people') {
-          renderPeopleSmartSearchAndResults(sec);
+        const build4TabsHtml = (activeKey) => `
+          <div class="en-subtabs" id="enUnifiedFeedSubtabs">
+            <button class="en-subtab ${activeKey==='tweet'?'active':''}" data-uxentab="tweet">${svgIc('chat','sm')} つぶやき</button>
+            <button class="en-subtab ${activeKey==='people'?'active':''}" data-uxentab="people">${svgIc('people','sm')} 地域のつくり手</button>
+            <button class="en-subtab ${activeKey==='aidea'?'active':''}" data-uxentab="aidea">${svgIc('sparkle','sm')} AIディア</button>
+            <button class="en-subtab ${activeKey==='research'?'active':''}" data-uxentab="research">${svgIc('check','sm')} リサーチ</button>
+          </div>
+        `;
+        const bind4Tabs = (root) => {
+          root.querySelectorAll('[data-uxentab]').forEach(b => {
+            b.onclick = () => {
+              enViewState.enSubTab = b.getAttribute('data-uxentab');
+              window.renderEnFeed();
+            };
+          });
+        };
+
+        if (curSub === 'people') {
+          destroyUxMap();
+          sec.innerHTML = `<div class="en-wrap" data-feed-mode="people">${build4TabsHtml('people')}<div id="enFeedPeopleProMount"></div></div>`;
+          bind4Tabs(sec);
+          if (typeof window.ENJOY_RENDER_MAKERS_PANEL === 'function') window.ENJOY_RENDER_MAKERS_PANEL();
+          if (typeof window.ENJOY_RENDER_FEED_RESEARCH === 'function') window.ENJOY_RENDER_FEED_RESEARCH();
           return;
         }
-        if (enViewState.enSubTab === 'aidea') {
+        if (curSub === 'research') {
+          destroyUxMap();
+          sec.innerHTML = `<div class="en-wrap" data-feed-mode="research">${build4TabsHtml('research')}<div id="enFeedResearchMount"></div></div>`;
+          bind4Tabs(sec);
+          if (typeof window.ENJOY_RENDER_MAKERS_PANEL === 'function') window.ENJOY_RENDER_MAKERS_PANEL();
+          if (typeof window.ENJOY_RENDER_FEED_RESEARCH === 'function') window.ENJOY_RENDER_FEED_RESEARCH();
+          return;
+        }
+        if (curSub === 'aidea') {
           renderAiDeaInsideFeed(sec);
+          const wrap = sec.querySelector('.en-wrap');
+          const firstTabs = wrap?.querySelector('.en-subtabs');
+          if (firstTabs) {
+            firstTabs.outerHTML = build4TabsHtml('aidea');
+            bind4Tabs(sec);
+          }
+          if (typeof window.ENJOY_RENDER_MAKERS_PANEL === 'function') window.ENJOY_RENDER_MAKERS_PANEL();
+          if (typeof window.ENJOY_RENDER_FEED_RESEARCH === 'function') window.ENJOY_RENDER_FEED_RESEARCH();
           return;
         }
 
-        // つぶやきタブ：トップタブへ「AIディア」を追加＋1本スマート検索バー装着
+        // つぶやきタブ
         destroyUxMap();
         const res = origFeed.apply(this, arguments);
         const wrap = sec.querySelector('.en-wrap');
         if (wrap) {
+          wrap.setAttribute('data-feed-mode', 'tweet');
           const topTabs = wrap.querySelector('.en-subtabs');
-          if (topTabs && !topTabs.querySelector('[data-entab="aidea"]')) {
-            const isBuyer = enViewState.userMode === 'buyer';
-            topTabs.innerHTML = `
-              <button class="en-subtab active" data-uxentab="tweet">${svgIc('chat','sm')} つぶやき</button>
-              <button class="en-subtab" data-uxentab="people">${svgIc('people','sm')} ${isBuyer ? '地域のつくり手' : 'おすすめ人材'}</button>
-              <button class="en-subtab" data-uxentab="aidea">${svgIc('sparkle','sm')} AIディア</button>
-            `;
-            topTabs.querySelectorAll('[data-uxentab]').forEach(b => {
-              b.onclick = () => { enViewState.enSubTab = b.getAttribute('data-uxentab'); window.renderEnFeed(); };
-            });
+          if (topTabs) {
+            topTabs.outerHTML = build4TabsHtml('tweet');
+            bind4Tabs(wrap);
           }
-          // つぶやきカテゴリ帯はスマート検索パネルへ吸収してスッキリ
+          const newTopTabs = wrap.querySelector('#enUnifiedFeedSubtabs');
           const catBar = wrap.querySelectorAll('.en-subtabs')[1];
           if (catBar) catBar.style.display = 'none';
 
@@ -1504,7 +1538,7 @@
           mountSimpleSmartSearch(wrap, {
             id: 'tweet',
             placeholder: 'つぶやき・地域・素材で探す',
-            insertAfter: topTabs,
+            insertAfter: newTopTabs,
             cardSelector: '.en-feed-stack > .en-card',
             panelTitle: 'カテゴリで絞り込み',
             getQuery: () => tabSearchState.tweetQ,
@@ -1516,6 +1550,8 @@
             onReset: () => { enViewState.tweetCat = 'all'; window.renderEnFeed(); }
           });
         }
+        if (typeof window.ENJOY_RENDER_MAKERS_PANEL === 'function') window.ENJOY_RENDER_MAKERS_PANEL();
+        if (typeof window.ENJOY_RENDER_FEED_RESEARCH === 'function') window.ENJOY_RENDER_FEED_RESEARCH();
         return res;
       };
     }
@@ -1567,33 +1603,7 @@
       };
     }
 
-    // D) EN•マルシェにも統一1本スマート検索バーを装着
-    if (typeof window.renderEnShop === 'function') {
-      const origShop = window.renderEnShop;
-      window.renderEnShop = function () {
-        const res = origShop.apply(this, arguments);
-        const wrap = document.querySelector('#view-shop .en-wrap');
-        if (wrap) {
-          const tabs = wrap.querySelector('.en-subtabs');
-          const mMap = { all: 'すべて', product: '巣立ち商品', gear: '50:50ギア', event: 'マルシェ日程' };
-          mountSimpleSmartSearch(wrap, {
-            id: 'shop',
-            placeholder: '商品名・ギア・マルシェ地域で探す',
-            insertAfter: tabs,
-            cardSelector: '.en-hero-card, .en-card',
-            panelTitle: 'カテゴリで絞り込み',
-            getQuery: () => tabSearchState.shopQ,
-            setQuery: v => { tabSearchState.shopQ = v; },
-            hasCond: () => enViewState.marcheFilter !== 'all',
-            getStatusLabel: () => mMap[enViewState.marcheFilter] || '条件',
-            chips: Object.entries(mMap).map(([val, label]) => ({ val, label, active: enViewState.marcheFilter === val })),
-            onPickChip: val => { enViewState.marcheFilter = val; window.renderEnShop(); },
-            onReset: () => { enViewState.marcheFilter = 'all'; window.renderEnShop(); }
-          });
-        }
-        return res;
-      };
-    }
+    // D) EN•マルシェは patch_marche_pro.js 自身の2段UI＆検索バーへ完全委譲
 
     // タブ復帰時のマップ自動リサイズ
     document.addEventListener('click', e => {

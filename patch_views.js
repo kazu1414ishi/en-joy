@@ -365,7 +365,7 @@ function openSettingsHub() {
       <button class="en-settings-row" onclick="openDataMigrationSheet()">
         <div>📦 データ移行（書き出し / 復元）<small>機種変更や別ブラウザへ設定・ヒント箱を移行</small></div><span>➔</span>
       </button>
-      <button class="en-settings-row" style="color:#ef4444;" onclick="if(confirm('初期状態に戻しますか？')){closeEnSheet();document.getElementById('resetToStartBtn')?.click();}">
+      <button class="en-settings-row" style="color:#ef4444;" onclick="if(typeof closeEnSheet==='function')closeEnSheet();if(window.ENJOY_FULL_RESET)window.ENJOY_FULL_RESET(false);" >
         <div>🔄 最初（初回登録）からやり直す<small>テストデータを初期化します</small></div><span>➔</span>
       </button>
     </div>

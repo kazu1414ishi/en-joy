@@ -580,30 +580,53 @@
     renderMarchePro
   };
 
-  // --- 夜間JSON・50:50・イベント（v2継承） ---
+ // --- 夜間JSON・50:50・イベント（ENJOY_API：R2 + IndexedDB 接続版） ---
+  function applyDailyResearchFeed(json, sourceLabel) {
+    if (!json || typeof json !== 'object') return;
+    const incomingEvents = json?.marche_events || json?.events || json?.flea_markets || [];
+    if (Array.isArray(incomingEvents)) {
+      incomingEvents.forEach((ev, idx) => {
+        const title = cleanText(ev.title || ev.name || '', 80);
+        if (!title || mStore.events.some(x => x.title === title)) return;
+        mStore.events.push({
+          id: 'ev-json-' + idx + '-' + Date.now(), official: false, org: cleanText(ev.organizer || '夜間自動収集', 30),
+          date: cleanText(ev.date || '2026-12-31', 16), dateText: cleanText(ev.date_text || ev.date || '日程確認', 30),
+          pref: cleanText(ev.pref || ev.prefecture || '', 10), area: cleanText(ev.area || ev.location || ev.pref || '全国', 60),
+          title, kind: cleanText(ev.category || '蚤の市・マルシェ', 20), note: cleanText(ev.summary || ev.note || '', 140),
+          url: cleanUrl(ev.url || ''), source: '夜間JSON'
+        });
+      });
+    }
+    dailyFeedStatus = {
+      loaded: true,
+      source: sourceLabel,
+      updatedAt: cleanText(json.updated_at || json.generated_at || '最新取得済', 30)
+    };
+    saveMarcheStore();
+    if (typeof renderEnShop === 'function' && enViewState?.activeMainTab === 'shop') window.renderEnShop();
+  }
+
   async function tryLoadDailyResearchFeed() {
+    // 1. 本番配管（ENJOY_API：Cloudflare R2 + IndexedDB）から優先取得
+    if (window.ENJOY_API) {
+      try {
+        const json = await window.ENJOY_API.getDailyFeed();
+        if (json && typeof json === 'object') {
+          applyDailyResearchFeed(json, 'R2 / IndexedDB');
+        }
+      } catch (e) {
+        console.warn('[EN•joy] ENJOY_API からのイベント取得スキップ:', e);
+      }
+      return;
+    }
+
+    // 2. ENJOY_API 未導入環境向けのフォールバック
     for (const p of ['./enjoy_daily_feed.json', './data/enjoy_daily_feed.json']) {
       try {
         const res = await fetch(p, { cache: 'no-store' });
         if (!res.ok) continue;
         const json = await res.json();
-        const incomingEvents = json?.marche_events || json?.events || json?.flea_markets || [];
-        if (Array.isArray(incomingEvents)) {
-          incomingEvents.forEach((ev, idx) => {
-            const title = cleanText(ev.title || ev.name || '', 80);
-            if (!title || mStore.events.some(x => x.title === title)) return;
-            mStore.events.push({
-              id: 'ev-json-' + idx + '-' + Date.now(), official: false, org: cleanText(ev.organizer || '夜間自動収集', 30),
-              date: cleanText(ev.date || '2026-12-31', 16), dateText: cleanText(ev.date_text || ev.date || '日程確認', 30),
-              pref: cleanText(ev.pref || ev.prefecture || '', 10), area: cleanText(ev.area || ev.location || ev.pref || '全国', 60),
-              title, kind: cleanText(ev.category || '蚤の市・マルシェ', 20), note: cleanText(ev.summary || ev.note || '', 140),
-              url: cleanUrl(ev.url || ''), source: '夜間JSON'
-            });
-          });
-        }
-        dailyFeedStatus = { loaded: true, source: p, updatedAt: cleanText(json.updated_at || json.generated_at || '最新取得済', 30) };
-        saveMarcheStore();
-        if (typeof renderEnShop === 'function' && enViewState?.activeMainTab === 'shop') window.renderEnShop();
+        applyDailyResearchFeed(json, p);
         return;
       } catch (e) {}
     }
@@ -741,11 +764,22 @@
   // =========================================================
   // 🎪 メイン描画：renderMarchePro（v3）
   // =========================================================
-  function renderMarchePro() {
-    const sec = document.getElementById('view-shop');
+  function renderMarchePro(embedOpts) {
+    /* === TAB_RELOC_V1 === */
+    const isEmbedded = !!(embedOpts && embedOpts.target);
+    const sec = isEmbedded ? embedOpts.target : document.getElementById('view-shop');
     if (!sec) return;
     if (!['shelf', 'hatching', 'fifty', 'events'].includes(mStore.activeTab)) mStore.activeTab = 'shelf';
-    const tab = mStore.activeTab;
+    let tab = isEmbedded ? embedOpts.tab : (mStore.activeTab || 'shelf');
+    if (!isEmbedded && (tab === 'fifty' || tab === 'events')) {
+      tab = 'shelf';
+      mStore.activeTab = 'shelf';
+    }
+    const rescueEmptySim = localStorage.getItem('en_marche_rescue_empty_sim') === '1';
+    const liveRescueCnt = (!rescueEmptySim && typeof window.ENJOY_GET_RESCUE_COUNT === 'function')
+      ? window.ENJOY_GET_RESCUE_COUNT()
+      : (rescueEmptySim ? 0 : 1);
+    const hasRescueNow = liveRescueCnt > 0;
     const cartQty = getCartTotalQty();
 
     const searchConfigs = {
@@ -761,6 +795,16 @@
 
     sec.innerHTML = `
       <div class="en-wrap" id="enMarcheProWrap">
+        ${isEmbedded ? `
+        <div class="en-embed-toolbar">
+          <div class="en-embed-toolbar-title">
+            ${tab === 'fifty' ? `${mSvg('scale','sm')} <strong>50:50 現場の愛用品・厳選アイテム</strong>` : `${mSvg('calendar','sm')} <strong>全国・関西マルシェ開催日程（R2連動）</strong>`}
+          </div>
+          <button type="button" class="en-act-btn primary" id="enEmbedAddBtn" style="padding:5px 11px;font-size:11.5px;">
+            ${tab === 'fifty' ? '＋ 50:50登録' : '＋ 日程掲載'}
+          </button>
+        </div>
+      ` : `
         <div class="en-sec-head">
           <h2 class="en-sec-h2">${mSvg('bag')} EN•マルシェ</h2>
           <div class="en-marche-head-acts">
@@ -770,12 +814,38 @@
           </div>
         </div>
 
-        <div class="en-marche-tabs">
-          <button type="button" class="en-marche-tab ${tab==='shelf'?'active':''}" data-mtab="shelf">${mSvg('bag','sm')} 商品棚</button>
-          <button type="button" class="en-marche-tab ${tab==='hatching'?'active':''}" data-mtab="hatching">${mSvg('sparkle','sm')} 巣立ち予定</button>
-          <button type="button" class="en-marche-tab ${tab==='fifty'?'active':''}" data-mtab="fifty">${mSvg('scale','sm')} 50:50</button>
-          <button type="button" class="en-marche-tab ${tab==='events'?'active':''}" data-mtab="events">${mSvg('calendar','sm')} 日程</button>
+        ${tab === 'shelf' ? `
+          <div class="en-marche-rescue-zone ${hasRescueNow ? 'is-sos' : 'is-empty'}" id="enMarcheRescueZone">
+            ${hasRescueNow ? `
+              <div class="en-marche-sos-head">
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  <span class="ergo-badge sos"><span class="ergo-sos-pulse"></span> レスキューSOS発生中 (${liveRescueCnt}件)</span>
+                  <span style="font-size:11.5px;font-weight:800;color:#7f1d1d;">ご近所・農家手取り100%レスキュー便</span>
+                </div>
+                <button type="button" class="en-act-btn" id="enToggleRescueSimBtn" style="padding:3px 9px;font-size:10.5px;">無い時の見た目</button>
+              </div>
+              <div id="enMarcheRescueHost"></div>
+            ` : `
+              <div class="en-marche-sos-quiet">
+                <span>🌱 <strong>レスキュー便：</strong>現在レスキュー待ちはありません（発生時は最上段にSOS表示されます）</span>
+                <div style="display:flex;gap:6px;flex-shrink:0;">
+                  <button type="button" class="en-act-btn" id="enToggleRescueSimBtn" style="padding:3px 9px;font-size:10.5px;">SOS表示に戻す</button>
+                </div>
+              </div>
+            `}
+          </div>
+        ` : ''}
+
+        <div class="en-marche-shelf-bar">
+          <div>
+            <div class="en-marche-shelf-title">${tab === 'hatching' ? '🐣 巣立ち予定（進行中プロジェクト）' : '🛍️ 商品棚（完成・販売中）'}</div>
+            <div class="en-marche-shelf-sub">${tab === 'hatching' ? '試作・テスト販売まぎわの企画をチェックできます' : '今月の推し・人気・最近販売された完成商品が並びます'}</div>
+          </div>
+          <button type="button" class="en-act-btn ${tab === 'hatching' ? 'primary' : ''}" data-mtab="${tab === 'hatching' ? 'shelf' : 'hatching'}" style="white-space:nowrap;">
+            ${tab === 'hatching' ? '🛍️ 完成商品へ戻る' : '🐣 巣立ち予定を見る'}
+          </button>
         </div>
+      `}
 
         <div class="en-ssearch" id="enMarcheSmartSearch">
           <div class="en-ssearch-box">
@@ -1039,6 +1109,21 @@
 
     sec.querySelector('#enOpenCartBtn')?.addEventListener('click', openCartModal);
     sec.querySelectorAll('[data-mtab]').forEach(btn => { btn.onclick = () => { mStore.activeTab = btn.getAttribute('data-mtab'); saveMarcheStore(); renderMarchePro(); }; });
+    sec.querySelector('#enEmbedAddBtn')?.addEventListener('click', () => {
+      if (tab === 'fifty') openAddFiftySheet();
+      else openAddEventSheet();
+    });
+    sec.querySelector('#enToggleRescueSimBtn')?.addEventListener('click', () => {
+      const next = localStorage.getItem('en_marche_rescue_empty_sim') === '1' ? '0' : '1';
+      localStorage.setItem('en_marche_rescue_empty_sim', next);
+      renderMarchePro();
+    });
+    if (!isEmbedded && tab === 'shelf' && hasRescueNow) {
+      const rHost = sec.querySelector('#enMarcheRescueHost');
+      if (rHost && typeof window.ENJOY_RENDER_RESCUE_EMBED === 'function') {
+        window.ENJOY_RENDER_RESCUE_EMBED(rHost);
+      }
+    }
     sInp?.addEventListener('focus', () => { if (sc.chips.length) sBox.classList.add('is-open'); });
     sec.querySelector('#enMarcheStatusBtn')?.addEventListener('click', () => sBox.classList.toggle('is-open'));
     sec.querySelector('#enMarcheClosePanel')?.addEventListener('click', () => sBox.classList.remove('is-open'));
@@ -1094,28 +1179,21 @@
   function installMarcheHooksOnce() {
     if (marcheHooksInstalled) return;
     marcheHooksInstalled = true;
-    window.renderEnShop = renderMarchePro;
+    window.ENJOY_RENDER_MARCHE_EMBED = (targetEl, tabName) => {
+      if (!targetEl) return;
+      renderMarchePro({ target: targetEl, tab: tabName });
+    };
+    window.ENJOY_OPEN_FIFTY_SHEET = openAddFiftySheet;
+    window.ENJOY_OPEN_EVENT_SHEET = openAddEventSheet;
+    window.renderEnShop = function (embedOpts) {
+      if (!embedOpts && typeof enViewState !== 'undefined' && enViewState.activeMainTab === 'tips') {
+        if (typeof window.renderEnTips === 'function') window.renderEnTips();
+      }
+      return renderMarchePro(embedOpts);
+    };
     window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeEcDetailModal(); closeCartModal(); } });
 
-    if (typeof window.updateActionFab === 'function') {
-      const origFab = window.updateActionFab;
-      window.updateActionFab = function () {
-        const res = origFab.apply(this, arguments);
-        const fab = document.getElementById('en-action-fab');
-        if (fab && typeof enViewState !== 'undefined' && enViewState.activeMainTab === 'shop') {
-          fab.innerHTML = `${mSvg('plus','sm')} <span>50:50・イベント</span>`;
-          fab.onclick = () => openEnSheetHtml('マルシェへ登録する', '紹介商品や主催イベントを追加できます', `
-            <button type="button" class="en-sheet-item" id="enFabAddF50"><span>${mSvg('scale','sm')} 50:50 おすすめ商品を登録</span><span>➔</span></button>
-            <button type="button" class="en-sheet-item" id="enFabAddEv"><span>${mSvg('calendar','sm')} EN•joy / 主催マルシェ日程を掲載</span><span>➔</span></button>
-          `);
-          setTimeout(() => {
-            document.getElementById('enFabAddF50')?.addEventListener('click', () => { closeEnSheet(); openAddFiftySheet(); });
-            document.getElementById('enFabAddEv')?.addEventListener('click', () => { closeEnSheet(); openAddEventSheet(); });
-          }, 0);
-        }
-        return res;
-      };
-    }
+    // 右下FABの文脈連動は patch_ergo_master.js に一本化（役立ち全タブ上書きを撤去）
 
     if (typeof window.openCreateTweetSheet === 'function') {
       const origOpenTw = window.openCreateTweetSheet;

@@ -1,0 +1,346 @@
+/* =========================================================
+   EN•joy Phase 4 Pro UI (patch_phase4_pro.css)
+   ・投稿が楽しくなるレシピ＆八訂リアルタイム栄養ゲージ
+   ・ユーザー写真シーズン採用ギャラリー＆3層ガード
+   ・管理人Web画像WebPアップローダー
+   ========================================================= */
+
+.p4-panel {
+  background: #ffffff;
+  border: 1px solid rgba(23, 32, 38, 0.10);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  padding: 15px;
+  margin-bottom: 12px;
+  color: #172026;
+  box-sizing: border-box;
+}
+.p4-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.p4-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #246a36;
+  text-transform: uppercase;
+}
+.p4-title {
+  margin: 2px 0 0;
+  font-size: 15.5px;
+  font-weight: 900;
+  color: #172026;
+  line-height: 1.3;
+}
+.p4-sub {
+  font-size: 12px;
+  color: #52606d;
+  margin-top: 2px;
+}
+.p4-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.p4-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 6px;
+  padding-bottom: 3px;
+}
+.p4-scroll::-webkit-scrollbar { display: none; }
+
+.p4-chip {
+  flex: 0 0 auto;
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 32, 38, 0.14);
+  background: #fff;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.p4-chip.active {
+  background: #172026;
+  border-color: #172026;
+  color: #fff;
+}
+.p4-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(23, 32, 38, 0.14);
+  background: #fff;
+  color: #172026;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.p4-btn:hover { background: #f8fafc; }
+.p4-btn:active { transform: scale(0.98); }
+.p4-btn.primary { background: #246a36; border-color: #246a36; color: #fff; }
+.p4-btn.amber { background: #d97706; border-color: #d97706; color: #fff; }
+.p4-btn.danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+.p4-btn.soft { background: #f1f5f9; border-color: transparent; color: #334155; }
+
+.p4-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.p4-badge.web { background: #e0f2fe; color: #0369a1; }
+.p4-badge.user { background: #dcfce7; color: #166534; }
+.p4-badge.pts { background: #fef3c7; color: #b45309; }
+.p4-badge.warn { background: #fee2e2; color: #b91c1c; }
+
+/* --- 栄養ゲージ＆エンちゃん相づち --- */
+.p4-nutri-box {
+  background: linear-gradient(135deg, #f4fbf5 0%, #fffdf4 100%);
+  border: 1.5px solid rgba(36, 106, 54, 0.22);
+  border-radius: 14px;
+  padding: 12px;
+  margin: 10px 0;
+}
+.p4-gauge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.p4-gauge-item {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 10px;
+  padding: 7px 9px;
+}
+.p4-gauge-bar-bg {
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: 5px;
+}
+.p4-gauge-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #246a36;
+  transition: width 0.28s ease;
+}
+.p4-enchan-cheer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(36, 106, 54, 0.20);
+  margin-top: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #166534;
+}
+
+/* --- ユーザー投稿レシピカード（雑誌風） --- */
+.p4-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 12px;
+}
+.p4-recipe-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(23, 32, 38, 0.10);
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.p4-recipe-thumb {
+  height: 148px;
+  background: #f1f5f9;
+  position: relative;
+  overflow: hidden;
+}
+.p4-recipe-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.p4-recipe-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+.p4-branch-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+@media (max-width: 600px) {
+  .p4-branch-compare { grid-template-columns: 1fr; }
+}
+.p4-branch-box {
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  font-size: 11.5px;
+}
+
+/* --- 旬写真コンテストカード --- */
+.p4-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.p4-photo-card {
+  border-radius: 14px;
+  border: 1.5px solid rgba(15, 23, 42, 0.10);
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.p4-photo-card.is-official {
+  border-color: #d97706;
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.14);
+}
+.p4-photo-img {
+  height: 130px;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  background: #f1f5f9;
+}
+
+/* --- スタンプ図鑑帯 --- */
+.p4-stamp-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px dashed rgba(217, 119, 6, 0.35);
+  margin-bottom: 10px;
+}
+.p4-stamp-strip::-webkit-scrollbar { display: none; }
+.p4-stamp {
+  flex: 0 0 auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: #ffffff;
+  border: 1px solid rgba(217, 119, 6, 0.30);
+  color: #92400e;
+}
+
+/* --- モーダル（レシピ投稿＆管理人Web画像アップローダー） --- */
+#enP4RecipeModal,
+#enP4PhotoModal,
+#enP4AdminModal {
+  position: fixed;
+  inset: 0;
+  z-index: 10080;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+#enP4RecipeModal.open,
+#enP4PhotoModal.open,
+#enP4AdminModal.open {
+  display: flex;
+}
+.p4-modal-sheet {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.p4-modal-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.p4-modal-body {
+  padding: 14px 16px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.p4-dropzone {
+  border: 2px dashed rgba(36, 106, 54, 0.35);
+  border-radius: 14px;
+  padding: 14px;
+  background: #f4fbf5;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* --- 管理人Webメディア室 起動フロートタブ（左下・邪魔にならないスリム仕様） --- */
+#enP4AdminFab {
+  position: fixed;
+  left: 14px;
+  bottom: 72px;
+  z-index: 9974;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(217, 119, 6, 0.45);
+  background: rgba(255, 251, 235, 0.96);
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 900;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+html.en-pc-mode.en-pc-sb-open #enP4AdminFab {
+  left: 258px;
+}
+body.en-in-register #enP4AdminFab {
+  display: none !important;
+}

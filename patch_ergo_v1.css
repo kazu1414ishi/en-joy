@@ -1,0 +1,681 @@
+/* =========================================================
+   EN•joy Ergonomic & Information-First UI (patch_ergo_v1.css)
+   ・視線移動を最小化するエディトリアル設計
+   ・スマホ画面の90%を役立つ情報に開放（オートハイド＆1行チップ）
+   ・淡いクリームイエロー入力欄で「書く場所」を一瞬で識別
+   ========================================================= */
+
+:root {
+  --ergo-ink: #172026;
+  --ergo-sub: #52606d;
+  --ergo-line: rgba(23, 32, 38, 0.10);
+  --ergo-surface: #ffffff;
+  --ergo-bg-soft: #f6f8f5;
+  --ergo-green: #246a36;
+  --ergo-green-soft: #eaf5ec;
+  --ergo-amber: #d97706;
+  --ergo-amber-soft: #fff7ed;
+  --ergo-sos: #dc2626;
+  --ergo-sos-soft: #fef2f2;
+  --ergo-input-bg: #fffdf2;
+  --ergo-input-border: #dfd3a7;
+  --ergo-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --ergo-shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10);
+  --ergo-radius: 16px;
+}
+
+/* --- 1. スマホ90%情報ファースト：下スクロールでヘッダー自動格納 --- */
+html:not(.en-pc-mode) #topHeader.top-header {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease !important;
+}
+html:not(.en-pc-mode).en-mob-scroll-down #topHeader.top-header {
+  transform: translateY(-105%) !important;
+  pointer-events: none !important;
+}
+html:not(.en-pc-mode) body:not(.en-in-register) main.main-container {
+  padding-top: 56px !important;
+  padding-bottom: 78px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+
+/* サブタブ：2段折返し禁止・高さ34pxの1行横スクロールチップ */
+.en-subtabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 6px !important;
+  padding: 4px 2px 6px !important;
+  margin-bottom: 10px !important;
+}
+.en-subtabs::-webkit-scrollbar { display: none; }
+.en-subtab {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  height: 34px !important;
+  line-height: 1 !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+/* --- 2. 入力の気持ちよさ（淡い黄色×くっきり枠：透明/検索/ダークテーマ保護） --- */
+html:not([data-en-color="dark"]):not([data-en-color="cool"]) input:is([type="text"],[type="number"],[type="email"],[type="password"],[type="date"],[type="url"]):not(.en-ssearch-input):not(.en-tree-leaf-in):not(.en-pf-search-in),
+html:not([data-en-color="dark"]):not([data-en-color="cool"]) textarea:not(.en-tree-leaf-in),
+html:not([data-en-color="dark"]):not([data-en-color="cool"]) select {
+  background-color: var(--ergo-input-bg);
+  border: 1.5px solid var(--ergo-input-border);
+  color: var(--ergo-ink);
+  border-radius: 12px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+html:not([data-en-color="dark"]):not([data-en-color="cool"]) input:is([type="text"],[type="number"],[type="email"],[type="password"],[type="date"],[type="url"]):not(.en-ssearch-input):not(.en-tree-leaf-in):not(.en-pf-search-in):focus,
+html:not([data-en-color="dark"]):not([data-en-color="cool"]) textarea:not(.en-tree-leaf-in):focus,
+html:not([data-en-color="dark"]):not([data-en-color="cool"]) select:focus {
+  background-color: #ffffff;
+  border-color: var(--ergo-green);
+  box-shadow: 0 0 0 3px rgba(36, 106, 54, 0.18);
+  outline: none;
+}
+
+/* --- 3. 共通モダンパネル（視線の着地を明確化） --- */
+.ergo-panel {
+  background: var(--ergo-surface);
+  border: 1px solid var(--ergo-line);
+  border-radius: var(--ergo-radius);
+  box-shadow: var(--ergo-shadow-sm);
+  padding: 16px;
+  margin-bottom: 14px;
+  color: var(--ergo-ink);
+  box-sizing: border-box;
+}
+.ergo-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ergo-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ergo-green);
+  text-transform: uppercase;
+}
+.ergo-title {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ergo-ink);
+  line-height: 1.3;
+}
+.ergo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ergo-badge.green { background: var(--ergo-green-soft); color: var(--ergo-green); }
+.ergo-badge.amber { background: var(--ergo-amber-soft); color: var(--ergo-amber); }
+.ergo-badge.sos { background: var(--ergo-sos); color: #fff; }
+.ergo-badge.muted { background: #f1f5f9; color: #475569; }
+
+.ergo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--ergo-line);
+  background: #fff;
+  color: var(--ergo-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.ergo-btn:hover { background: #f8fafc; border-color: rgba(23, 32, 38, 0.22); }
+.ergo-btn:active { transform: scale(0.98); }
+.ergo-btn.primary {
+  background: var(--ergo-green);
+  border-color: var(--ergo-green);
+  color: #fff;
+}
+.ergo-btn.primary:hover { filter: brightness(1.06); }
+.ergo-btn.sos {
+  background: var(--ergo-sos);
+  border-color: var(--ergo-sos);
+  color: #fff;
+}
+
+/* --- 4. 🏠 ホーム一括アクションハブ（PCは最上段フル幅） --- */
+html.en-pc-mode #view-home .en-wrap #enErgoHomeHub {
+  grid-column: 1 / -1;
+}
+#enErgoHomeHub {
+  background: linear-gradient(135deg, #ffffff 0%, #f5faf6 100%);
+  border: 1.5px solid rgba(36, 106, 54, 0.18);
+}
+.ergo-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 780px) {
+  .ergo-hub-grid { grid-template-columns: 1fr; }
+}
+.ergo-hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 13px;
+  border-radius: 13px;
+  background: #fff;
+  border: 1px solid var(--ergo-line);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ergo-hub-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--ergo-green);
+  box-shadow: 0 6px 16px rgba(36, 106, 54, 0.08);
+}
+.ergo-hub-card.is-sos {
+  background: linear-gradient(135deg, #fff5f5 0%, #fffbeb 100%);
+  border: 1.5px solid rgba(220, 38, 38, 0.35);
+}
+.ergo-hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ergo-sub);
+}
+.ergo-hub-card-main {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ergo-ink);
+  line-height: 1.35;
+}
+.ergo-hub-card-sub {
+  font-size: 12px;
+  color: var(--ergo-sub);
+  line-height: 1.4;
+}
+.ergo-room-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--ergo-line);
+}
+.ergo-room-strip::-webkit-scrollbar { display: none; }
+.ergo-room-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--ergo-line);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ergo-ink);
+  cursor: pointer;
+}
+.ergo-room-pill:hover { border-color: var(--ergo-green); color: var(--ergo-green); }
+
+/* --- 5. 🛒 マルシェ2段構成（レスキューSOS上段 ＋ 商品棚下段） --- */
+.ergo-sos-banner {
+  border-radius: 15px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, #fef2f2 0%, #fff7ed 100%);
+  border: 1.5px solid rgba(220, 38, 38, 0.38);
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.08);
+}
+.ergo-sos-pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
+  animation: ergoPulse 1.4s infinite;
+}
+@keyframes ergoPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
+}
+.ergo-sos-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px dashed rgba(71, 85, 105, 0.25);
+  font-size: 12.5px;
+  color: var(--ergo-sub);
+}
+.ergo-shelf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ergo-chip-row {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 6px;
+}
+.ergo-chip-row::-webkit-scrollbar { display: none; }
+.ergo-chip {
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ergo-line);
+  background: #fff;
+  color: var(--ergo-sub);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ergo-chip.active {
+  background: var(--ergo-ink);
+  border-color: var(--ergo-ink);
+  color: #fff;
+}
+.ergo-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.ergo-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--ergo-line);
+}
+.ergo-item-price {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ergo-green);
+}
+
+/* --- 6. 🌿 役立ち（50:50＆日程2タブ） / 🤝 縁（みんなのリサーチ） --- */
+.ergo-poll-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-top: 7px;
+  border-radius: 11px;
+  border: 1.5px solid var(--ergo-line);
+  background: #fff;
+  color: var(--ergo-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.ergo-poll-opt:hover { border-color: var(--ergo-green); }
+.ergo-poll-opt.selected { border-color: var(--ergo-green); background: var(--ergo-green-soft); }
+.ergo-poll-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(36, 106, 54, 0.12);
+  pointer-events: none;
+  transition: width 0.35s ease;
+}
+.ergo-poll-opt > span { position: relative; z-index: 1; }
+
+/* --- 7. 🕊️ 右上ひょっこり「エンちゃん」通知 --- */
+#enEnchanPeekToast {
+  position: fixed;
+  top: 58px;
+  right: 14px;
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(330px, calc(100vw - 28px));
+  padding: 10px 13px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1.5px solid rgba(36, 106, 54, 0.25);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+  transform: translateX(125%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  cursor: pointer;
+}
+#enEnchanPeekToast.is-show {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.ergo-enchan-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f0f9f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(36, 106, 54, 0.16);
+}
+.ergo-enchan-msg-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ergo-green);
+}
+.ergo-enchan-msg-body {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ergo-ink);
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+/* --- 8. 右下フロート通知センター ＆ ドロワー --- */
+#enGlobalActionFab {
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  z-index: 9975;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(36, 106, 54, 0.25);
+  background: #172026;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+html.en-pc-mode #enGlobalActionFab {
+  right: 24px;
+  bottom: 76px;
+}
+#enGlobalActionFab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.28);
+}
+body.en-in-register #enGlobalActionFab { display: none !important; }
+.ergo-fab-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ergo-fab-count.zero { background: #475569; }
+
+#enActionDrawerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+#enActionDrawerBackdrop.open { display: flex; }
+.ergo-drawer {
+  width: min(420px, 100vw);
+  max-height: 86vh;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -10px 36px rgba(15, 23, 42, 0.24);
+}
+html.en-pc-mode .ergo-drawer {
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 20px 0 0 20px;
+}
+.ergo-drawer-head {
+  padding: 15px 16px 12px;
+  border-bottom: 1px solid var(--ergo-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ergo-drawer-body {
+  padding: 12px 16px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.ergo-act-row {
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--ergo-line);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+.ergo-act-row.unread {
+  background: #f4fbf5;
+  border-color: rgba(36, 106, 54, 0.30);
+}
+.ergo-act-row-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ergo-sub);
+}
+
+/* === TAB_RELOC_V1 CSS: マルシェ2段化・役立ち50:50＆日程2タブ === */
+.en-marche-rescue-zone {
+  margin-bottom: 14px;
+}
+.en-marche-rescue-zone.is-sos {
+  border-radius: 16px;
+  padding: 13px 14px;
+  background: linear-gradient(135deg, #fef2f2 0%, #fff7ed 100%);
+  border: 1.5px solid rgba(220, 38, 38, 0.36);
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.08);
+}
+.en-marche-sos-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(220, 38, 38, 0.25);
+}
+.en-marche-sos-quiet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px dashed rgba(71, 85, 105, 0.28);
+  font-size: 12px;
+  color: #475569;
+}
+.en-marche-shelf-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(23, 32, 38, 0.10);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.en-marche-shelf-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: #172026;
+}
+.en-marche-shelf-sub {
+  font-size: 11.5px;
+  color: #52606d;
+  margin-top: 2px;
+}
+.en-embed-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: #f4fbf5;
+  border: 1px solid rgba(36, 106, 54, 0.20);
+}
+.en-embed-toolbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #172026;
+}
+.en-tips-news-switch {
+  display: flex;
+  gap: 7px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  width: fit-content;
+  margin-bottom: 4px;
+}
+.en-tips-news-switch .en-tag-chip {
+  margin: 0 !important;
+}
+
+/* === UNIFY_CLEAN_CSS_V1 === */
+/* 1. ホームの重複旧UIを撤去し「アクションハブ → 名刺(エンちゃんの巣) → 今日の2択×今朝の旬」に一本化 */
+#view-home .en-widget-grid,
+#view-home .en-news-bar,
+#view-home #enHomeInboxGrid {
+  display: none !important;
+}
+html.en-pc-mode #view-home .en-wrap {
+  display: grid !important;
+  grid-template-columns: minmax(360px, 420px) 1fr !important;
+  grid-template-rows: auto !important;
+  gap: 16px !important;
+  align-items: start !important;
+}
+html.en-pc-mode #view-home .en-wrap > #enErgoHomeHub {
+  grid-column: 1 / -1 !important;
+  grid-row: auto !important;
+}
+html.en-pc-mode #view-home .en-wrap > .en-prof-slider {
+  grid-column: 1 !important;
+  grid-row: auto !important;
+}
+html.en-pc-mode #view-home .en-wrap > #enDailyHomeGrid {
+  grid-column: 2 !important;
+  grid-row: auto !important;
+  height: 100%;
+}
+
+/* 2. 開発室(#view-en)：旧重複カード一覧＆旧サブタブを非表示にし、スタジオPro一覧へ完全一本化 */
+#view-en .en-wrap > :not(#enP3LabPanel) {
+  display: none !important;
+}
+
+/* 3. 縁(#view-feed)：旧折りたたみエリアバーを非表示（マップPro＆スマート検索へ一本化） */
+#view-feed [data-en-areabar="1"] {
+  display: none !important;
+}
+
+/* 4. フロートボタンの重なり渋滞を完全解消 */
+#en-theme-fab {
+  display: none !important;
+  pointer-events: none !important;
+}
+#enGlobalActionFab {
+  right: 14px !important;
+  bottom: 132px !important;
+  height: 38px !important;
+  padding: 0 12px !important;
+  font-size: 12px !important;
+}
+#en-action-fab {
+  right: 14px !important;
+  bottom: 80px !important;
+}
+html.en-pc-mode #enGlobalActionFab {
+  right: 24px !important;
+  bottom: 78px !important;
+}
+html.en-pc-mode #en-action-fab {
+  right: 24px !important;
+  bottom: 24px !important;
+}
+html.en-pc-mode #enP4AdminFab {
+  bottom: 24px !important;
+}

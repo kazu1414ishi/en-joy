@@ -5,7 +5,7 @@
    ========================================================= */
 
 (function () {
-  let sidebarOpen = localStorage.getItem('en_pc_sb_open') === '1';
+  let sidebarOpen = localStorage.getItem('en_pc_sb_open') !== '0';
   let recentRoomIds = [];
   let lastPreviewState = false;
   try { recentRoomIds = JSON.parse(localStorage.getItem('en_pc_recent_rooms') || '[]'); } catch (e) {}
@@ -31,9 +31,36 @@
     return document.documentElement.classList.contains('en-pc-mode');
   }
 
+  
+  function ensurePcSidebarToggle() {
+    const inner = document.querySelector('#topHeader .header-inner');
+    if (!inner) return;
+    let btn = document.getElementById('enPcSidebarToggleBtn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.id = 'enPcSidebarToggleBtn';
+      btn.type = 'button';
+      btn.className = 'en-pc-sb-toggle';
+      btn.setAttribute('aria-label', 'サイドバーを開閉');
+      btn.title = 'サイドバーを開閉';
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+      const brand = inner.querySelector('.brand-wrap');
+      if (brand) inner.insertBefore(btn, brand);
+      else inner.prepend(btn);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOpen = !document.documentElement.classList.contains('en-pc-sb-open');
+        localStorage.setItem('en_pc_sb_open', nextOpen ? '1' : '0');
+        applySidebarState();
+      });
+    }
+    btn.setAttribute('aria-expanded', document.documentElement.classList.contains('en-pc-sb-open') ? 'true' : 'false');
+  }
+
   function applySidebarState() {
-    sidebarOpen = localStorage.getItem('en_pc_sb_open') === '1';
+    sidebarOpen = localStorage.getItem('en_pc_sb_open') !== '0';
     document.documentElement.classList.toggle('en-pc-sb-open', sidebarOpen);
+    ensurePcSidebarToggle();
   }
 
   function recordRecentRoom(labId) {
@@ -98,11 +125,11 @@
   }
 
   const NAV_META = {
-    home: { short: 'ホーム',   full: 'ホーム',         sub: '名刺・全体状況' },
-    feed: { short: '縁',       full: '縁を繋げる',     sub: 'つぶやき・人材' },
-    en:   { short: 'ラボ',     full: 'EN•ラボ',        sub: '開発・AIディア' },
-    tips: { short: '役立ち',   full: '役立ちコーナー', sub: '12月の旬・献立' },
-    shop: { short: 'マルシェ', full: 'EN•マルシェ',    sub: '巣立ち・厳選ギア' }
+    home: { short: 'ホーム',   full: 'ホーム',         sub: 'アクション・今朝の旬' },
+    feed: { short: '縁',       full: '縁を繋げる',     sub: 'つぶやき・人・リサーチ' },
+    en:   { short: '開発室',   full: '開発室（ラボ）', sub: '1人準備・共創ルーム' },
+    tips: { short: '役立ち',   full: '役立ちコーナー', sub: '旬・献立・50:50・日程' },
+    shop: { short: 'マルシェ', full: 'EN•マルシェ',    sub: 'レスキュー・商品棚' }
   };
 
   function syncNavLabels(isPc) {

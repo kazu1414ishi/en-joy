@@ -131,6 +131,7 @@
   }
 
   function saveFullAppStateNow() {
+    if (window.__ENJOY_RESETTING__) return;
     if (!hasHydrated || typeof enViewState === 'undefined') return;
     try {
       // 最新発言の sender を登録名へ同期（ハイライトやAI議事録でも本名反映）
@@ -1071,19 +1072,7 @@
         window[fnName] = wrapped;
       }
     });
-
-    // 9. リセット時に永続化キーも確実にクリア
-    ['resetToStartBtn', 'devResetBtn'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el && !el.dataset.enCoreResetBound) {
-        el.dataset.enCoreResetBound = '1';
-        el.addEventListener('click', () => {
-          localStorage.removeItem(FULL_STATE_KEY);
-          localStorage.removeItem('en_joy_v5_state');
-          localStorage.removeItem('en_joy_room_pro_v2');
-        }, true);
-      }
-    });
+    // 9. リセット処理は app.js の window.ENJOY_FULL_RESET に一本化
   }
 
   // アプリ終了・バックグラウンド移行時の即時保存（iOS PWA対策）
@@ -1097,6 +1086,7 @@
     // patch_views.js (150ms) の初期ロード直後に永続データを復元＆登録同期して一括再描画
     setTimeout(() => {
       installCoreHooks();
+      if (window.__ENJOY_RESETTING__ || new URLSearchParams(location.search).get('fresh_start') === '1') return;
       restoreFullAppState();
       syncRegistrationToApp(false);
       if (typeof renderEnHome === 'function') renderEnHome();

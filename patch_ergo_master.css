@@ -1,0 +1,342 @@
+/* =========================================================
+   EN•joy Ergonomic Master Design System (patch_ergo_master.css)
+   ・html[data-en-ui="ergo"] : 人間工学・視線最適化Pro UI（標準）
+   ・html[data-en-ui="classic"] : 今までのクラシックUIへ即時切替
+   ========================================================= */
+
+/* --- 共通：画面下部のフロート重なりを物理的に根治 --- */
+#enGlobalActionFab,
+#enP4AdminFab,
+#en-theme-fab {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* 右下メイン作成FABは常に1個だけ・ボトムナビと絶対被らない配置 */
+#en-action-fab {
+  right: 16px !important;
+  bottom: 76px !important;
+  z-index: 9975 !important;
+  height: 44px !important;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24) !important;
+}
+html.en-pc-mode #en-action-fab {
+  right: 24px !important;
+  bottom: 24px !important;
+}
+
+/* ヘッダー右上：🔔 アクション通知ボタン（☰のすぐ左に常設） */
+#enHeaderNotifBtn {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  border: 1px solid var(--en-border, rgba(23, 32, 38, 0.12));
+  background: var(--en-surface-2, #f3f4f6);
+  color: var(--en-text, #1c1917);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  pointer-events: auto !important;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+#enHeaderNotifBtn:hover {
+  border-color: #26633d;
+  background: #eaf4ee;
+}
+#enHeaderNotifBtn .en-hdr-notif-cnt {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 17px;
+  text-align: center;
+  border: 1.5px solid #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+#enHeaderNotifBtn .en-hdr-notif-cnt.is-zero {
+  display: none;
+}
+html.en-pc-mode #topHeader #enHeaderNotifBtn {
+  margin-left: auto !important;
+}
+html.en-pc-mode #topHeader #enUnifiedBurgerBtn {
+  margin-left: 6px !important;
+}
+html:not(.en-pc-mode) #topHeader .header-inner {
+  justify-content: flex-start !important;
+}
+html:not(.en-pc-mode) #topHeader #enHeaderNotifBtn {
+  margin-left: auto !important;
+}
+body.en-in-register #enHeaderNotifBtn {
+  display: none !important;
+}
+
+/* --- つくり手「リスト ⇄ マップ」正規レイアウト --- */
+.mk-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.mk-seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: #eef1ec;
+  border: 1px solid rgba(23, 32, 38, 0.08);
+  gap: 2px;
+}
+.mk-seg-btn {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: #52606d;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+.mk-seg-btn.active {
+  background: #ffffff;
+  color: #172026;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10);
+}
+
+.mk-tag-drawer {
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: #f8faf8;
+  border: 1px solid rgba(38, 99, 61, 0.18);
+  margin-bottom: 10px;
+}
+
+/* リストビュー：写真全面の美しい2列（PC3〜4列）カード */
+.mk-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 760px) {
+  .mk-list-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+.mk-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(23, 32, 38, 0.09);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.mk-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+  border-color: rgba(38, 99, 61, 0.30);
+}
+.mk-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #e9efe9;
+  overflow: hidden;
+}
+.mk-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mk-card-area {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.mk-card-like-pill {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+  transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease;
+}
+.mk-card-like-pill:active { transform: scale(0.9); }
+.mk-card-like-pill.is-liked {
+  background: #e11d48;
+  color: #ffffff;
+}
+.mk-card-body {
+  padding: 10px 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+.mk-card-name {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #172026;
+  line-height: 1.3;
+}
+.mk-card-bio {
+  font-size: 11.5px;
+  color: #52606d;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mk-card-seek {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(23, 32, 38, 0.08);
+  font-size: 11px;
+  font-weight: 700;
+  color: #26633d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* マップビュー内の控えめオーバーレイ操作 */
+.mk-map-stage {
+  position: relative;
+}
+.mk-map-mini-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 420;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 32, 38, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+  color: #172026;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+}
+#enP3MakerMap {
+  height: 380px !important;
+}
+html.en-pc-mode #enP3MakerMap {
+  height: 440px !important;
+}
+
+/* =========================================================
+   ✨ エルゴノミクス Pro モード（html[data-en-ui="ergo"]）
+   ・目に優しい生成りキャンバス × 純白カード × 2色厳格アクセント
+   ・開発者メモ的英語キッカーを非表示にして情報ノイズを極小化
+   ========================================================= */
+html[data-en-ui="ergo"]:not([data-en-color="dark"]):not([data-en-color="cool"]) body {
+  background-color: #f5f4ee !important;
+  background-image: none !important;
+  color: #1c2420 !important;
+}
+html[data-en-ui="ergo"] .ergo-kicker,
+html[data-en-ui="ergo"] .p3-kicker,
+html[data-en-ui="ergo"] .p4-kicker {
+  display: none !important;
+}
+html[data-en-ui="ergo"] .ergo-panel,
+html[data-en-ui="ergo"] .p3-panel,
+html[data-en-ui="ergo"] .p4-panel {
+  border-radius: 18px !important;
+  border: 1px solid rgba(28, 36, 32, 0.08) !important;
+  box-shadow: 0 2px 12px rgba(20, 32, 24, 0.045) !important;
+  padding: 15px 16px !important;
+}
+html[data-en-ui="ergo"] .ergo-title,
+html[data-en-ui="ergo"] .p3-title,
+html[data-en-ui="ergo"] .p4-title {
+  font-size: 16px !important;
+  letter-spacing: -0.01em !important;
+  color: #17201b !important;
+}
+html[data-en-ui="ergo"] .ergo-btn.primary,
+html[data-en-ui="ergo"] .p3-btn.primary,
+html[data-en-ui="ergo"] .p4-btn.primary {
+  background: #26633d !important;
+  border-color: #26633d !important;
+  color: #ffffff !important;
+}
+/* スマホでのホーム安心ハブをコンパクトな3行リズムにして縦幅を約35%節約 */
+@media (max-width: 780px) {
+  html[data-en-ui="ergo"] #enErgoHomeHub {
+    padding: 13px !important;
+  }
+  html[data-en-ui="ergo"] .ergo-hub-grid {
+    gap: 7px !important;
+  }
+  html[data-en-ui="ergo"] .ergo-hub-card {
+    padding: 10px 12px !important;
+    gap: 4px !important;
+  }
+  html[data-en-ui="ergo"] .ergo-hub-card-main {
+    font-size: 13.5px !important;
+  }
+  html[data-en-ui="ergo"] .ergo-hub-card-sub {
+    font-size: 11.5px !important;
+  }
+}
+
+/* =========================================================
+   🕰️ クラシックUI モード（html[data-en-ui="classic"]）
+   ・今までのホーム2×2ウィジェットや旧バランスへワンタップで復帰可能
+   ========================================================= */
+html[data-en-ui="classic"] #view-home .en-widget-grid,
+html[data-en-ui="classic"] #view-home .en-news-bar {
+  display: grid !important;
+}
+html[data-en-ui="classic"] #view-home .en-news-bar {
+  display: flex !important;
+}
+html[data-en-ui="classic"] #enErgoHomeHub {
+  background: var(--en-surface) !important;
+  border: 1px solid var(--en-border) !important;
+}

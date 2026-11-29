@@ -234,7 +234,41 @@
     return out;
   }
 
-  async function loadDailyFeedJson() {
+ async function loadDailyFeedJson() {
+    // 1. 本番配管（ENJOY_API：Cloudflare R2 + IndexedDB）から優先取得
+    if (window.ENJOY_API) {
+      try {
+        const daily = await window.ENJOY_API.getDailyFeed();
+        if (daily && typeof daily === 'object') {
+          feedData = normalizeExternalFeed(daily, 'R2 / IndexedDB');
+          window.EN_DAILY_FEED = feedData;
+          injectHomeDailyBlock();
+          injectTipsDailyHub();
+          return;
+        }
+        // enjoy_daily_feed.json がまだR2に無い間は、同期済みの旬マスターで補完表示
+        const seasonal = await window.ENJOY_API.getSeasonalItems();
+        if (Array.isArray(seasonal) && seasonal.length) {
+          const mapped = seasonal.map((it) => ({
+            ...it,
+            season: it.season || (Array.isArray(it.months) && it.months.length ? `${it.months.join('・')}月が旬` : '今が旬'),
+          }));
+          feedData = normalizeExternalFeed(
+            { updated_at: 'R2 同期済', seasonal: mapped },
+            'R2 / IndexedDB (seasonal)'
+          );
+          window.EN_DAILY_FEED = feedData;
+          injectHomeDailyBlock();
+          injectTipsDailyHub();
+          return;
+        }
+      } catch (e) {
+        console.warn('[EN•joy] ENJOY_API からの日次フィード取得スキップ:', e);
+      }
+      return;
+    }
+
+    // 2. ENJOY_API 未導入環境向けのフォールバック
     for (const path of ['./enjoy_daily_feed.json', './data/enjoy_daily_feed.json']) {
       try {
         const res = await fetch(path, { cache: 'no-store' });
@@ -447,6 +481,9 @@
   // 🥬 2. 役立ちタブへ「夜間リサーチJSON統合ボード」を注入
   // =========================================================
   function injectTipsDailyHub() {
+    /* === TIPS_HUB_RETIRED === */
+    document.getElementById('enTipsDailyHub')?.remove();
+    return;
     const tipsSec = document.getElementById('view-tips');
     if (!tipsSec) return;
     // ロック中画面（Stage 2ロック）ではなく、通常描画済みの .en-wrap を優先ターゲットに
@@ -463,7 +500,7 @@
       else targetWrap.prepend(hub);
     }
 
-    const tab = hubState.tipsSubTab || 'shun';
+    const tab = (!hubState.tipsSubTab || hubState.tipsSubTab === 'poll') ? 'shun' : hubState.tipsSubTab;
     const polls = getAllPolls();
 
     let bodyHtml = '';
@@ -525,7 +562,6 @@
       <div class="en-tips-daily-tabs">
         <button type="button" class="en-tips-dtab ${tab === 'shun' ? 'active' : ''}" data-dtab="shun">${dhSvg('leaf','sm')} 旬・レシピ</button>
         <button type="button" class="en-tips-dtab ${tab === 'trend' ? 'active' : ''}" data-dtab="trend">${dhSvg('trend','sm')} トレンド</button>
-        <button type="button" class="en-tips-dtab ${tab === 'poll' ? 'active' : ''}" data-dtab="poll">${dhSvg('vote','sm')} 2択投票 (${polls.length})</button>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:7px;">${bodyHtml}</div>

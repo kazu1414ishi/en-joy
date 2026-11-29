@@ -48,7 +48,7 @@ html.en-hdr-scrolled #topHeader.top-header {
 }
 html.en-pc-mode #topHeader .header-inner { padding: 0 20px !important; }
 
-#topHeader .header-inner > :not(.brand-wrap):not(#enUnifiedBurgerBtn),
+#topHeader .header-inner > :not(.brand-wrap):not(#enUnifiedBurgerBtn):not(#enPcSidebarToggleBtn):not(#enHeaderNotifBtn),
 #enPcBurgerBtn {
   display: none !important;
 }
@@ -268,3 +268,34 @@ html:not(.en-pc-mode) select {
   box-sizing: border-box;
 }
 html:not(.en-pc-mode) .en-cost-input { min-width: 88px; padding: 6px 8px !important; }
+/* === Phase 1A: PC左上サイドバー開閉ボタン（F字視線の起点） === */
+#enPcSidebarToggleBtn {
+  display: none !important;
+}
+html.en-pc-mode body:not(.en-in-register) #enPcSidebarToggleBtn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--en-border, #e5e7eb);
+  background: var(--en-surface, #fff);
+  color: var(--en-text, #1f2937);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-right: 4px;
+  pointer-events: auto !important;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+html.en-pc-mode body:not(.en-in-register) #enPcSidebarToggleBtn:hover {
+  background: var(--en-surface-2, #f3f4f6);
+  border-color: var(--en-accent, #2e7d32);
+}
+html.en-pc-mode #topHeader .header-inner {
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+html.en-pc-mode #topHeader #enUnifiedBurgerBtn {
+  margin-left: auto !important;
+}

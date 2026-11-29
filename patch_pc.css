@@ -306,3 +306,20 @@ html.en-pc-mode #en-theme-drawer.open { transform: translate(-50%, 0); }
   display: flex; align-items: flex-start; justify-content: space-between; gap: 6px;
 }
 .en-list-row-del > span { flex: 1; min-width: 0; }
+/* === Phase 1A: サイドバー完全表示＆視線最適化 === */
+html.en-pc-mode body:not(.en-in-register) nav#bottomNav.bottom-nav:not(.hidden) {
+  display: flex !important;
+  top: 50px !important;
+  height: calc(100vh - 50px) !important;
+  width: 244px !important;
+  max-width: 244px !important;
+  background: var(--en-surface, #ffffff) !important;
+}
+html.en-pc-mode.en-pc-sb-open body:not(.en-in-register) main.main-container {
+  margin-left: 244px !important;
+  max-width: calc(100% - 244px) !important;
+  padding: 68px 28px 72px !important;
+}
+html.en-pc-mode .en-wrap {
+  max-width: 1120px !important;
+}

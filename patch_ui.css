@@ -155,7 +155,7 @@ html[data-en-color="navy"] #topHeader.top-header { color: #f8fafc !important; }
 }
 
 /* 共通カード */
-.card, .en-card, [class*="card"] {
+.card, .en-card {
   background: var(--en-surface) !important;
   border: var(--en-card-border, 1px solid var(--en-border)) !important;
   border-radius: var(--en-radius) !important;
