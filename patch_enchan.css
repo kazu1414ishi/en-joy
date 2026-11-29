@@ -1,8 +1,8 @@
 /* =========================================================
-   EN•joy 生きたマスコット「エンちゃん」統合スタイル（patch_enchan.css v3）
+   EN•joy 生きたマスコット「エンちゃん」統合スタイル（patch_enchan.css v4）
    ・背景完全透過・パーツ別レイヤーSVGアニメ（喜怒哀楽・まばたき・居眠り・歩き）
    ・1日3回サイト内お散歩 ➔ 見つけてタップで喜んで巣に帰る
-   ・ホーム名刺3枚目＝エンちゃんの「自分の巣（My Nest）」
+   ・ホーム名刺3枚目「エンちゃんの巣」確実差し込み ＋ 見出し横「巣」ボタン（縦幅+0px）
    ========================================================= */
 
 .en-ec-svg {
@@ -37,7 +37,6 @@
   filter: drop-shadow(0 5px 8px rgba(45, 32, 22, 0.16));
 }
 
-/* 体全体（おもちの重心＝底面中央） */
 .en-char-body-rig {
   transform-origin: 60px 104px;
   transition: transform 0.18s ease;
@@ -46,77 +45,26 @@
 .en-char-foot-r { transform-origin: 77px 102px; }
 .en-char-eyes-norm { transform-origin: 60px 51px; }
 
-/* 通常・くつろぎ：やわらかい呼吸ぽよぽよ＋自然なまばたき */
-.en-live-enchan[data-mood="normal"] .en-char-body-rig {
-  animation: ecBreathe 3.2s ease-in-out infinite;
-}
+.en-live-enchan[data-mood="normal"] .en-char-body-rig { animation: ecBreathe 3.2s ease-in-out infinite; }
 .en-live-enchan[data-mood="normal"] .en-char-eyes-norm,
-.en-live-enchan[data-mood="walk"] .en-char-eyes-norm {
-  animation: ecBlink 4.6s infinite;
-}
+.en-live-enchan[data-mood="walk"] .en-char-eyes-norm { animation: ecBlink 4.6s infinite; }
+.en-live-enchan[data-mood="walk"] .en-char-body-rig { animation: ecWaddle 0.56s ease-in-out infinite; }
+.en-live-enchan[data-mood="walk"] .en-char-foot-l { animation: ecFootL 0.56s ease-in-out infinite; }
+.en-live-enchan[data-mood="walk"] .en-char-foot-r { animation: ecFootR 0.56s ease-in-out infinite; }
+.en-live-enchan[data-mood="happy"] .en-char-body-rig { animation: ecHappyJump 0.58s cubic-bezier(.28, .84, .42, 1) infinite; }
+.en-live-enchan[data-mood="happy"] .en-fx-happy { animation: ecFxFloat 0.9s ease-in-out infinite; }
+.en-live-enchan[data-mood="angry"] .en-char-body-rig { animation: ecAngryPuff 0.36s ease-in-out infinite; }
+.en-live-enchan[data-mood="angry"] .en-char-foot-l { animation: ecFootL 0.22s ease-in-out infinite; }
+.en-live-enchan[data-mood="angry"] .en-char-foot-r { animation: ecFootR 0.22s ease-in-out infinite; }
+.en-live-enchan[data-mood="angry"] .en-fx-angry { animation: ecAngryPop 0.45s ease-in-out infinite; }
+.en-live-enchan[data-mood="sad"] .en-char-body-rig { animation: ecSadDroop 2.4s ease-in-out infinite; }
+.en-live-enchan[data-mood="sad"] .en-fx-sad { animation: ecSadDrop 1.8s ease-in-out infinite; }
+.en-live-enchan[data-mood="sleep"] .en-char-body-rig { animation: ecSleepBreathe 3.8s ease-in-out infinite; }
+.en-live-enchan[data-mood="sleep"] .en-fx-sleep-1 { animation: ecZzz 2.6s ease-in-out infinite; }
+.en-live-enchan[data-mood="sleep"] .en-fx-sleep-2 { animation: ecZzz 2.6s ease-in-out 0.9s infinite; }
+.en-live-enchan[data-mood="surprise"] .en-char-body-rig { animation: ecSurprise 0.34s cubic-bezier(.22, 1, .36, 1) 1 forwards; }
 
-/* お散歩歩き：ぽてぽて左右揺れ＋ちいさな足パタパタ */
-.en-live-enchan[data-mood="walk"] .en-char-body-rig {
-  animation: ecWaddle 0.56s ease-in-out infinite;
-}
-.en-live-enchan[data-mood="walk"] .en-char-foot-l {
-  animation: ecFootL 0.56s ease-in-out infinite;
-}
-.en-live-enchan[data-mood="walk"] .en-char-foot-r {
-  animation: ecFootR 0.56s ease-in-out infinite;
-}
-
-/* 喜（はっぴー）：縦にびよんと連続大ジャンプ＋キラキラ漫符 */
-.en-live-enchan[data-mood="happy"] .en-char-body-rig {
-  animation: ecHappyJump 0.58s cubic-bezier(.28, .84, .42, 1) infinite;
-}
-.en-live-enchan[data-mood="happy"] .en-fx-happy {
-  animation: ecFxFloat 0.9s ease-in-out infinite;
-}
-
-/* 怒（ぷんすか）：横にぷくーっと膨らむ＋ブルブル＋足バタバタ */
-.en-live-enchan[data-mood="angry"] .en-char-body-rig {
-  animation: ecAngryPuff 0.36s ease-in-out infinite;
-}
-.en-live-enchan[data-mood="angry"] .en-char-foot-l {
-  animation: ecFootL 0.22s ease-in-out infinite;
-}
-.en-live-enchan[data-mood="angry"] .en-char-foot-r {
-  animation: ecFootR 0.22s ease-in-out infinite;
-}
-.en-live-enchan[data-mood="angry"] .en-fx-angry {
-  animation: ecAngryPop 0.45s ease-in-out infinite;
-}
-
-/* 哀（しょんぼり）：ぺたんと少し潰れてゆらゆら */
-.en-live-enchan[data-mood="sad"] .en-char-body-rig {
-  animation: ecSadDroop 2.4s ease-in-out infinite;
-}
-.en-live-enchan[data-mood="sad"] .en-fx-sad {
-  animation: ecSadDrop 1.8s ease-in-out infinite;
-}
-
-/* 居眠り（すやすや）：ゆっくり深い寝息＋zZzふわふわ */
-.en-live-enchan[data-mood="sleep"] .en-char-body-rig {
-  animation: ecSleepBreathe 3.8s ease-in-out infinite;
-}
-.en-live-enchan[data-mood="sleep"] .en-fx-sleep-1 {
-  animation: ecZzz 2.6s ease-in-out infinite;
-}
-.en-live-enchan[data-mood="sleep"] .en-fx-sleep-2 {
-  animation: ecZzz 2.6s ease-in-out 0.9s infinite;
-}
-
-/* びっくり（見つけた瞬間） */
-.en-live-enchan[data-mood="surprise"] .en-char-body-rig {
-  animation: ecSurprise 0.34s cubic-bezier(.22, 1, .36, 1) 1 forwards;
-}
-
-/* 向き（左向き・右向き） */
-.en-live-enchan[data-dir="left"] svg.en-char-svg {
-  transform: scaleX(-1);
-}
-/* 反転時もお腹のnとzZzだけ文字が逆さにならないよう打ち消し */
+.en-live-enchan[data-dir="left"] svg.en-char-svg { transform: scaleX(-1); }
 .en-live-enchan[data-dir="left"] .en-char-n-mark,
 .en-live-enchan[data-dir="left"] .en-fx-layer {
   transform-box: fill-box;
@@ -124,7 +72,6 @@
   transform: scaleX(-1);
 }
 
-/* 表情レイヤー切替 */
 .en-face-set { display: none; }
 .en-live-enchan[data-mood="normal"] .en-face-normal,
 .en-live-enchan[data-mood="walk"] .en-face-normal { display: inline; }
@@ -134,7 +81,6 @@
 .en-live-enchan[data-mood="sleep"] .en-face-sleep { display: inline; }
 .en-live-enchan[data-mood="surprise"] .en-face-surprise { display: inline; }
 
-/* 漫符レイヤー切替 */
 .en-fx-group { display: none; }
 .en-live-enchan[data-mood="happy"] .en-fx-happy { display: inline; }
 .en-live-enchan[data-mood="angry"] .en-fx-angry { display: inline; }
@@ -207,7 +153,7 @@
 }
 
 /* =========================================================
-   🚶 1. サイト内を自由に歩くお散歩エンちゃん（背景完全透過・丸枠ゼロ）
+   🚶 1. サイト内を自由に歩くお散歩エンちゃん（背景完全透過）
    ========================================================= */
 #en-roam-layer {
   position: fixed;
@@ -219,9 +165,7 @@
   z-index: 9050;
   overflow: visible;
 }
-html.en-pc-mode #en-roam-layer {
-  bottom: 18px;
-}
+html.en-pc-mode #en-roam-layer { bottom: 18px; }
 
 .en-roam-actor {
   position: absolute;
@@ -244,7 +188,6 @@ html.en-pc-mode #en-roam-layer {
   transition: left 0.8s cubic-bezier(.22, 1, .36, 1), transform 0.45s ease;
 }
 
-/* 漫画風ふきだし（タップ時やたまにポッと出る） */
 .en-roam-bubble {
   position: absolute;
   bottom: 72px;
@@ -285,15 +228,42 @@ html.en-pc-mode #en-roam-layer {
 }
 
 /* =========================================================
-   🪺 2. ホーム名刺3枚目＝エンちゃんの「自分の巣（My Nest）」
+   🪺 2. ホーム見出し横「巣」ピル（縦幅＋0px）＆ 名刺3枚目の巣
    ========================================================= */
+.en-home-nest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 4px;
+  border-radius: 999px;
+  border: 1.5px solid var(--en-border);
+  background: var(--en-surface);
+  color: var(--en-text);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.en-home-nest-pill.is-out {
+  border-color: var(--en-accent);
+  background: var(--en-accent-soft);
+  color: var(--en-accent);
+}
+.en-home-nest-pill * { pointer-events: none; }
+.en-home-nest-pill-ava {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+}
+
 .en-nest-wrap {
   width: 100%;
-  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 7px;
+  gap: 8px;
   box-sizing: border-box;
 }
 .en-nest-head {
@@ -310,6 +280,11 @@ html.en-pc-mode #en-roam-layer {
   align-items: center;
   gap: 5px;
 }
+.en-nest-head-r {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
 .en-nest-count {
   font-size: 10px;
   font-weight: 900;
@@ -319,22 +294,30 @@ html.en-pc-mode #en-roam-layer {
   color: var(--en-accent);
   white-space: nowrap;
 }
+.en-nest-flip-back {
+  padding: 2.5px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--en-border);
+  background: var(--en-surface-2);
+  color: var(--en-muted);
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
 
-/* あたたかい小枝の巣ステージ */
 .en-nest-stage {
   position: relative;
-  flex: 1;
-  min-height: 122px;
+  min-height: 132px;
   border-radius: 16px;
   background:
-    radial-gradient(circle at 50% 35%, rgba(254, 243, 199, 0.55), transparent 65%),
+    radial-gradient(circle at 50% 35%, rgba(254, 243, 199, 0.58), transparent 65%),
     var(--en-surface-2);
   border: 1px solid var(--en-border);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding: 10px 10px 8px;
+  padding: 32px 10px 8px;
   overflow: hidden;
   cursor: pointer;
 }
@@ -366,26 +349,23 @@ html[data-en-color="cool"] .en-nest-stage {
 .en-nest-actor-slot {
   position: relative;
   z-index: 2;
-  width: 78px;
-  height: 78px;
+  width: 82px;
+  height: 82px;
   margin-bottom: -14px;
-  transition: transform 0.2s ease;
 }
 .en-nest-twig-svg {
   position: relative;
   z-index: 2;
-  width: 132px;
-  height: 30px;
+  width: 138px;
+  height: 32px;
   display: block;
   pointer-events: none;
 }
-
-/* おでかけ中の置き手紙メモ */
 .en-nest-note {
   position: relative;
   z-index: 2;
-  margin-bottom: 4px;
-  padding: 6px 10px;
+  margin-bottom: 6px;
+  padding: 7px 11px;
   border-radius: 10px;
   background: #fffbeb;
   color: #78350f;
@@ -393,10 +373,8 @@ html[data-en-color="cool"] .en-nest-stage {
   font-size: 11px;
   font-weight: 800;
   text-align: center;
-  line-height: 1.4;
+  line-height: 1.45;
 }
-
-/* 巣の下部バー（お散歩ボタン・着せ替え・感情あそび） */
 .en-nest-controls {
   display: flex;
   align-items: center;
@@ -405,7 +383,7 @@ html[data-en-color="cool"] .en-nest-stage {
   flex-wrap: wrap;
 }
 .en-nest-mini-btn {
-  padding: 4.5px 9px;
+  padding: 5px 9px;
   border-radius: 999px;
   border: 1px solid var(--en-border);
   background: var(--en-surface);
@@ -423,7 +401,7 @@ html[data-en-color="cool"] .en-nest-stage {
   color: #ffffff;
 }
 
-/* --- 3. ヘッダー案内ボタン（透過エンちゃん） --- */
+/* --- 3. ヘッダー案内ボタン --- */
 .en-hdr-enchan-btn {
   display: inline-flex;
   align-items: center;
@@ -440,61 +418,28 @@ html[data-en-color="cool"] .en-nest-stage {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 .en-hdr-enchan-btn * { pointer-events: none; }
-.en-hdr-enchan-ava {
-  width: 26px;
-  height: 26px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
+.en-hdr-enchan-ava { width: 26px; height: 26px; display: grid; place-items: center; flex-shrink: 0; }
 
 /* --- 4. 空状態のしょんぼりエンちゃん --- */
-.en-empty-enchan {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 2px;
-}
-.en-empty-enchan-actor {
-  width: 60px;
-  height: 60px;
-  cursor: pointer;
-}
+.en-empty-enchan { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 2px; }
+.en-empty-enchan-actor { width: 60px; height: 60px; cursor: pointer; }
 .en-empty-enchan-say {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--en-surface);
-  border: 1px solid var(--en-border);
-  font-size: 10.5px;
-  font-weight: 800;
-  color: var(--en-accent);
+  padding: 3px 10px; border-radius: 999px; background: var(--en-surface);
+  border: 1px solid var(--en-border); font-size: 10.5px; font-weight: 800; color: var(--en-accent);
 }
 
 /* --- 5. 初回3コマ案内ガイドモーダル --- */
 #en-enchan-guide-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 10060;
-  background: rgba(9, 13, 24, 0.68);
-  backdrop-filter: blur(7px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
+  position: fixed; inset: 0; z-index: 10060;
+  background: rgba(9, 13, 24, 0.68); backdrop-filter: blur(7px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
 }
 #en-enchan-guide-modal.open { display: flex; }
 .en-guide-card {
-  width: 100%;
-  max-width: 400px;
-  border-radius: 24px;
-  background: var(--en-surface);
-  color: var(--en-text);
-  border: 1.5px solid var(--en-border);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  width: 100%; max-width: 400px; border-radius: 24px;
+  background: var(--en-surface); color: var(--en-text);
+  border: 1.5px solid var(--en-border); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36);
+  overflow: hidden; display: flex; flex-direction: column;
   animation: enFadeUp 0.24s cubic-bezier(.22, 1, .36, 1);
 }
 .en-guide-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px 0; }
