@@ -1,6 +1,8 @@
 /* =========================================================
-   EN•joy マスコット「エンちゃん」アプリ統合スタイル
-   （patch_enchan.css v2：ホーム縦幅＋0px・名刺の角ちょこん仕様）
+   EN•joy 生きたマスコット「エンちゃん」統合スタイル（patch_enchan.css v3）
+   ・背景完全透過・パーツ別レイヤーSVGアニメ（喜怒哀楽・まばたき・居眠り・歩き）
+   ・1日3回サイト内お散歩 ➔ 見つけてタップで喜んで巣に帰る
+   ・ホーム名刺3枚目＝エンちゃんの「自分の巣（My Nest）」
    ========================================================= */
 
 .en-ec-svg {
@@ -17,28 +19,416 @@
 }
 .en-ec-svg.sm { width: 12px; height: 12px; }
 
-@keyframes enchanFloat {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-3px) scale(1.015, 0.99); }
+/* =========================================================
+   🐾 生きたSVGエンちゃん パーツ別モーション（60fps・おもち物理）
+   ========================================================= */
+.en-live-enchan {
+  display: inline-block;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
-@keyframes enchanHop {
-  0%   { transform: scale(1, 1) translateY(0); }
-  22%  { transform: scale(1.12, 0.86) translateY(2px); }
-  52%  { transform: scale(0.93, 1.09) translateY(-10px); }
-  78%  { transform: scale(1.04, 0.96) translateY(0); }
-  100% { transform: scale(1, 1) translateY(0); }
-}
-@keyframes enchanPopIn {
-  from { opacity: 0; transform: translateY(-6px) scale(0.95); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+.en-live-enchan svg.en-char-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 5px 8px rgba(45, 32, 22, 0.16));
 }
 
-/* --- 1. ヘッダー：エンちゃん案内ボタン --- */
-.en-hdr-enchan-btn {
+/* 体全体（おもちの重心＝底面中央） */
+.en-char-body-rig {
+  transform-origin: 60px 104px;
+  transition: transform 0.18s ease;
+}
+.en-char-foot-l { transform-origin: 43px 102px; }
+.en-char-foot-r { transform-origin: 77px 102px; }
+.en-char-eyes-norm { transform-origin: 60px 51px; }
+
+/* 通常・くつろぎ：やわらかい呼吸ぽよぽよ＋自然なまばたき */
+.en-live-enchan[data-mood="normal"] .en-char-body-rig {
+  animation: ecBreathe 3.2s ease-in-out infinite;
+}
+.en-live-enchan[data-mood="normal"] .en-char-eyes-norm,
+.en-live-enchan[data-mood="walk"] .en-char-eyes-norm {
+  animation: ecBlink 4.6s infinite;
+}
+
+/* お散歩歩き：ぽてぽて左右揺れ＋ちいさな足パタパタ */
+.en-live-enchan[data-mood="walk"] .en-char-body-rig {
+  animation: ecWaddle 0.56s ease-in-out infinite;
+}
+.en-live-enchan[data-mood="walk"] .en-char-foot-l {
+  animation: ecFootL 0.56s ease-in-out infinite;
+}
+.en-live-enchan[data-mood="walk"] .en-char-foot-r {
+  animation: ecFootR 0.56s ease-in-out infinite;
+}
+
+/* 喜（はっぴー）：縦にびよんと連続大ジャンプ＋キラキラ漫符 */
+.en-live-enchan[data-mood="happy"] .en-char-body-rig {
+  animation: ecHappyJump 0.58s cubic-bezier(.28, .84, .42, 1) infinite;
+}
+.en-live-enchan[data-mood="happy"] .en-fx-happy {
+  animation: ecFxFloat 0.9s ease-in-out infinite;
+}
+
+/* 怒（ぷんすか）：横にぷくーっと膨らむ＋ブルブル＋足バタバタ */
+.en-live-enchan[data-mood="angry"] .en-char-body-rig {
+  animation: ecAngryPuff 0.36s ease-in-out infinite;
+}
+.en-live-enchan[data-mood="angry"] .en-char-foot-l {
+  animation: ecFootL 0.22s ease-in-out infinite;
+}
+.en-live-enchan[data-mood="angry"] .en-char-foot-r {
+  animation: ecFootR 0.22s ease-in-out infinite;
+}
+.en-live-enchan[data-mood="angry"] .en-fx-angry {
+  animation: ecAngryPop 0.45s ease-in-out infinite;
+}
+
+/* 哀（しょんぼり）：ぺたんと少し潰れてゆらゆら */
+.en-live-enchan[data-mood="sad"] .en-char-body-rig {
+  animation: ecSadDroop 2.4s ease-in-out infinite;
+}
+.en-live-enchan[data-mood="sad"] .en-fx-sad {
+  animation: ecSadDrop 1.8s ease-in-out infinite;
+}
+
+/* 居眠り（すやすや）：ゆっくり深い寝息＋zZzふわふわ */
+.en-live-enchan[data-mood="sleep"] .en-char-body-rig {
+  animation: ecSleepBreathe 3.8s ease-in-out infinite;
+}
+.en-live-enchan[data-mood="sleep"] .en-fx-sleep-1 {
+  animation: ecZzz 2.6s ease-in-out infinite;
+}
+.en-live-enchan[data-mood="sleep"] .en-fx-sleep-2 {
+  animation: ecZzz 2.6s ease-in-out 0.9s infinite;
+}
+
+/* びっくり（見つけた瞬間） */
+.en-live-enchan[data-mood="surprise"] .en-char-body-rig {
+  animation: ecSurprise 0.34s cubic-bezier(.22, 1, .36, 1) 1 forwards;
+}
+
+/* 向き（左向き・右向き） */
+.en-live-enchan[data-dir="left"] svg.en-char-svg {
+  transform: scaleX(-1);
+}
+/* 反転時もお腹のnとzZzだけ文字が逆さにならないよう打ち消し */
+.en-live-enchan[data-dir="left"] .en-char-n-mark,
+.en-live-enchan[data-dir="left"] .en-fx-layer {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleX(-1);
+}
+
+/* 表情レイヤー切替 */
+.en-face-set { display: none; }
+.en-live-enchan[data-mood="normal"] .en-face-normal,
+.en-live-enchan[data-mood="walk"] .en-face-normal { display: inline; }
+.en-live-enchan[data-mood="happy"] .en-face-happy { display: inline; }
+.en-live-enchan[data-mood="angry"] .en-face-angry { display: inline; }
+.en-live-enchan[data-mood="sad"] .en-face-sad { display: inline; }
+.en-live-enchan[data-mood="sleep"] .en-face-sleep { display: inline; }
+.en-live-enchan[data-mood="surprise"] .en-face-surprise { display: inline; }
+
+/* 漫符レイヤー切替 */
+.en-fx-group { display: none; }
+.en-live-enchan[data-mood="happy"] .en-fx-happy { display: inline; }
+.en-live-enchan[data-mood="angry"] .en-fx-angry { display: inline; }
+.en-live-enchan[data-mood="sad"] .en-fx-sad { display: inline; }
+.en-live-enchan[data-mood="sleep"] .en-fx-sleep { display: inline; }
+.en-live-enchan[data-mood="surprise"] .en-fx-surprise { display: inline; }
+
+@keyframes ecBreathe {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  45%      { transform: scale(1.03, 0.965) rotate(-1deg); }
+  75%      { transform: scale(0.985, 1.02) rotate(1.4deg); }
+}
+@keyframes ecBlink {
+  0%, 91%, 97%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.08); }
+}
+@keyframes ecWaddle {
+  0%, 100% { transform: translateY(0) rotate(-4.5deg) scale(1.02, 0.97); }
+  25%      { transform: translateY(-4px) rotate(0deg) scale(0.97, 1.04); }
+  50%      { transform: translateY(0) rotate(4.5deg) scale(1.02, 0.97); }
+  75%      { transform: translateY(-4px) rotate(0deg) scale(0.97, 1.04); }
+}
+@keyframes ecFootL {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-4px) rotate(-14deg); }
+}
+@keyframes ecFootR {
+  0%, 100% { transform: translateY(-4px) rotate(14deg); }
+  50%      { transform: translateY(0) rotate(0deg); }
+}
+@keyframes ecHappyJump {
+  0%, 100% { transform: translateY(0) scale(1.09, 0.89); }
+  42%      { transform: translateY(-16px) scale(0.93, 1.09); }
+  65%      { transform: translateY(-12px) scale(0.96, 1.05); }
+}
+@keyframes ecAngryPuff {
+  0%, 100% { transform: translateX(-1.5px) scale(1.11, 0.91); }
+  50%      { transform: translateX(1.5px) scale(1.14, 0.89); }
+}
+@keyframes ecSadDroop {
+  0%, 100% { transform: translateY(3px) scale(1.07, 0.9); }
+  50%      { transform: translateY(5px) scale(1.1, 0.87); }
+}
+@keyframes ecSleepBreathe {
+  0%, 100% { transform: translateY(4px) scale(1.06, 0.91); }
+  50%      { transform: translateY(2px) scale(1.01, 0.97); }
+}
+@keyframes ecSurprise {
+  0%   { transform: scale(1.12, 0.86); }
+  45%  { transform: translateY(-14px) scale(0.9, 1.13); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes ecFxFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.95; }
+  50%      { transform: translateY(-5px); opacity: 1; }
+}
+@keyframes ecAngryPop {
+  0%, 100% { transform: scale(0.92); }
+  50%      { transform: scale(1.15); }
+}
+@keyframes ecSadDrop {
+  0%   { transform: translateY(-2px); opacity: 0; }
+  35%  { opacity: 1; }
+  100% { transform: translateY(8px); opacity: 0; }
+}
+@keyframes ecZzz {
+  0%   { transform: translate(0, 4px) scale(0.75); opacity: 0; }
+  30%  { opacity: 0.95; }
+  100% { transform: translate(8px, -14px) scale(1.1); opacity: 0; }
+}
+
+/* =========================================================
+   🚶 1. サイト内を自由に歩くお散歩エンちゃん（背景完全透過・丸枠ゼロ）
+   ========================================================= */
+#en-roam-layer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  height: 112px;
+  pointer-events: none;
+  z-index: 9050;
+  overflow: visible;
+}
+html.en-pc-mode #en-roam-layer {
+  bottom: 18px;
+}
+
+.en-roam-actor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 68px;
+  height: 68px;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: left 2.4s linear, opacity 0.35s ease, transform 0.35s ease;
+  will-change: left, transform;
+}
+.en-roam-actor.is-running-home {
+  transition: left 0.95s cubic-bezier(.42, 0, .58, 1), opacity 0.45s ease 0.55s;
+}
+.en-roam-actor.is-peeking {
+  transition: left 0.8s cubic-bezier(.22, 1, .36, 1), transform 0.45s ease;
+}
+
+/* 漫画風ふきだし（タップ時やたまにポッと出る） */
+.en-roam-bubble {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.92);
+  min-width: 120px;
+  max-width: 220px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #3a291f;
+  border: 2px solid #4b3629;
+  box-shadow: 0 6px 16px rgba(45, 32, 22, 0.16);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(.22, 1, .36, 1);
+}
+.en-roam-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background: #ffffff;
+  border-right: 2px solid #4b3629;
+  border-bottom: 2px solid #4b3629;
+  transform: translateX(-50%) rotate(45deg);
+}
+.en-roam-actor.has-bubble .en-roam-bubble {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* =========================================================
+   🪺 2. ホーム名刺3枚目＝エンちゃんの「自分の巣（My Nest）」
+   ========================================================= */
+.en-nest-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  box-sizing: border-box;
+}
+.en-nest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.en-nest-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--en-text);
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 8px 2px 2px;
+}
+.en-nest-count {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  background: var(--en-accent-soft);
+  color: var(--en-accent);
+  white-space: nowrap;
+}
+
+/* あたたかい小枝の巣ステージ */
+.en-nest-stage {
+  position: relative;
+  flex: 1;
+  min-height: 122px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(254, 243, 199, 0.55), transparent 65%),
+    var(--en-surface-2);
+  border: 1px solid var(--en-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 10px 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+html[data-en-color="dark"] .en-nest-stage,
+html[data-en-color="cool"] .en-nest-stage {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.14), transparent 65%),
+    var(--en-surface-2);
+}
+
+.en-nest-speech {
+  position: absolute;
+  top: 7px;
+  left: 10px;
+  right: 10px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--en-text);
+  background: var(--en-surface);
+  border: 1px solid var(--en-border);
+  border-radius: 999px;
+  padding: 3.5px 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 3;
+}
+.en-nest-actor-slot {
+  position: relative;
+  z-index: 2;
+  width: 78px;
+  height: 78px;
+  margin-bottom: -14px;
+  transition: transform 0.2s ease;
+}
+.en-nest-twig-svg {
+  position: relative;
+  z-index: 2;
+  width: 132px;
+  height: 30px;
+  display: block;
+  pointer-events: none;
+}
+
+/* おでかけ中の置き手紙メモ */
+.en-nest-note {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #78350f;
+  border: 1.5px dashed #d97706;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* 巣の下部バー（お散歩ボタン・着せ替え・感情あそび） */
+.en-nest-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.en-nest-mini-btn {
+  padding: 4.5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--en-border);
+  background: var(--en-surface);
+  color: var(--en-text);
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.en-nest-mini-btn.primary {
+  background: var(--en-accent);
+  border-color: var(--en-accent);
+  color: #ffffff;
+}
+
+/* --- 3. ヘッダー案内ボタン（透過エンちゃん） --- */
+.en-hdr-enchan-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 3px;
   border-radius: 999px;
   border: 1.5px solid var(--en-border);
   background: var(--en-surface);
@@ -48,193 +438,29 @@
   cursor: pointer;
   flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-  transition: transform 0.14s ease, border-color 0.16s ease;
 }
-.en-hdr-enchan-btn:hover { border-color: var(--en-accent); transform: translateY(-1px); }
-.en-hdr-enchan-btn:active { transform: scale(0.95); }
 .en-hdr-enchan-btn * { pointer-events: none; }
 .en-hdr-enchan-ava {
   width: 26px;
   height: 26px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  overflow: hidden;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
-.en-hdr-enchan-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* --- 2. ホーム名刺の角「ちょこんとエンちゃん」（縦幅＋0px） --- */
-#view-home .en-wrap {
-  position: relative;
-}
-.en-card-perch {
-  position: absolute;
-  z-index: 35;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  pointer-events: none;
-}
-.en-card-perch-btn {
-  position: relative;
-  pointer-events: auto;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 2.5px solid var(--en-accent, #e06d1f);
-  box-shadow: 0 6px 16px -3px rgba(15, 23, 42, 0.28);
-  padding: 2px;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  animation: enchanFloat 3.4s ease-in-out infinite;
-  -webkit-tap-highlight-color: transparent;
-}
-.en-card-perch-btn.is-hopping {
-  animation: enchanHop 0.46s cubic-bezier(.22, 1, .36, 1);
-}
-.en-card-perch-btn img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 50%;
-  display: block;
-  pointer-events: none;
-}
-/* ちょこんと乗っているときの小さな吹き出しドット */
-.en-card-perch-ping {
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--en-accent, #e06d1f);
-  color: #ffffff;
-  border: 2px solid #ffffff;
-  font-size: 8px;
-  font-weight: 900;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-
-/* タップでふわっと開く吹き出しポップオーバー */
-.en-perch-popover {
-  display: none;
-  pointer-events: auto;
-  position: relative;
-  margin-top: 8px;
-  width: min(272px, calc(100vw - 36px));
-  padding: 11px 12px;
-  border-radius: 16px;
-  background: var(--en-surface);
-  color: var(--en-text);
-  border: 1.5px solid var(--en-accent);
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.24);
-  flex-direction: column;
-  gap: 8px;
-  animation: enchanPopIn 0.18s cubic-bezier(.22, 1, .36, 1);
-}
-.en-card-perch.is-open .en-perch-popover {
-  display: flex;
-}
-.en-perch-popover::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  right: 17px;
-  width: 11px;
-  height: 11px;
-  background: var(--en-surface);
-  border-left: 1.5px solid var(--en-accent);
-  border-top: 1.5px solid var(--en-accent);
-  transform: rotate(45deg);
-}
-.en-perch-pop-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.en-perch-pop-title {
-  font-size: 11px;
-  font-weight: 900;
-  color: var(--en-accent);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.en-perch-pop-close {
-  border: none;
-  background: var(--en-surface-2);
-  color: var(--en-muted);
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  padding: 0;
-}
-.en-perch-pop-say {
-  font-size: 12px;
-  line-height: 1.5;
-  font-weight: 700;
-  color: var(--en-text);
-}
-.en-perch-pop-acts {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.en-perch-pill {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 6px 8px;
-  border-radius: 10px;
-  border: 1px solid var(--en-border);
-  background: var(--en-surface-2);
-  color: var(--en-text);
-  font-size: 11px;
-  font-weight: 800;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.en-perch-pill.primary {
-  background: var(--en-accent);
-  border-color: var(--en-accent);
-  color: #ffffff;
-}
-
-/* --- 3. 空状態（.en-area-empty）のエンちゃんひとこと --- */
+/* --- 4. 空状態のしょんぼりエンちゃん --- */
 .en-empty-enchan {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   margin-bottom: 2px;
 }
-.en-empty-enchan-ava {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid var(--en-border);
-  box-shadow: 0 5px 14px -4px rgba(15, 23, 42, 0.16);
-  overflow: hidden;
-  padding: 2px;
-  box-sizing: border-box;
-  animation: enchanFloat 3.6s ease-in-out infinite;
+.en-empty-enchan-actor {
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
 }
-.en-empty-enchan-ava img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .en-empty-enchan-say {
   padding: 3px 10px;
   border-radius: 999px;
@@ -245,7 +471,7 @@
   color: var(--en-accent);
 }
 
-/* --- 4. 初回3コマ案内ガイドモーダル --- */
+/* --- 5. 初回3コマ案内ガイドモーダル --- */
 #en-enchan-guide-modal {
   position: fixed;
   inset: 0;
@@ -274,21 +500,8 @@
 .en-guide-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px 0; }
 .en-guide-step-pill { padding: 3px 10px; border-radius: 999px; background: var(--en-accent-soft); color: var(--en-accent); font-size: 10.5px; font-weight: 900; }
 .en-guide-skip { border: none; background: transparent; color: var(--en-muted); font-size: 11.5px; font-weight: 800; cursor: pointer; padding: 4px 6px; }
-.en-guide-stage { padding: 16px 20px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; touch-action: pan-y; }
-.en-guide-visual {
-  position: relative; width: 146px; height: 146px; border-radius: 50%; background: #ffffff;
-  border: 4px solid var(--en-accent-soft, rgba(224, 109, 31, 0.24));
-  box-shadow: 0 14px 32px -8px rgba(224, 109, 31, 0.28);
-  display: grid; place-items: center; padding: 8px; box-sizing: border-box;
-  animation: enchanFloat 3s ease-in-out infinite;
-}
-.en-guide-visual img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.en-guide-badge-orb {
-  position: absolute; right: 2px; bottom: 2px; width: 36px; height: 36px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--en-accent), var(--en-accent-2, #f59e0b));
-  color: #ffffff; border: 3px solid var(--en-surface); display: grid; place-items: center;
-  box-shadow: 0 4px 12px rgba(224, 109, 31, 0.35);
-}
+.en-guide-stage { padding: 14px 20px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; touch-action: pan-y; }
+.en-guide-visual { position: relative; width: 124px; height: 124px; display: grid; place-items: center; }
 .en-guide-title { font-size: 18px; font-weight: 900; line-height: 1.35; color: var(--en-text); margin: 0; }
 .en-guide-desc { font-size: 12.5px; line-height: 1.6; color: var(--en-muted); margin: 0; }
 .en-guide-points {
